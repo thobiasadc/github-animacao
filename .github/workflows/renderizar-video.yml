@@ -1,0 +1,66 @@
+﻿name: Fabrica de Animacao (Renderizar Episodio)
+
+on:
+  workflow_dispatch:
+    inputs:
+      episodio:
+        description: 'Pasta do episodio (ex: ep01)'
+        required: true
+        default: 'ep01'
+      modo:
+        description: 'Modo de renderizacao (preview = 720p/30fps | final = 1080p/60fps)'
+        required: true
+        type: choice
+        options:
+          - preview
+          - final
+        default: 'preview'
+
+jobs:
+  produzir:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Instalar FFmpeg e dependencias Python/Node
+        run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+          pip install edge-tts opencv-python-headless pillow numpy scipy
+          npm init -y
+          npm install playwright
+          npx playwright install chromium --with-deps
+
+      - name: Camada 1 - Gerar voz e timestamps
+        run: python engine/1-voz-timestamps.py "episodios/${{ github.event.inputs.episodio }}"
+
+      - name: Camada 2 - Sintetizar trilha e SFX procedurais
+        run: python engine/2-sintetizar-sfx.py "episodios/${{ github.event.inputs.episodio }}"
+
+      - name: Camada 3 - Renderizar Canvas 2D via pipe para FFmpeg
+        run: node engine/3-render-canvas.js "episodios/${{ github.event.inputs.episodio }}" "--${{ github.event.inputs.modo }}"
+
+      - name: Camada 4 - Auditar retencao e gerar contact_sheet.png
+        run: python engine/4-auditor-retencao.py "episodios/${{ github.event.inputs.episodio }}"
+
+      - name: Camada 5 - Masterizar audio (-14 LUFS) e fechar MP4
+        run: python engine/5-masterizar-audio.py "episodios/${{ github.event.inputs.episodio }}"
+
+      - name: Publicar arquivos prontos para download
+        uses: actions/upload-artifact@v4
+        with:
+          name: resultado-${{ github.event.inputs.episodio }}-${{ github.event.inputs.modo }}
+          path: |
+            episodios/${{ github.event.inputs.episodio }}/contact_sheet.png
+            episodios/${{ github.event.inputs.episodio }}/final.mp4
+            episodios/${{ github.event.inputs.episodio }}/relatorio-auditoria.txt
