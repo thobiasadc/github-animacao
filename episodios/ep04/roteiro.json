@@ -1,0 +1,45 @@
+{
+  "voz": "pt-BR-AntonioNeural",
+  "rate": "+15%",
+  "blocos": [
+    {
+      "fala": "E se o seu cachorro pisasse no teclado no meio do campeonato?",
+      "destaques": ["CACHORRO", "TECLADO", "CAMPEONATO"],
+      "cenario": "sala",
+      "camera": "close_depois_acao",
+      "ator": "bento",
+      "acao": "parado",
+      "expressao": "choque"
+    },
+    {
+      "fala": "Ele sai apertando espaço sem parar, mas sem querer ele acerta o pulo mais impossível do mapa,",
+      "destaques": ["ESPAÇO", "IMPOSSÍVEL"],
+      "cenario": "jogo_dia",
+      "camera": "acao_depois_close",
+      "ator": "bento",
+      "acao": "pulando",
+      "expressao": "normal",
+      "hud": { "fase": 12, "botao": "PULAR", "vida": 0.9 }
+    },
+    {
+      "fala": "portanto o rival tenta alcançar ele na ponte de lava, mas acaba caindo sozinho no buraco,",
+      "destaques": ["RIVAL", "LAVA", "BURACO"],
+      "cenario": "lava",
+      "camera": "close_depois_acao",
+      "ator": "bento",
+      "rival": "rival",
+      "acao": "correndo",
+      "expressao": "bravo",
+      "hud": { "fase": 55, "botao": "CORRER", "vida": 0.4 }
+    },
+    {
+      "fala": "e no final o seu cachorro ganha o troféu de ouro e ainda pede petisco, comenta AU pra parte dois!",
+      "destaques": ["TROFÉU", "PETISCO", "AU"],
+      "cenario": "sala",
+      "camera": "close",
+      "ator": "bento",
+      "acao": "parado",
+      "expressao": "choque"
+    }
+  ]
+}

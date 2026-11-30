@@ -110,7 +110,7 @@ async def main():
     subprocess.run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", txt_concat, "-c:a", "libmp3lame", "-q:a", "2", voz_final], check=True)
 
     saida_ts = {
-        "duracao_total": round(cursor_tempo + 0.35, 3),
+        "duracao_total": round(cursor_tempo + 0.35, 3), "blocos_meta": roteiro["blocos"],
         "palavras": timeline_palavras
     }
     with open(os.path.join(pasta, "timestamps.json"), "w", encoding="utf-8") as out:
