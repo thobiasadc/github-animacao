@@ -1,0 +1,13 @@
+{
+  "voz": "pt-BR-AntonioNeural",
+  "rate": "+15%",
+  "blocos": [
+    { "cena": 0, "fala": "E se sua mãe entrasse no seu jogo de blocos hoje?", "destaques": ["MÃE", "BLOCOS", "HOJE"] },
+    { "cena": 1, "fala": "No primeiro minuto ela não sabe nem andar, mas no segundo minuto ela já descobriu o botão de pular,", "destaques": ["ANDAR", "PULAR"] },
+    { "cena": 2, "fala": "portanto ela começa a pegar todas as moedas do mapa enquanto você tenta proteger sua base,", "destaques": ["MOEDAS", "BASE"] },
+    { "cena": 3, "fala": "mas quando um jogador tenta derrubar você na lava, sua mãe ativa o modo turbo na hora,", "destaques": ["LAVA", "TURBO"] },
+    { "cena": 4, "fala": "portanto ela atravessa a torre inteira desviando dos lasers como se jogasse há dez anos,", "destaques": ["TORRE", "LASERS", "DEZ"] },
+    { "cena": 5, "fala": "mas no final da partida ela vence o servidor inteiro e ainda manda você ir lavar a louça,", "destaques": ["VENCE", "LOUÇA"] },
+    { "cena": 6, "fala": "e se ela pedir revanche amanhã, já sabe, comenta MÃE pra liberar a parte dois!", "destaques": ["REVANCHE", "MÃE", "DOIS"] }
+  ]
+}

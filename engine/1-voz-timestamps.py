@@ -1,11 +1,27 @@
 import asyncio, json, os, sys, html, subprocess
 import edge_tts
+from gtts import gTTS
+
+def duracao_audio(caminho):
+    cmd = ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "default=noprint_wrappers=1:nokey=1", caminho]
+    return float(subprocess.check_output(cmd).decode().strip())
+
+def estimar_palavras(texto, dur_total):
+    tokens = texto.split()
+    total_chars = max(1, sum(len(t) for t in tokens))
+    cursor = 0.0
+    res = []
+    for tok in tokens:
+        d = (len(tok) / total_chars) * dur_total
+        res.append({"word": tok, "offset": round(cursor, 3), "duration": round(d, 3)})
+        cursor += d
+    return res
 
 async def sintetizar_bloco(texto, voz, rate, arq_audio, arq_meta):
     texto_seguro = html.escape(texto)
-    for tentativa in range(4):
+    for tentativa in range(3):
         try:
-            communicate = edge_tts.Communicate(texto_seguro, voz, rate=rate)
+            communicate = edge_tts.Communicate(texto_seguro, voz, rate=rate, boundary="WordBoundary")
             palavras = []
             with open(arq_audio, "wb") as f:
                 async for chunk in communicate.stream():
@@ -14,20 +30,40 @@ async def sintetizar_bloco(texto, voz, rate, arq_audio, arq_meta):
                     elif chunk["type"] == "WordBoundary":
                         palavras.append({
                             "word": chunk["text"],
-                            "offset": chunk["offset"] / 10_000_000.0,
-                            "duration": chunk["duration"] / 10_000_000.0
+                            "offset": float(chunk["offset"]),
+                            "duration": float(chunk["duration"])
                         })
-            with open(arq_meta, "w", encoding="utf-8") as fm:
-                json.dump(palavras, fm, ensure_ascii=False, indent=2)
-            return
-        except Exception as e:
-            if tentativa == 3:
-                raise e
+            if os.path.exists(arq_audio) and os.path.getsize(arq_audio) > 500:
+                dur = duracao_audio(arq_audio)
+                if not palavras:
+                    palavras = estimar_palavras(texto, dur)
+                else:
+                    max_end = max(p["offset"] + p["duration"] for p in palavras)
+                    fator = 1.0
+                    if max_end > dur * 500_000_000:
+                        fator = 1_000_000_000.0
+                    elif max_end > dur * 5_000_000:
+                        fator = 10_000_000.0
+                    elif max_end > dur * 500:
+                        fator = 1_000.0
+                    for p in palavras:
+                        p["offset"] = round(p["offset"] / fator, 3)
+                        p["duration"] = round(max(0.08, p["duration"] / fator), 3)
+                    if max(p["offset"] for p in palavras) > dur * 1.2:
+                        palavras = estimar_palavras(texto, dur)
+                with open(arq_meta, "w", encoding="utf-8") as fm:
+                    json.dump(palavras, fm, ensure_ascii=False, indent=2)
+                return
+        except Exception:
             await asyncio.sleep(1.5 * (tentativa + 1))
 
-def duracao_audio(caminho):
-    cmd = ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "default=noprint_wrappers=1:nokey=1", caminho]
-    return float(subprocess.check_output(cmd).decode().strip())
+    raw_mp3 = arq_audio + ".raw.mp3"
+    gTTS(text=texto, lang="pt", tld="com.br").save(raw_mp3)
+    subprocess.run(["ffmpeg", "-y", "-i", raw_mp3, "-filter:a", "atempo=1.18", arq_audio], check=True)
+    dur = duracao_audio(arq_audio)
+    palavras = estimar_palavras(texto, dur)
+    with open(arq_meta, "w", encoding="utf-8") as fm:
+        json.dump(palavras, fm, ensure_ascii=False, indent=2)
 
 async def main():
     pasta = sys.argv[1]
@@ -35,7 +71,7 @@ async def main():
         roteiro = json.load(f)
 
     voz = roteiro.get("voz", "pt-BR-AntonioNeural")
-    rate = roteiro.get("rate", "+12%")
+    rate = roteiro.get("rate", "+15%")
     temp_dir = os.path.join(pasta, "temp_voz")
     os.makedirs(temp_dir, exist_ok=True)
 
@@ -51,17 +87,19 @@ async def main():
         with open(json_b, "r", encoding="utf-8") as fj:
             palavras = json.load(fj)
 
-        for p in palavras:
+        dur = duracao_audio(mp3_b)
+        for i, p in enumerate(palavras):
+            ini = round(cursor_tempo + p["offset"], 3)
+            fim = round(cursor_tempo + (palavras[i + 1]["offset"] if i + 1 < len(palavras) else dur), 3)
             timeline_palavras.append({
                 "bloco": idx,
                 "cena": bloco.get("cena", idx),
                 "word": p["word"],
-                "start": round(cursor_tempo + p["offset"], 3),
-                "end": round(cursor_tempo + p["offset"] + p["duration"], 3),
+                "start": ini,
+                "end": max(ini + 0.08, fim),
                 "destaque": p["word"].strip(".,!?").upper() in [d.upper() for d in bloco.get("destaques", [])]
             })
 
-        dur = duracao_audio(mp3_b)
         cursor_tempo += dur
         lista_concat.append(f"file '{os.path.abspath(mp3_b)}'")
 
