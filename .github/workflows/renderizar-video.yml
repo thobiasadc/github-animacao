@@ -36,7 +36,7 @@ jobs:
       - name: Instalar FFmpeg e dependencias Python/Node
         run: |
           sudo apt-get update && sudo apt-get install -y ffmpeg
-          pip install edge-tts opencv-python-headless pillow numpy scipy
+          pip install edge-tts gTTS opencv-python-headless pillow numpy scipy
           npm init -y
           npm install playwright
           npx playwright install chromium --with-deps

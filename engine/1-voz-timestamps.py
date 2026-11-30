@@ -1,6 +1,5 @@
 import asyncio, json, os, sys, html, subprocess
 import edge_tts
-from gtts import gTTS
 
 def duracao_audio(caminho):
     cmd = ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "default=noprint_wrappers=1:nokey=1", caminho]
@@ -58,7 +57,7 @@ async def sintetizar_bloco(texto, voz, rate, arq_audio, arq_meta):
             await asyncio.sleep(1.5 * (tentativa + 1))
 
     raw_mp3 = arq_audio + ".raw.mp3"
-    gTTS(text=texto, lang="pt", tld="com.br").save(raw_mp3)
+    from gtts import gTTS; gTTS(text=texto, lang="pt", tld="com.br").save(raw_mp3)
     subprocess.run(["ffmpeg", "-y", "-i", raw_mp3, "-filter:a", "atempo=1.18", arq_audio], check=True)
     dur = duracao_audio(arq_audio)
     palavras = estimar_palavras(texto, dur)

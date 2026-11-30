@@ -1,6 +1,6 @@
 node_modules/
-*.mp4
-*.wav
-*.mp3
-temp_voz/
-__pycache__/
+package-lock.json
+**/temp_voz/
+**/*.mp4
+**/*.mp3
+**/*.wav
