@@ -1,0 +1,13 @@
+{
+  "voz": "pt-BR-AntonioNeural",
+  "rate": "+15%",
+  "blocos": [
+    { "cena": 0, "fala": "E se a sua avó pegasse o seu celular no meio da partida final?", "destaques": ["AVÓ", "CELULAR", "FINAL"] },
+    { "cena": 1, "fala": "Nos primeiros segundos ela aperta todos os botões errados, mas de repente ela descobre onde fica o botão de pular,", "destaques": ["ERRADOS", "PULAR"] },
+    { "cena": 2, "fala": "portanto o boneco dela dispara pelo mapa desviando dos espinhos enquanto o rival tenta derrubar ela na lava,", "destaques": ["DISPARA", "ESPINHOS", "LAVA"] },
+    { "cena": 3, "fala": "mas quando a barra de vida chega quase no zero, ela ativa o salto duplo com a maior calma do mundo,", "destaques": ["ZERO", "DUPLO", "CALMA"] },
+    { "cena": 4, "fala": "portanto ela cruza o portão da fase noventa e nove em primeiro lugar sem perder nem um ponto,", "destaques": ["NOVENTA", "PRIMEIRO"] },
+    { "cena": 5, "fala": "mas na hora que devolve o aparelho ela ainda pergunta se esse jogo não tem um modo mais difícil,", "destaques": ["DEVOLVE", "DIFÍCIL"] },
+    { "cena": 6, "fala": "e se ela pedir outra rodada amanhã, comenta VOVÓ para liberar a continuação!", "destaques": ["VOVÓ", "CONTINUAÇÃO"] }
+  ]
+}

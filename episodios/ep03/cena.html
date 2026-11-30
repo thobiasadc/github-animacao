@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>EP03 - Avo na Partida Final (Molde Viral)</title>
+<style>
+  html, body { margin: 0; padding: 0; overflow: hidden; background: #07090e; display: flex; justify-content: center; align-items: center; height: 100vh; font-family: system-ui, -apple-system, sans-serif; }
+  canvas { display: block; background: #0d1117; box-shadow: 0 0 40px rgba(0,0,0,0.85); }
+  #hud-local { position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); background: rgba(15,23,42,0.92); color: #fff; padding: 6px 14px; border-radius: 999px; font-size: 13px; display: none; gap: 10px; align-items: center; border: 1px solid rgba(255,255,255,0.2); z-index: 10; }
+  #hud-local button { background: #facc15; color: #000; border: 0; border-radius: 999px; padding: 4px 12px; font-weight: 800; cursor: pointer; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hud-local">
+  <button id="btnPlay">Pausar</button>
+  <span id="lblTempo">00.0s</span>
+</div>
+<script>
+const canvas = document.getElementById('c');
+const ctx = canvas.getContext('2d');
+window.TIMESTAMPS = { duracao_total: 42.0, palavras: [] };
+
+function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+function lerp(a, b, t) { return a + (b - a) * clamp(t, 0, 1); }
+
+function desenharHUD(W, H, fase, moedas, vidaPct, botaoAtivo) {
+  ctx.save();
+  // Barra superior estilo jogo de blocos
+  ctx.fillStyle = 'rgba(15, 23, 42, 0.82)';
+  ctx.beginPath(); ctx.roundRect(W * 0.06, H * 0.05, W * 0.88, H * 0.065, 16); ctx.fill();
+
+  // Barra de vida
+  ctx.fillStyle = '#334155';
+  ctx.fillRect(W * 0.10, H * 0.072, W * 0.34, 18);
+  ctx.fillStyle = vidaPct > 0.3 ? '#22c55e' : '#ef4444';
+  ctx.fillRect(W * 0.10, H * 0.072, W * 0.34 * vidaPct, 18);
+  ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.strokeRect(W * 0.10, H * 0.072, W * 0.34, 18);
+
+  // Placa de Fase + Moedas
+  ctx.fillStyle = '#facc15';
+  ctx.font = `900 ${Math.round(W * 0.036)}px system-ui, sans-serif`;
+  ctx.textAlign = 'right';
+  ctx.fillText(`FASE ${fase}  •$${moedas}`, W * 0.90, H * 0.092);
+
+  // Botoes virtuais na tela (PULAR / TURBO)
+  if (botaoAtivo) {
+    const pulso = 1 + Math.sin(Date.now() * 0.01) * 0.04;
+    ctx.translate(W * 0.80, H * 0.64);
+    ctx.scale(pulso, pulso);
+    ctx.fillStyle = botaoAtivo === 'PULAR' ? '#22c55e' : '#f97316';
+    ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.arc(0, 0, W * 0.085, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#ffffff';
+    ctx.font = `900 ${Math.round(W * 0.032)}px system-ui, sans-serif`;
+    ctx.textAlign = 'center';
+    ctx.fillText(botaoAtivo, 0, 6);
+  }
+  ctx.restore();
+}
+
+function desenharBalao(W, H, x, y, texto) {
+  ctx.save();
+  ctx.font = `800 ${Math.round(W * 0.036)}px system-ui, sans-serif`;
+  const pad = 18;
+  const tw = ctx.measureText(texto).width + pad * 2;
+  ctx.fillStyle = '#ffffff';
+  ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 5;
+  ctx.beginPath(); ctx.roundRect(x - tw * 0.5, y - 34, tw, 54, 18); ctx.fill(); ctx.stroke();
+  // Rabicho do balao
+  ctx.beginPath(); ctx.moveTo(x - 10, y + 20); ctx.lineTo(x, y + 36); ctx.lineTo(x + 12, y + 20); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#0f172a'; ctx.textAlign = 'center';
+  ctx.fillText(texto, x, y);
+  ctx.restore();
+}
+
+function desenharBoneco(opts) {
+  const { tipo, x, y, escala = 1, dir = 1, andando = 0, pulando = false, falando = false, expressao = 'normal', suor = false, raiva = false, frame = 0, t = 0 } = opts;
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(escala * dir, escala);
+  ctx.strokeStyle = '#0f172a';
+  ctx.lineWidth = 6;
+  ctx.lineJoin = 'round';
+
+  const passo = pulando ? 0.55 : Math.sin(t * 14) * andando * 0.5;
+  const corCalca = tipo === 'avo' ? '#581c87' : (tipo === 'rival' ? '#7f1d1d' : '#1d4ed8');
+  const corCamisa = tipo === 'avo' ? '#c084fc' : (tipo === 'rival' ? '#ef4444' : '#facc15');
+
+  // Pernas
+  ctx.save(); ctx.translate(-18, 122); ctx.rotate(-passo);
+  ctx.fillStyle = corCalca; ctx.beginPath(); ctx.roundRect(-17, 0, 34, 72, 10); ctx.fill(); ctx.stroke(); ctx.restore();
+  ctx.save(); ctx.translate(18, 122); ctx.rotate(passo);
+  ctx.fillStyle = corCalca; ctx.beginPath(); ctx.roundRect(-17, 0, 34, 72, 10); ctx.fill(); ctx.stroke(); ctx.restore();
+
+  // Braco tras + Tronco + Braco frente
+  ctx.save(); ctx.translate(-56, 34); ctx.rotate(passo * 0.85);
+  ctx.fillStyle = corCamisa; ctx.beginPath(); ctx.roundRect(-15, 0, 30, 80, 10); ctx.fill(); ctx.stroke(); ctx.restore();
+
+  ctx.fillStyle = corCamisa;
+  ctx.beginPath(); ctx.roundRect(-54, 28, 108, 102, 14); ctx.fill(); ctx.stroke();
+
+  // Cabeca
+  ctx.fillStyle = '#fde047';
+  ctx.beginPath(); ctx.roundRect(-66, -106, 132, 130, 18); ctx.fill(); ctx.stroke();
+
+  if (tipo === 'avo') {
+    // Cabelo branco com coque + oculos redondos
+    ctx.fillStyle = '#e2e8f0';
+    ctx.beginPath(); ctx.arc(-14, -124, 34, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.roundRect(-70, -112, 140, 34, 14); ctx.fill(); ctx.stroke();
+  } else if (tipo === 'bento') {
+    ctx.fillStyle = '#2563eb';
+    ctx.beginPath(); ctx.roundRect(-68, -114, 136, 35, 12); ctx.fill(); ctx.stroke();
+    ctx.fillRect(0, -94, 88, 15); ctx.strokeRect(0, -94, 88, 15);
+  } else {
+    // Faixa ninja vermelha do rival
+    ctx.fillStyle = '#dc2626';
+    ctx.fillRect(-68, -94, 136, 22); ctx.strokeRect(-68, -94, 136, 22);
+  }
+
+  // Olhos + piscada
+  const piscando = (frame % 88) < 3;
+  ctx.fillStyle = '#0f172a';
+  if (piscando) {
+    ctx.fillRect(-24, -46, 24, 6); ctx.fillRect(16, -46, 24, 6);
+  } else {
+    const r = expressao === 'choque' ? 13 : 10;
+    ctx.beginPath(); ctx.arc(-12, -44, r, 0, Math.PI * 2); ctx.arc(30, -44, r, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#fff';
+    ctx.beginPath(); ctx.arc(-9, -47, 4, 0, Math.PI * 2); ctx.arc(33, -47, 4, 0, Math.PI * 2); ctx.fill();
+  }
+
+  if (tipo === 'avo') {
+    ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.arc(-12, -44, 20, 0, Math.PI * 2); ctx.stroke();
+    ctx.beginPath(); ctx.arc(30, -44, 20, 0, Math.PI * 2); ctx.stroke();
+  }
+
+  // Sobrancelhas
+  ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 6;
+  ctx.beginPath();
+  if (expressao === 'bravo') {
+    ctx.moveTo(-28, -72); ctx.lineTo(2, -60); ctx.moveTo(44, -72); ctx.lineTo(14, -60);
+  } else {
+    ctx.moveTo(-28, -68); ctx.lineTo(2, -72); ctx.moveTo(44, -68); ctx.lineTo(14, -72);
+  }
+  ctx.stroke();
+
+  // Boca
+  ctx.fillStyle = '#e11d48';
+  ctx.beginPath();
+  if (falando && Math.sin(t * 22) > -0.2) {
+    ctx.ellipse(10, -8, 17, 10 + Math.abs(Math.sin(t * 22)) * 12, 0, 0, Math.PI * 2);
+  } else if (expressao === 'choque') {
+    ctx.arc(10, -6, 15, 0, Math.PI * 2);
+  } else {
+    ctx.arc(10, -14, 19, 0.15 * Math.PI, 0.85 * Math.PI);
+  }
+  ctx.fill(); ctx.stroke();
+
+  // Detalhes expressivos do molde viral: gota de suor ou veia de raiva
+  if (suor) {
+    ctx.fillStyle = '#38bdf8'; ctx.strokeStyle = '#0284c7'; ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(-52, -75); ctx.quadraticCurveTo(-64, -50, -52, -44); ctx.quadraticCurveTo(-40, -50, -52, -75);
+    ctx.fill(); ctx.stroke();
+  }
+  if (raiva) {
+    ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 5;
+    ctx.beginPath();
+    ctx.moveTo(-46, -86); ctx.lineTo(-36, -78); ctx.lineTo(-46, -70);
+    ctx.moveTo(-26, -86); ctx.lineTo(-34, -78); ctx.lineTo(-26, -70);
+    ctx.stroke();
+  }
+
+  ctx.save(); ctx.translate(50, 40); ctx.rotate(-passo * 0.85);
+  ctx.fillStyle = corCamisa; ctx.beginPath(); ctx.roundRect(-14, 0, 28, 76, 10); ctx.fill(); ctx.stroke(); ctx.restore();
+  ctx.restore();
+}
+
+window.renderFrame = function(frame, fps) {
+  if (navigator.webdriver === true) {
+    canvas.width = window.innerWidth || 1080;
+    canvas.height = window.innerHeight || 1920;
+  } else {
+    const hWin = window.innerHeight || 900;
+    canvas.height = hWin;
+    canvas.width = Math.round(hWin * (9 / 16));
+  }
+  const W = canvas.width, H = canvas.height, s = W / 540, t = frame / fps;
+  const palavras = (window.TIMESTAMPS && window.TIMESTAMPS.palavras) || [];
+  const durTotal = (window.TIMESTAMPS && window.TIMESTAMPS.duracao_total) || 42.0;
+  const atual = palavras.find(p => t >= p.start && t <= p.end);
+  const ultima = palavras.filter(p => p.start <= t).pop();
+  const falando = Boolean(atual);
+
+  const b = [0];
+  for (let i = 1; i <= 6; i++) {
+    const p = palavras.find(x => x.bloco === i);
+    b[i] = p ? p.start : (i * (durTotal / 7));
+  }
+
+  if (t < b[1]) {
+    // CENA 1: Close de susto no Bento com gota de suor -> Corte para maos da Avo segurando celular
+    const meio = b[1] * 0.55;
+    ctx.fillStyle = '#1e293b'; ctx.fillRect(0, 0, W, H);
+    if (t < meio) {
+      desenharBoneco({ tipo: 'bento', x: W * 0.5, y: H * 0.55, escala: s * 1.48, falando, expressao: 'choque', suor: true, frame, t });
+    } else {
+      // POV maos segurando celular na horizontal
+      ctx.fillStyle = '#0f172a'; ctx.beginPath(); ctx.roundRect(W * 0.12, H * 0.28, W * 0.76, H * 0.36, 28); ctx.fill();
+      ctx.fillStyle = '#38bdf8'; ctx.fillRect(W * 0.16, H * 0.31, W * 0.68, H * 0.30);
+      desenharBoneco({ tipo: 'avo', x: W * 0.5, y: H * 0.48, escala: s * 0.55, falando: false, frame, t });
+      desenharBalao(W, H, W * 0.5, H * 0.22, "ONDE ANDA NISSO?");
+    }
+  } else if (t < b[2]) {
+    // CENA 2: Dentro do jogo (Fase 1) -> Aperta botoes errados -> Descobre botao PULAR
+    const meio = (b[1] + b[2]) * 0.5;
+    ctx.fillStyle = '#0284c7'; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = '#16a34a'; ctx.fillRect(0, H * 0.72, W, H * 0.28);
+    if (t < meio) {
+      desenharBoneco({ tipo: 'avo', x: W * 0.36, y: H * 0.54, escala: s * 0.95, andando: 1, expressao: 'choque', suor: true, frame, t });
+      desenharHUD(W, H, 1, 0, 1.0, 'ERRADO');
+    } else {
+      const p = clamp((t - meio) / (b[2] - meio), 0, 1);
+      desenharBoneco({ tipo: 'avo', x: lerp(W * 0.36, W * 0.66, p), y: H * 0.54 - Math.sin(p * Math.PI) * (H * 0.22), escala: s * 0.95, pulando: true, frame, t });
+      desenharHUD(W, H, 1, 15, 1.0, 'PULAR');
+    }
+  } else if (t < b[3]) {
+    // CENA 3: Corrida desviando de espinhos + Rival tentando empurrar na lava
+    const p = clamp((t - b[2]) / (b[3] - b[2]), 0, 1);
+    ctx.fillStyle = '#1e1b4b'; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = '#334155'; ctx.fillRect(0, H * 0.72, W * 0.68, H * 0.28);
+    ctx.fillStyle = '#ea580c'; ctx.fillRect(W * 0.68, H * 0.75, W * 0.32, H * 0.25);
+    desenharBoneco({ tipo: 'avo', x: lerp(W * 0.25, W * 0.56, p), y: H * 0.54, escala: s * 0.92, andando: 1.3, frame, t });
+    desenharBoneco({ tipo: 'rival', x: lerp(W * 0.12, W * 0.42, p), y: H * 0.54, escala: s * 0.92, andando: 1.3, expressao: 'bravo', frame, t });
+    desenharHUD(W, H, 42, Math.floor(40 + p * 60), 0.45, 'CORRER');
+  } else if (t < b[4]) {
+    // CENA 4: Close de raiva controlada + Salto duplo com vida quase no zero
+    const meio = (b[3] + b[4]) * 0.5;
+    ctx.fillStyle = '#31102f'; ctx.fillRect(0, 0, W, H);
+    if (t < meio) {
+      desenharBoneco({ tipo: 'avo', x: W * 0.5, y: H * 0.55, escala: s * 1.45, expressao: 'bravo', raiva: true, frame, t });
+      desenharHUD(W, H, 78, 120, 0.15, null);
+    } else {
+      const p = clamp((t - meio) / (b[4] - meio), 0, 1);
+      desenharBoneco({ tipo: 'avo', x: lerp(W * 0.28, W * 0.74, p), y: H * 0.44 - Math.sin(p * Math.PI) * (H * 0.25), escala: s * 0.95, pulando: true, expressao: 'bravo', frame, t });
+      desenharHUD(W, H, 78, 150, 0.15, '2X PULO');
+    }
+  } else if (t < b[5]) {
+    // CENA 5: Portao da FASE 99 em 1o lugar
+    const p = clamp((t - b[4]) / (b[5] - b[4]), 0, 1);
+    ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = '#15803d'; ctx.fillRect(0, H * 0.72, W, H * 0.28);
+    // Arco do Portao FASE 99
+    ctx.strokeStyle = '#facc15'; ctx.lineWidth = 12;
+    ctx.strokeRect(W * 0.62, H * 0.34, W * 0.26, H * 0.38);
+    ctx.fillStyle = '#facc15'; ctx.font = `900 ${Math.round(W * 0.042)}px system-ui, sans-serif`; ctx.textAlign = 'center';
+    ctx.fillText('FASE 99', W * 0.75, H * 0.31);
+    desenharBoneco({ tipo: 'avo', x: lerp(W * 0.22, W * 0.75, p), y: H * 0.54, escala: s * 0.95, andando: 1.2, frame, t });
+    desenharHUD(W, H, 99, 999, 0.15, null);
+  } else if (t < b[6]) {
+    // CENA 6: Avo devolve o celular perguntando se tem modo mais dificil
+    ctx.fillStyle = '#fef3c7'; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = '#94a3b8'; ctx.fillRect(0, H * 0.72, W, H * 0.28);
+    desenharBoneco({ tipo: 'avo', x: W * 0.35, y: H * 0.54, escala: s * 1.0, falando, frame, t });
+    desenharBoneco({ tipo: 'bento', x: W * 0.70, y: H * 0.56, escala: s * 0.92, dir: -1, expressao: 'choque', suor: true, frame, t });
+    desenharBalao(W, H, W * 0.38, H * 0.25, "TEM MODO DIFÍCIL?");
+  } else {
+    // CENA 7: Close final do Bento travado + CTA VOVO
+    ctx.fillStyle = '#fef3c7'; ctx.fillRect(0, 0, W, H);
+    desenharBoneco({ tipo: 'bento', x: W * 0.5, y: H * 0.55, escala: s * 1.45, falando, expressao: 'choque', suor: true, frame, t });
+  }
+
+  // Legenda cinetica na zona segura inferior
+  const pal = atual || ultima;
+  if (pal && pal.word && (t - pal.start) < 1.2) {
+    ctx.save();
+    const fontSize = Math.round(W * (pal.destaque ? 0.092 : 0.075));
+    ctx.font = `900 ${fontSize}px system-ui, sans-serif`;
+    ctx.textAlign = 'center';
+    const texto = pal.word.toUpperCase();
+    ctx.lineWidth = Math.max(8, W * 0.018);
+    ctx.strokeStyle = '#000000';
+    ctx.strokeText(texto, W * 0.5, H * 0.82);
+    ctx.fillStyle = pal.destaque ? '#facc15' : '#ffffff';
+    ctx.fillText(texto, W * 0.5, H * 0.82);
+    ctx.restore();
+  }
+};
+
+if (navigator.webdriver !== true) {
+  const hud = document.getElementById('hud-local');
+  const btn = document.getElementById('btnPlay');
+  const lbl = document.getElementById('lblTempo');
+  hud.style.display = 'flex';
+  let tocando = true, f = 0;
+  btn.onclick = () => { tocando = !tocando; btn.textContent = tocando ? 'Pausar' : 'Play'; };
+  setInterval(() => {
+    if (tocando) {
+      window.renderFrame(f, 60);
+      lbl.textContent = (f / 60).toFixed(1) + 's';
+      f = (f + 1) % (42 * 60);
+    }
+  }, 1000 / 60);
+}
+</script>
+</body>
+</html>
