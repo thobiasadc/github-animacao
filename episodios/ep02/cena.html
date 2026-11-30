@@ -2,11 +2,11 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<title>EP02 - Mae no Jogo de Blocos</title>
+<title>EP02 - Mae no Jogo de Blocos (Direcao Inteligente)</title>
 <style>
-  html, body { margin: 0; padding: 0; overflow: hidden; background: #090b10; font-family: system-ui, -apple-system, sans-serif; }
-  canvas { display: block; width: 100vw; height: 100vh; object-fit: contain; }
-  #hud-local { position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%); background: rgba(15,23,42,0.85); color: #fff; padding: 6px 14px; border-radius: 999px; font-size: 13px; display: none; gap: 10px; align-items: center; border: 1px solid rgba(255,255,255,0.15); z-index: 10; }
+  html, body { margin: 0; padding: 0; overflow: hidden; background: #07090e; display: flex; justify-content: center; align-items: center; height: 100vh; font-family: system-ui, -apple-system, sans-serif; }
+  canvas { display: block; background: #0d1117; box-shadow: 0 0 40px rgba(0,0,0,0.8); }
+  #hud-local { position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); background: rgba(15,23,42,0.9); color: #fff; padding: 6px 14px; border-radius: 999px; font-size: 13px; display: none; gap: 10px; align-items: center; border: 1px solid rgba(255,255,255,0.18); z-index: 10; }
   #hud-local button { background: #facc15; color: #000; border: 0; border-radius: 999px; padding: 4px 12px; font-weight: 800; cursor: pointer; }
 </style>
 </head>
@@ -20,286 +20,315 @@
 const canvas = document.getElementById('c');
 const ctx = canvas.getContext('2d');
 
-// Fallback local caso aberto direto no navegador sem timestamps.json
-window.TIMESTAMPS = {
-  duracao_total: 48.0,
-  palavras: [
-    { cena: 0, word: "E SE SUA", start: 0.0, end: 0.7, destaque: false },
-    { cena: 0, word: "MÃE", start: 0.7, end: 1.4, destaque: true },
-    { cena: 0, word: "ENTRASSE NO", start: 1.4, end: 2.2, destaque: false },
-    { cena: 0, word: "JOGO DE BLOCOS?", start: 2.2, end: 3.4, destaque: true },
-    { cena: 1, word: "ELA NÃO SABE", start: 3.4, end: 5.2, destaque: false },
-    { cena: 1, word: "ANDAR", start: 5.2, end: 6.5, destaque: true },
-    { cena: 1, word: "MAS DESCOBRIU", start: 6.5, end: 8.2, destaque: false },
-    { cena: 1, word: "PULAR!", start: 8.2, end: 10.0, destaque: true },
-    { cena: 2, word: "PEGOU TODAS AS", start: 10.0, end: 12.2, destaque: false },
-    { cena: 2, word: "MOEDAS", start: 12.2, end: 14.0, destaque: true },
-    { cena: 2, word: "DA SUA", start: 14.0, end: 15.5, destaque: false },
-    { cena: 2, word: "BASE!", start: 15.5, end: 17.5, destaque: true },
-    { cena: 3, word: "TENTARAM TE JOGAR NA", start: 17.5, end: 20.0, destaque: false },
-    { cena: 3, word: "LAVA", start: 20.0, end: 21.8, destaque: true },
-    { cena: 3, word: "ELA ATIVOU MODO", start: 21.8, end: 23.8, destaque: false },
-    { cena: 3, word: "TURBO!", start: 23.8, end: 25.8, destaque: true },
-    { cena: 4, word: "ATRAVESSOU A", start: 25.8, end: 27.6, destaque: false },
-    { cena: 4, word: "TORRE", start: 27.6, end: 29.4, destaque: true },
-    { cena: 4, word: "DESVIANDO DOS", start: 29.4, end: 31.4, destaque: false },
-    { cena: 4, word: "LASERS!", start: 31.4, end: 33.6, destaque: true },
-    { cena: 5, word: "ELA", start: 33.6, end: 34.8, destaque: false },
-    { cena: 5, word: "VENCEU", start: 34.8, end: 36.8, destaque: true },
-    { cena: 5, word: "E MANDOU LAVAR", start: 36.8, end: 39.2, destaque: false },
-    { cena: 5, word: "A LOUÇA!", start: 39.2, end: 41.5, destaque: true },
-    { cena: 6, word: "COMENTA", start: 41.5, end: 43.8, destaque: false },
-    { cena: 6, word: "MÃE", start: 43.8, end: 46.2, destaque: true },
-    { cena: 6, word: "PRA PARTE DOIS!", start: 46.2, end: 48.0, destaque: true }
-  ]
-};
+window.TIMESTAMPS = { duracao_total: 35.0, palavras: [] };
 
-function mulberry32(a) {
-  return function() {
-    var t = a += 0x6D2B79F5;
-    t = Math.imul(t ^ t >>> 15, t | 1);
-    t ^= t + Math.imul(t ^ t >>> 7, t | 61);
-    return ((t ^ t >>> 14) >>> 0) / 4294967296;
-  }
-}
+function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+function lerp(a, b, t) { return a + (b - a) * clamp(t, 0, 1); }
+function easeOutBack(x) { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); }
 
-function desenharCenario(cena, W, H, t, beatCorte) {
-  if (cena === 0 || cena === 1) {
-    // Quarto Gamer / Sala com janela e monitor
-    const g = ctx.createLinearGradient(0, 0, 0, H);
-    g.addColorStop(0, beatCorte % 2 === 0 ? '#1e293b' : '#172554');
-    g.addColorStop(1, '#0f172a');
-    ctx.fillStyle = g;
-    ctx.fillRect(0, 0, W, H);
-
-    // Chao de madeira
-    ctx.fillStyle = '#78350f';
-    ctx.fillRect(0, H * 0.72, W, H * 0.28);
-    ctx.strokeStyle = '#451a03';
-    ctx.lineWidth = 4;
-    for (let x = 0; x < W; x += W * 0.2) {
-      ctx.beginPath(); ctx.moveTo(x, H * 0.72); ctx.lineTo(x - 40, H); ctx.stroke();
-    }
-
-    // Janela com nuvens
-    ctx.fillStyle = '#38bdf8';
-    ctx.fillRect(W * 0.1, H * 0.14, W * 0.34, H * 0.22);
-    ctx.strokeStyle = '#f8fafc'; ctx.lineWidth = 8;
-    ctx.strokeRect(W * 0.1, H * 0.14, W * 0.34, H * 0.22);
-  } else if (cena === 2) {
-    // Mapa de blocos verde e ceu azul + moedas girando
-    const g = ctx.createLinearGradient(0, 0, 0, H);
-    g.addColorStop(0, '#0284c7');
-    g.addColorStop(1, '#7dd3fc');
-    ctx.fillStyle = g;
-    ctx.fillRect(0, 0, W, H);
-
-    // Plataformas de blocos
-    ctx.fillStyle = '#16a34a';
-    ctx.fillRect(0, H * 0.73, W, H * 0.06);
-    ctx.fillStyle = '#854d0e';
-    ctx.fillRect(0, H * 0.79, W, H * 0.21);
-
-    // Moedas douradas flutuantes
-    for (let i = 0; i < 6; i++) {
-      const mx = ((i * 190 + t * 140) % (W + 80)) - 40;
-      const my = H * 0.25 + Math.sin(t * 5 + i) * 35;
-      ctx.fillStyle = '#facc15';
-      ctx.strokeStyle = '#854d0e';
-      ctx.lineWidth = 5;
-      ctx.beginPath();
-      ctx.ellipse(mx, my, 24 * Math.abs(Math.cos(t * 4 + i)) + 8, 28, 0, 0, Math.PI * 2);
-      ctx.fill(); ctx.stroke();
-    }
-  } else if (cena === 3 || cena === 4) {
-    // Arena de Lava e Torre de Lasers
-    const g = ctx.createLinearGradient(0, 0, 0, H);
-    g.addColorStop(0, '#2e1065');
-    g.addColorStop(0.7, '#7f1d1d');
-    g.addColorStop(1, '#ea580c');
-    ctx.fillStyle = g;
-    ctx.fillRect(0, 0, W, H);
-
-    // Lava ondulante na base
-    ctx.fillStyle = '#f97316';
-    ctx.fillRect(0, H * 0.78, W, H * 0.22);
-
-    // Lasers vermelhos cruzando a tela
-    for (let i = 0; i < 4; i++) {
-      const ly = H * (0.2 + i * 0.14) + Math.sin(t * 6 + i) * 25;
-      ctx.strokeStyle = '#ef4444';
-      ctx.lineWidth = 10;
-      ctx.beginPath(); ctx.moveTo(0, ly); ctx.lineTo(W, ly + (i % 2 === 0 ? 60 : -60)); ctx.stroke();
-      ctx.strokeStyle = '#fecaca';
-      ctx.lineWidth = 3;
-      ctx.stroke();
-    }
-  } else {
-    // Podio Dourado Final + Confetes
-    const g = ctx.createLinearGradient(0, 0, 0, H);
-    g.addColorStop(0, '#312e81');
-    g.addColorStop(1, '#1e1b4b');
-    ctx.fillStyle = g;
-    ctx.fillRect(0, 0, W, H);
-
-    ctx.fillStyle = '#eab308';
-    ctx.fillRect(W * 0.22, H * 0.68, W * 0.56, H * 0.32);
-    ctx.strokeStyle = '#111827'; ctx.lineWidth = 6;
-    ctx.strokeRect(W * 0.22, H * 0.68, W * 0.56, H * 0.32);
-  }
-
-  // Linhas de velocidade radiais nas trocas
-  ctx.strokeStyle = 'rgba(255,255,255,0.09)';
-  ctx.lineWidth = 3;
-  for (let i = 0; i < 14; i++) {
-    const ang = (i / 14) * Math.PI * 2 + beatCorte * 0.4;
-    ctx.beginPath();
-    ctx.moveTo(W * 0.5 + Math.cos(ang) * W * 0.18, H * 0.44 + Math.sin(ang) * W * 0.18);
-    ctx.lineTo(W * 0.5 + Math.cos(ang) * W * 0.95, H * 0.44 + Math.sin(ang) * W * 0.95);
-    ctx.stroke();
-  }
-}
-
-function desenharPersonagem(tipo, cx, cy, escala, falando, expressao, frame, t) {
+// Desenha boneco articulado de corpo inteiro (frente ou perfil com pernas e bracos)
+function desenharBoneco(opts) {
+  const { tipo, x, y, escala = 1, dir = 1, andando = 0, pulando = false, falando = false, expressao = 'normal', prop = null, aura = false, frame = 0, t = 0 } = opts;
   ctx.save();
-  ctx.translate(cx, cy);
-  ctx.scale(escala, escala);
-  const lw = 6;
-  ctx.strokeStyle = '#111118';
-  ctx.lineWidth = lw;
+  ctx.translate(x, y);
+  ctx.scale(escala * dir, escala);
 
-  // Corpo de bloco (camisa + bracos animados)
-  const bracoAng = Math.sin(t * 14) * (expressao === 'turbo' ? 0.7 : 0.25);
-  ctx.fillStyle = tipo === 'mae' ? '#ec4899' : (tipo === 'rival' ? '#22c55e' : '#facc15');
-  // Braco esquerdo
-  ctx.save(); ctx.translate(-95, 70); ctx.rotate(bracoAng);
-  ctx.beginPath(); ctx.roundRect(-24, 0, 44, 115, 12); ctx.fill(); ctx.stroke(); ctx.restore();
-  // Braco direito
-  ctx.save(); ctx.translate(95, 70); ctx.rotate(-bracoAng);
-  ctx.beginPath(); ctx.roundRect(-20, 0, 44, 115, 12); ctx.fill(); ctx.stroke(); ctx.restore();
+  if (aura) {
+    const grd = ctx.createRadialGradient(0, 0, 20, 0, 0, 190);
+    grd.addColorStop(0, 'rgba(250, 204, 21, 0.65)');
+    grd.addColorStop(0.6, 'rgba(249, 115, 22, 0.25)');
+    grd.addColorStop(1, 'rgba(249, 115, 22, 0)');
+    ctx.fillStyle = grd;
+    ctx.beginPath(); ctx.arc(0, 0, 190, 0, Math.PI * 2); ctx.fill();
+  }
+
+  ctx.strokeStyle = '#0f172a';
+  ctx.lineWidth = 6;
+  ctx.lineJoin = 'round';
+
+  const passo = pulando ? 0.55 : Math.sin(t * 14) * andando * 0.55;
+  const corCalca = tipo === 'mae' ? '#1e3a8a' : (tipo === 'rival' ? '#14532d' : '#1d4ed8');
+  const corCamisa = tipo === 'mae' ? '#ec4899' : (tipo === 'rival' ? '#22c55e' : '#facc15');
+
+  // Perna traseira
+  ctx.save(); ctx.translate(-18, 125); ctx.rotate(-passo);
+  ctx.fillStyle = corCalca; ctx.beginPath(); ctx.roundRect(-18, 0, 36, 75, 10); ctx.fill(); ctx.stroke();
+  ctx.restore();
+
+  // Perna dianteira
+  ctx.save(); ctx.translate(18, 125); ctx.rotate(passo);
+  ctx.fillStyle = corCalca; ctx.beginPath(); ctx.roundRect(-18, 0, 36, 75, 10); ctx.fill(); ctx.stroke();
+  ctx.restore();
+
+  // Braco traseiro
+  ctx.save(); ctx.translate(-58, 35); ctx.rotate(passo * 0.9);
+  ctx.fillStyle = corCamisa; ctx.beginPath(); ctx.roundRect(-16, 0, 32, 82, 10); ctx.fill(); ctx.stroke();
+  ctx.restore();
+
   // Tronco
-  ctx.beginPath(); ctx.roundRect(-80, 65, 160, 145, 16); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = corCamisa;
+  ctx.beginPath(); ctx.roundRect(-56, 28, 112, 105, 14); ctx.fill(); ctx.stroke();
 
-  // Cabeca de bloco
+  // Cabeca
   ctx.fillStyle = '#fde047';
-  ctx.beginPath(); ctx.roundRect(-95, -115, 190, 180, 22); ctx.fill(); ctx.stroke();
+  ctx.beginPath(); ctx.roundRect(-68, -108, 136, 132, 18); ctx.fill(); ctx.stroke();
 
+  // Cabelo / Bone
   if (tipo === 'mae') {
-    // Coque de cabelo castanho + oculos
     ctx.fillStyle = '#451a03';
-    ctx.beginPath(); ctx.arc(0, -138, 46, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-    ctx.beginPath(); ctx.roundRect(-100, -122, 200, 44, 16); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.arc(-10, -124, 34, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.roundRect(-72, -114, 144, 34, 14); ctx.fill(); ctx.stroke();
   } else if (tipo === 'bento') {
-    // Bone azul do Bento
     ctx.fillStyle = '#2563eb';
-    ctx.beginPath(); ctx.roundRect(-98, -128, 196, 48, 14); ctx.fill(); ctx.stroke();
-    ctx.fillRect(-10, -102, 125, 22); ctx.strokeRect(-10, -102, 125, 22);
+    ctx.beginPath(); ctx.roundRect(-70, -116, 140, 36, 12); ctx.fill(); ctx.stroke();
+    ctx.fillRect(0, -96, 92, 16); ctx.strokeRect(0, -96, 92, 16);
   }
 
-  // Olhos + piscada deterministica
-  const piscando = (frame % 85) < 4;
-  ctx.fillStyle = '#111118';
+  // Olhos (deslocados levemente para frente para dar direcao de olhar)
+  const piscando = (frame % 90) < 3;
+  ctx.fillStyle = '#0f172a';
   if (piscando) {
-    ctx.fillRect(-55, -35, 36, 8);
-    ctx.fillRect(19, -35, 36, 8);
+    ctx.fillRect(-26, -48, 26, 6);
+    ctx.fillRect(16, -48, 26, 6);
   } else {
-    const rOlho = expressao === 'choque' ? 18 : 14;
-    ctx.beginPath(); ctx.arc(-37, -32, rOlho, 0, Math.PI * 2); ctx.arc(37, -32, rOlho, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = '#ffffff';
-    ctx.beginPath(); ctx.arc(-41, -36, 5, 0, Math.PI * 2); ctx.arc(33, -36, 5, 0, Math.PI * 2); ctx.fill();
+    const r = expressao === 'choque' ? 13 : 10;
+    ctx.beginPath(); ctx.arc(-13, -46, r, 0, Math.PI * 2); ctx.arc(31, -46, r, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#fff';
+    ctx.beginPath(); ctx.arc(-10, -49, 4, 0, Math.PI * 2); ctx.arc(34, -49, 4, 0, Math.PI * 2); ctx.fill();
   }
 
+  // Oculos da Mae
   if (tipo === 'mae') {
-    ctx.strokeStyle = '#111118'; ctx.lineWidth = 5;
-    ctx.strokeRect(-65, -56, 54, 44);
-    ctx.strokeRect(11, -56, 54, 44);
-    ctx.beginPath(); ctx.moveTo(-11, -34); ctx.lineTo(11, -34); ctx.stroke();
+    ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 4;
+    ctx.strokeRect(-33, -64, 40, 34);
+    ctx.strokeRect(11, -64, 40, 34);
+    ctx.beginPath(); ctx.moveTo(7, -47); ctx.lineTo(11, -47); ctx.stroke();
   }
 
-  // Sobrancelhas expressivas
-  ctx.strokeStyle = '#111118'; ctx.lineWidth = 7;
+  // Sobrancelhas
+  ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 6;
   ctx.beginPath();
   if (expressao === 'turbo' || expressao === 'bravo') {
-    ctx.moveTo(-60, -68); ctx.lineTo(-18, -54);
-    ctx.moveTo(60, -68); ctx.lineTo(18, -54);
+    ctx.moveTo(-30, -74); ctx.lineTo(2, -62);
+    ctx.moveTo(46, -74); ctx.lineTo(14, -62);
   } else {
-    ctx.moveTo(-60, -62); ctx.lineTo(-18, -68);
-    ctx.moveTo(60, -62); ctx.lineTo(18, -68);
+    ctx.moveTo(-30, -70); ctx.lineTo(2, -74);
+    ctx.moveTo(46, -70); ctx.lineTo(14, -74);
   }
   ctx.stroke();
 
-  // Boca sincronizada com a fala
+  // Boca (sincronizada por silaba com fechamento natural)
   ctx.fillStyle = '#e11d48';
   ctx.beginPath();
-  if (falando) {
-    const hBoca = 14 + Math.abs(Math.sin(t * 26)) * 22;
-    ctx.ellipse(0, 22, 30, hBoca, 0, 0, Math.PI * 2);
+  const pulsoSilaba = Math.sin(t * 22);
+  if (falando && pulsoSilaba > -0.2) {
+    const hBoca = 8 + Math.abs(pulsoSilaba) * 14;
+    ctx.ellipse(10, -8, 18, hBoca, 0, 0, Math.PI * 2);
   } else if (expressao === 'choque') {
-    ctx.arc(0, 24, 22, 0, Math.PI * 2);
+    ctx.arc(10, -6, 15, 0, Math.PI * 2);
   } else {
-    ctx.arc(0, 14, 28, 0.15 * Math.PI, 0.85 * Math.PI);
+    ctx.arc(10, -14, 20, 0.15 * Math.PI, 0.85 * Math.PI);
   }
   ctx.fill(); ctx.stroke();
+
+  // Braco dianteiro + Objeto na mao (controle, espada/bloco ou esponja)
+  ctx.save();
+  ctx.translate(52, 42);
+  ctx.rotate(prop ? -0.65 : -passo * 0.9);
+  ctx.fillStyle = corCamisa;
+  ctx.beginPath(); ctx.roundRect(-14, 0, 30, 78, 10); ctx.fill(); ctx.stroke();
+  if (prop === 'controle') {
+    ctx.fillStyle = '#1e293b';
+    ctx.beginPath(); ctx.roundRect(-10, 68, 56, 30, 10); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#38bdf8'; ctx.fillRect(0, 76, 12, 12);
+    ctx.fillStyle = '#f43f5e'; ctx.beginPath(); ctx.arc(32, 82, 6, 0, Math.PI * 2); ctx.fill();
+  } else if (prop === 'esponja') {
+    ctx.fillStyle = '#fde047';
+    ctx.fillRect(-8, 68, 46, 26); ctx.strokeRect(-8, 68, 46, 26);
+    ctx.fillStyle = '#16a34a';
+    ctx.fillRect(-8, 68, 46, 8);
+  }
+  ctx.restore();
   ctx.restore();
 }
 
 window.renderFrame = function(frame, fps) {
-  const W = canvas.width = window.innerWidth || 1080;
-  const H = canvas.height = window.innerHeight || 1920;
+  // Mantem proporcao 9:16 mesmo quando aberto no monitor horizontal (localhost)
+  if (navigator.webdriver === true) {
+    canvas.width = window.innerWidth || 1080;
+    canvas.height = window.innerHeight || 1920;
+  } else {
+    const hWin = window.innerHeight || 900;
+    canvas.height = hWin;
+    canvas.width = Math.round(hWin * (9 / 16));
+  }
+  const W = canvas.width;
+  const H = canvas.height;
+  const s = W / 540;
   const t = frame / fps;
-  const rand = mulberry32(2026 + Math.floor(t * 3));
 
   const palavras = (window.TIMESTAMPS && window.TIMESTAMPS.palavras) || [];
-  const atual = palavras.find(p => t >= p.start && t <= p.end) || palavras.filter(p => p.start <= t).pop();
-  const cena = atual ? atual.cena : 0;
+  const durTotal = (window.TIMESTAMPS && window.TIMESTAMPS.duracao_total) || 35.0;
+  const atual = palavras.find(p => t >= p.start && t <= p.end);
+  const ultimaPalavra = palavras.filter(p => p.start <= t).pop();
+  const falando = Boolean(atual);
   const destaque = atual && atual.destaque;
 
-  // ~12.8 trocas visuais por 10s (corte a cada 0.78s)
-  const beatCorte = Math.floor(t / 0.78);
-  desenharCenario(cena, W, H, t, beatCorte);
-
-  // Quadro 1 em CLOSE DE ROSTO (>=42% da tela) + 2 jump zooms nos primeiros 2s
-  const isClose = (t < 2.4) || (beatCorte % 2 === 0);
-  const jumpInicial = (t < 2.0 && beatCorte === 1) ? 1.18 : 1.0;
-  const zoom = (isClose ? 1.65 : 1.05) * (destaque ? 1.14 : 1.0) * jumpInicial;
-  const shakeX = destaque ? (rand() - 0.5) * 22 : 0;
-  const bobY = Math.sin(t * 10) * 12;
-
-  const escalaBase = (W / 540) * zoom;
-  const falando = atual && (t >= atual.start && t <= atual.end);
-
-  if (cena === 0 || cena === 6) {
-    const exp = (t > 1.0 && t < 2.2) ? 'choque' : 'feliz';
-    desenharPersonagem('bento', W * 0.5 + shakeX, H * (isClose ? 0.48 : 0.54) + bobY, escalaBase, falando, exp, frame, t);
-  } else if (cena === 1 || cena === 2 || cena === 4 || cena === 5) {
-    const exp = cena >= 4 ? 'turbo' : 'feliz';
-    desenharPersonagem('mae', W * 0.5 + shakeX, H * (isClose ? 0.48 : 0.54) + bobY, escalaBase, falando, exp, frame, t);
-    if (!isClose) {
-      desenharPersonagem('bento', W * 0.22, H * 0.60 - bobY, escalaBase * 0.75, false, 'choque', frame + 15, t);
-    }
-  } else {
-    desenharPersonagem('rival', W * 0.32 + shakeX, H * 0.55 + bobY, escalaBase * 0.9, false, 'bravo', frame, t);
-    desenharPersonagem('mae', W * 0.68 - shakeX, H * 0.52 - bobY, escalaBase * 1.05, falando, 'turbo', frame + 10, t);
+  // Identifica o inicio exato de cada bloco do roteiro pelos timestamps reais
+  const inicioBloco = [0];
+  for (let b = 1; b <= 6; b++) {
+    const p = palavras.find(x => x.bloco === b);
+    inicioBloco[b] = p ? p.start : (b * (durTotal / 7));
   }
 
-  // Legenda cinetica na zona segura inferior
-  if (atual && atual.word) {
+  // TOMADAS INTELIGENTES (mudam conforme a acao narrada, nunca por timer cego)
+  ctx.clearRect(0, 0, W, H);
+
+  if (t < inicioBloco[1]) {
+    // TOMADA 1: Gancho na sala (0s - ~3.3s) -> Close no Bento (0-1.6s) -> Corte para Mae pegando controle (1.6s+)
+    const g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, '#1e293b'); g.addColorStop(1, '#0f172a');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = '#78350f'; ctx.fillRect(0, H * 0.74, W, H * 0.26);
+
+    if (t < inicioBloco[1] * 0.52) {
+      // Quadro 1: Close de rosto do Bento com jump zoom na palavra MAE
+      const z = t > 0.65 ? 1.58 : 1.38;
+      desenharBoneco({ tipo: 'bento', x: W * 0.5, y: H * 0.56, escala: s * z, falando, expressao: t > 0.65 ? 'choque' : 'normal', frame, t });
+    } else {
+      // Corte inteligente: mostra a Mae sentada/em pe segurando o controle na frente da TV
+      ctx.fillStyle = '#020617'; ctx.fillRect(W * 0.56, H * 0.26, W * 0.38, H * 0.26);
+      ctx.fillStyle = '#38bdf8'; ctx.fillRect(W * 0.59, H * 0.28, W * 0.32, H * 0.22);
+      desenharBoneco({ tipo: 'mae', x: W * 0.34, y: H * 0.56, escala: s * 1.15, dir: 1, falando: false, expressao: 'normal', prop: 'controle', frame, t });
+    }
+  } else if (t < inicioBloco[2]) {
+    // TOMADA 2: Dentro do jogo! Fase 1 -> Ela anda batendo na parede -> Depois pula blocos!
+    const meio = (inicioBloco[1] + inicioBloco[2]) * 0.5;
+    const g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, '#0284c7'); g.addColorStop(1, '#bae6fd');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+
+    // Chao e blocos verdes
+    ctx.fillStyle = '#16a34a'; ctx.fillRect(0, H * 0.72, W, H * 0.05);
+    ctx.fillStyle = '#854d0e'; ctx.fillRect(0, H * 0.77, W, H * 0.23);
+
+    if (t < meio) {
+      // Sub-tomada 2A: Parede de tijolos bloqueando ela andando no lugar
+      ctx.fillStyle = '#b91c1c';
+      ctx.fillRect(W * 0.66, H * 0.32, W * 0.24, H * 0.40);
+      ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 5; ctx.strokeRect(W * 0.66, H * 0.32, W * 0.24, H * 0.40);
+      const bump = Math.abs(Math.sin(t * 10)) * 18;
+      desenharBoneco({ tipo: 'mae', x: W * 0.46 + bump, y: H * 0.54, escala: s * 1.0, dir: 1, andando: 1, expressao: 'choque', frame, t });
+    } else {
+      // Sub-tomada 2B: Ela descobre o pulo e salta sobre plataformas flutuantes
+      const p = clamp((t - meio) / (inicioBloco[2] - meio), 0, 1);
+      ctx.fillStyle = '#16a34a'; ctx.fillRect(W * 0.55, H * 0.50, W * 0.35, 34); ctx.strokeRect(W * 0.55, H * 0.50, W * 0.35, 34);
+      const jumpY = H * 0.54 - Math.sin(p * Math.PI) * (H * 0.24);
+      desenharBoneco({ tipo: 'mae', x: lerp(W * 0.28, W * 0.70, p), y: jumpY, escala: s * 0.95, dir: 1, pulando: true, expressao: 'normal', frame, t });
+    }
+  } else if (t < inicioBloco[3]) {
+    // TOMADA 3: Corrida lateral pegando moedas enquanto Bento empilha blocos na base
+    const p = clamp((t - inicioBloco[2]) / (inicioBloco[3] - inicioBloco[2]), 0, 1);
+    const g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, '#0369a1'); g.addColorStop(1, '#7dd3fc');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = '#15803d'; ctx.fillRect(0, H * 0.73, W, H * 0.27);
+
+    // Base de blocos do Bento a esquerda
+    ctx.fillStyle = '#ca8a04';
+    for (let k = 0; k < 3; k++) {
+      ctx.fillRect(W * 0.08, H * (0.62 - k * 0.09), 70, 52);
+      ctx.strokeRect(W * 0.08, H * (0.62 - k * 0.09), 70, 52);
+    }
+    desenharBoneco({ tipo: 'bento', x: W * 0.24, y: H * 0.56, escala: s * 0.85, dir: -1, andando: 0.4, expressao: 'normal', frame, t });
+
+    // Moedas sendo coletadas pela Mae correndo para a direita
+    for (let i = 0; i < 4; i++) {
+      const mx = W * (0.45 + i * 0.14);
+      if (lerp(W * 0.38, W * 0.88, p) < mx) {
+        ctx.fillStyle = '#facc15'; ctx.strokeStyle = '#854d0e'; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.ellipse(mx, H * 0.46 + Math.sin(t * 6 + i) * 14, 16, 22, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      }
+    }
+    desenharBoneco({ tipo: 'mae', x: lerp(W * 0.38, W * 0.86, p), y: H * 0.55, escala: s * 0.95, dir: 1, andando: 1.2, expressao: 'normal', frame, t });
+  } else if (t < inicioBloco[4]) {
+    // TOMADA 4: Rival empurra Bento na beira da LAVA -> Mae ativa MODO TURBO
+    const meio = (inicioBloco[3] + inicioBloco[4]) * 0.5;
+    const g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, '#3b0764'); g.addColorStop(0.72, '#991b1b'); g.addColorStop(1, '#f97316');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    // Plataforma rochosa + Lava
+    ctx.fillStyle = '#334155'; ctx.fillRect(0, H * 0.70, W * 0.62, H * 0.30);
+    ctx.fillStyle = '#ea580c'; ctx.fillRect(W * 0.62, H * 0.74, W * 0.38, H * 0.26);
+
+    if (t < meio) {
+      desenharBoneco({ tipo: 'rival', x: W * 0.32, y: H * 0.52, escala: s * 0.95, dir: 1, andando: 1, expressao: 'bravo', frame, t });
+      desenharBoneco({ tipo: 'bento', x: W * 0.56, y: H * 0.53 + Math.sin(t * 25) * 6, escala: s * 0.9, dir: 1, expressao: 'choque', frame, t });
+    } else {
+      // Close dramatico na Mae ativando Modo Turbo dourado
+      desenharBoneco({ tipo: 'mae', x: W * 0.5, y: H * 0.54, escala: s * 1.42, dir: 1, expressao: 'turbo', aura: true, frame, t });
+    }
+  } else if (t < inicioBloco[5]) {
+    // TOMADA 5: Subindo a Torre de Lasers em velocidade turbo
+    const p = clamp((t - inicioBloco[4]) / (inicioBloco[5] - inicioBloco[4]), 0, 1);
+    ctx.fillStyle = '#1e1b4b'; ctx.fillRect(0, 0, W, H);
+    // Paredes da torre
+    ctx.fillStyle = '#312e81'; ctx.fillRect(0, 0, W * 0.12, H); ctx.fillRect(W * 0.88, 0, W * 0.12, H);
+
+    // Feixes de laser
+    for (let i = 0; i < 4; i++) {
+      const ly = H * (0.18 + i * 0.15);
+      ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 9;
+      ctx.beginPath(); ctx.moveTo(W * 0.12, ly); ctx.lineTo(W * 0.88, ly + (i % 2 === 0 ? 45 : -45)); ctx.stroke();
+    }
+    const zigX = W * 0.5 + Math.sin(p * Math.PI * 4) * (W * 0.22);
+    const climbY = lerp(H * 0.68, H * 0.26, p);
+    desenharBoneco({ tipo: 'mae', x: zigX, y: climbY, escala: s * 0.82, dir: Math.cos(p * Math.PI * 4) >= 0 ? 1 : -1, pulando: true, expressao: 'turbo', aura: true, frame, t });
+  } else if (t < inicioBloco[6]) {
+    // TOMADA 6: Podio de Vitoria -> Corte para a Cozinha com Pia cheia de Louca!
+    const meio = (inicioBloco[5] + inicioBloco[6]) * 0.5;
+    if (t < meio) {
+      ctx.fillStyle = '#1e1b4b'; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = '#eab308'; ctx.fillRect(W * 0.26, H * 0.66, W * 0.48, H * 0.34); ctx.strokeRect(W * 0.26, H * 0.66, W * 0.48, H * 0.34);
+      desenharBoneco({ tipo: 'mae', x: W * 0.5, y: H * 0.48, escala: s * 1.15, dir: 1, expressao: 'normal', frame, t });
+    } else {
+      // Cozinha com pia e pilha de pratos
+      ctx.fillStyle = '#fef3c7'; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = '#94a3b8'; ctx.fillRect(0, H * 0.66, W, H * 0.34);
+      // Pilha de pratos
+      ctx.fillStyle = '#ffffff'; ctx.strokeStyle = '#475569'; ctx.lineWidth = 4;
+      for (let pr = 0; pr < 6; pr++) {
+        ctx.beginPath(); ctx.ellipse(W * 0.74, H * (0.64 - pr * 0.025), 55, 14, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      }
+      desenharBoneco({ tipo: 'mae', x: W * 0.34, y: H * 0.52, escala: s * 1.0, dir: 1, expressao: 'bravo', prop: 'esponja', frame, t });
+    }
+  } else {
+    // TOMADA 7 (CTA Final): Bento chorando de susto na frente da pia + Comenta MAE
+    ctx.fillStyle = '#fef3c7'; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = '#94a3b8'; ctx.fillRect(0, H * 0.68, W, H * 0.32);
+    const z = destaque ? 1.48 : 1.32;
+    desenharBoneco({ tipo: 'bento', x: W * 0.5, y: H * 0.55, escala: s * z, dir: 1, falando, expressao: 'choque', prop: 'esponja', frame, t });
+  }
+
+  // Legenda cinetica na zona segura inferior (sempre acima de todos os elementos)
+  const palLeg = atual || ultimaPalavra;
+  if (palLeg && palLeg.word && (t - palLeg.start) < 1.2) {
     ctx.save();
-    const fontSize = Math.round(W * (destaque ? 0.088 : 0.072));
+    const fontSize = Math.round(W * (palLeg.destaque ? 0.092 : 0.076));
     ctx.font = `900 ${fontSize}px system-ui, sans-serif`;
     ctx.textAlign = 'center';
-    const texto = atual.word.toUpperCase();
-    const yLeg = H * 0.77;
-    ctx.lineWidth = Math.max(8, W * 0.016);
+    const texto = palLeg.word.toUpperCase();
+    const yLeg = H * 0.80;
+    ctx.lineWidth = Math.max(8, W * 0.018);
     ctx.strokeStyle = '#000000';
     ctx.strokeText(texto, W * 0.5, yLeg);
-    ctx.fillStyle = destaque ? '#facc15' : '#ffffff';
+    ctx.fillStyle = palLeg.destaque ? '#facc15' : '#ffffff';
     ctx.fillText(texto, W * 0.5, yLeg);
     ctx.restore();
   }
 };
 
-// Preview automatico se aberto no navegador (localhost)
+// Preview no navegador local com moldura 9:16 proporcional
 if (navigator.webdriver !== true) {
   const hud = document.getElementById('hud-local');
   const btn = document.getElementById('btnPlay');
@@ -311,7 +340,7 @@ if (navigator.webdriver !== true) {
     if (tocando) {
       window.renderFrame(f, 60);
       lbl.textContent = (f / 60).toFixed(1) + 's';
-      f = (f + 1) % (48 * 60);
+      f = (f + 1) % (35 * 60);
     }
   }, 1000 / 60);
 }
