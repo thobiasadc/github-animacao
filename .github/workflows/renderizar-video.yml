@@ -1,4 +1,4 @@
-﻿name: Fabrica de Animacao (Renderizar Episodio)
+name: Fabrica de Animacao (Renderizar Episodio)
 
 on:
   workflow_dispatch:

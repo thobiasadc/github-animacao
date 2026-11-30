@@ -1,0 +1,10 @@
+{
+  "voz": "pt-BR-AntonioNeural",
+  "rate": "+14%",
+  "blocos": [
+    { "cena": 0, "fala": "E se você tivesse apenas dez segundos para escapar de um bloco gigante?", "destaques": ["DEZ", "SEGUNDOS", "ESCAPAR"] },
+    { "cena": 1, "fala": "No primeiro segundo o chão desaparece, mas você ainda consegue pular,", "destaques": ["DESAPARECE", "PULAR"] },
+    { "cena": 2, "fala": "portanto a gravidade vira ao contrário e tudo começa a cair para cima,", "destaques": ["GRAVIDADE", "CIMA"] },
+    { "cena": 3, "fala": "mas a porta de saída fecha rápido, então comenta BLOCO se você sobreviveria!", "destaques": ["FECHA", "BLOCO"] }
+  ]
+}

@@ -1,4 +1,4 @@
-﻿import asyncio, json, os, sys, html, subprocess
+import asyncio, json, os, sys, html, subprocess
 import edge_tts
 
 async def sintetizar_bloco(texto, voz, rate, arq_audio, arq_meta):

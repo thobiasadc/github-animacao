@@ -1,4 +1,4 @@
-﻿import json, os, sys
+import json, os, sys
 import numpy as np
 from scipy.io import wavfile
 

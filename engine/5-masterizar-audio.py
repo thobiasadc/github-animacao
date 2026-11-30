@@ -1,4 +1,4 @@
-﻿import os, sys, subprocess
+import os, sys, subprocess
 
 def main():
     pasta = sys.argv[1]

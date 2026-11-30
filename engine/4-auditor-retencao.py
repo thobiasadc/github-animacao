@@ -1,4 +1,4 @@
-﻿import os, sys, cv2
+import os, sys, cv2
 import numpy as np
 from PIL import Image
 

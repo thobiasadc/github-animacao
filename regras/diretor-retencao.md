@@ -1,4 +1,4 @@
-﻿# Diretor de Retenção e Engenharia de Animação por Código
+# Diretor de Retenção e Engenharia de Animação por Código
 
 ## 1. Arquitetura Obrigatória
 - Todo episódio fica em `episodios/epXX/` contendo `roteiro.json` e `cena.html`.
