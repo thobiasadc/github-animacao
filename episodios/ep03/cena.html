@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<title>EP03 - Avo na Partida Final (Molde Viral)</title>
+<title>EP03 - Camera Dinamica e Closes</title>
 <style>
   html, body { margin: 0; padding: 0; overflow: hidden; background: #07090e; display: flex; justify-content: center; align-items: center; height: 100vh; font-family: system-ui, -apple-system, sans-serif; }
   canvas { display: block; background: #0d1117; box-shadow: 0 0 40px rgba(0,0,0,0.85); }
@@ -19,58 +19,116 @@
 <script>
 const canvas = document.getElementById('c');
 const ctx = canvas.getContext('2d');
-window.TIMESTAMPS = { duracao_total: 42.0, palavras: [] };
+
+// Timestamps de exemplo para o preview no localhost (sobrescritos pelo timestamps.json real no render)
+window.TIMESTAMPS = {
+  duracao_total: 42.0,
+  palavras: [
+    { bloco: 0, word: "E SE A SUA", start: 0.0, end: 0.7, destaque: false },
+    { bloco: 0, word: "AVÓ", start: 0.7, end: 1.4, destaque: true },
+    { bloco: 0, word: "PEGASSE O SEU", start: 1.4, end: 2.3, destaque: false },
+    { bloco: 0, word: "CELULAR", start: 2.3, end: 3.1, destaque: true },
+    { bloco: 0, word: "NA PARTIDA FINAL?", start: 3.1, end: 4.5, destaque: true },
+    { bloco: 1, word: "ELA APERTA BOTÕES", start: 4.5, end: 6.4, destaque: false },
+    { bloco: 1, word: "ERRADOS", start: 6.4, end: 7.8, destaque: true },
+    { bloco: 1, word: "MAS DESCOBRE", start: 7.8, end: 9.4, destaque: false },
+    { bloco: 1, word: "PULAR!", start: 9.4, end: 11.2, destaque: true },
+    { bloco: 2, word: "O BONECO", start: 11.2, end: 12.6, destaque: false },
+    { bloco: 2, word: "DISPARA", start: 12.6, end: 14.2, destaque: true },
+    { bloco: 2, word: "DESVIANDO DOS", start: 14.2, end: 15.8, destaque: false },
+    { bloco: 2, word: "ESPINHOS E LAVA!", start: 15.8, end: 18.0, destaque: true },
+    { bloco: 3, word: "VIDA QUASE NO", start: 18.0, end: 19.6, destaque: false },
+    { bloco: 3, word: "ZERO", start: 19.6, end: 21.2, destaque: true },
+    { bloco: 3, word: "ELA ATIVA SALTO", start: 21.2, end: 22.8, destaque: false },
+    { bloco: 3, word: "DUPLO!", start: 22.8, end: 24.6, destaque: true },
+    { bloco: 4, word: "CRUZA O PORTÃO DA", start: 24.6, end: 26.8, destaque: false },
+    { bloco: 4, word: "FASE 99", start: 26.8, end: 28.8, destaque: true },
+    { bloco: 4, word: "EM PRIMEIRO!", start: 28.8, end: 31.0, destaque: true },
+    { bloco: 5, word: "DEVOLVE O CELULAR", start: 31.0, end: 33.4, destaque: false },
+    { bloco: 5, word: "PERGUNTANDO SE TEM", start: 33.4, end: 35.4, destaque: false },
+    { bloco: 5, word: "MODO DIFÍCIL?", start: 35.4, end: 37.5, destaque: true },
+    { bloco: 6, word: "COMENTA", start: 37.5, end: 39.0, destaque: false },
+    { bloco: 6, word: "VOVÓ", start: 39.0, end: 40.6, destaque: true },
+    { bloco: 6, word: "PRA PARTE DOIS!", start: 40.6, end: 42.0, destaque: true }
+  ]
+};
 
 function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
 function lerp(a, b, t) { return a + (b - a) * clamp(t, 0, 1); }
 
-function desenharHUD(W, H, fase, moedas, vidaPct, botaoAtivo) {
-  ctx.save();
-  // Barra superior estilo jogo de blocos
-  ctx.fillStyle = 'rgba(15, 23, 42, 0.82)';
-  ctx.beginPath(); ctx.roundRect(W * 0.06, H * 0.05, W * 0.88, H * 0.065, 16); ctx.fill();
-
-  // Barra de vida
-  ctx.fillStyle = '#334155';
-  ctx.fillRect(W * 0.10, H * 0.072, W * 0.34, 18);
-  ctx.fillStyle = vidaPct > 0.3 ? '#22c55e' : '#ef4444';
-  ctx.fillRect(W * 0.10, H * 0.072, W * 0.34 * vidaPct, 18);
-  ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.strokeRect(W * 0.10, H * 0.072, W * 0.34, 18);
-
-  // Placa de Fase + Moedas
-  ctx.fillStyle = '#facc15';
-  ctx.font = `900 ${Math.round(W * 0.036)}px system-ui, sans-serif`;
-  ctx.textAlign = 'right';
-  ctx.fillText(`FASE ${fase}  •$${moedas}`, W * 0.90, H * 0.092);
-
-  // Botoes virtuais na tela (PULAR / TURBO)
-  if (botaoAtivo) {
-    const pulso = 1 + Math.sin(Date.now() * 0.01) * 0.04;
-    ctx.translate(W * 0.80, H * 0.64);
-    ctx.scale(pulso, pulso);
-    ctx.fillStyle = botaoAtivo === 'PULAR' ? '#22c55e' : '#f97316';
-    ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 4;
-    ctx.beginPath(); ctx.arc(0, 0, W * 0.085, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = '#ffffff';
-    ctx.font = `900 ${Math.round(W * 0.032)}px system-ui, sans-serif`;
-    ctx.textAlign = 'center';
-    ctx.fillText(botaoAtivo, 0, 6);
+// Fundo com Parallax continuo para dar sensacao de camera em movimento
+function desenharCenarioParallax(W, H, tema, scrollX) {
+  if (tema === 'sala') {
+    const g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, '#1e293b'); g.addColorStop(1, '#0f172a');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = '#78350f'; ctx.fillRect(0, H * 0.72, W, H * 0.28);
+    // Quadros/prateleiras na parede
+    ctx.fillStyle = '#334155';
+    ctx.fillRect(W * 0.12, H * 0.18, W * 0.28, H * 0.16);
+    ctx.fillRect(W * 0.62, H * 0.22, W * 0.26, H * 0.14);
+  } else if (tema === 'jogo_dia') {
+    const g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, '#0284c7'); g.addColorStop(1, '#bae6fd');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    // Nuvens em parallax lento
+    ctx.fillStyle = 'rgba(255,255,255,0.75)';
+    for (let i = 0; i < 4; i++) {
+      const nx = ((i * 220 - scrollX * 0.35) % (W + 180) + (W + 180)) % (W + 180) - 90;
+      ctx.beginPath(); ctx.roundRect(nx, H * (0.14 + (i % 2) * 0.09), 130, 38, 20); ctx.fill();
+    }
+    // Chao de blocos passando rapido
+    ctx.fillStyle = '#16a34a'; ctx.fillRect(0, H * 0.72, W, H * 0.05);
+    ctx.fillStyle = '#854d0e'; ctx.fillRect(0, H * 0.77, W, H * 0.23);
+    ctx.strokeStyle = '#14532d'; ctx.lineWidth = 3;
+    const step = 64;
+    const off = -(scrollX % step);
+    for (let x = off; x < W; x += step) {
+      ctx.strokeRect(x, H * 0.72, step, H * 0.05);
+    }
+  } else if (tema === 'lava') {
+    const g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, '#2e1065'); g.addColorStop(0.7, '#991b1b'); g.addColorStop(1, '#f97316');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    // Pilares passando ao fundo
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.45)';
+    for (let i = 0; i < 4; i++) {
+      const px = ((i * 210 - scrollX * 0.6) % (W + 140) + (W + 140)) % (W + 140) - 70;
+      ctx.fillRect(px, 0, 65, H * 0.74);
+    }
+    ctx.fillStyle = '#ea580c'; ctx.fillRect(0, H * 0.74, W, H * 0.26);
+  } else {
+    ctx.fillStyle = '#fef3c7'; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = '#94a3b8'; ctx.fillRect(0, H * 0.72, W, H * 0.28);
   }
-  ctx.restore();
 }
 
-function desenharBalao(W, H, x, y, texto) {
+function desenharHUD(W, H, fase, moedas, vidaPct, botaoAtivo) {
   ctx.save();
-  ctx.font = `800 ${Math.round(W * 0.036)}px system-ui, sans-serif`;
-  const pad = 18;
-  const tw = ctx.measureText(texto).width + pad * 2;
-  ctx.fillStyle = '#ffffff';
-  ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 5;
-  ctx.beginPath(); ctx.roundRect(x - tw * 0.5, y - 34, tw, 54, 18); ctx.fill(); ctx.stroke();
-  // Rabicho do balao
-  ctx.beginPath(); ctx.moveTo(x - 10, y + 20); ctx.lineTo(x, y + 36); ctx.lineTo(x + 12, y + 20); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = '#0f172a'; ctx.textAlign = 'center';
-  ctx.fillText(texto, x, y);
+  ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
+  ctx.beginPath(); ctx.roundRect(W * 0.06, H * 0.05, W * 0.88, H * 0.062, 16); ctx.fill();
+
+  ctx.fillStyle = '#334155';
+  ctx.fillRect(W * 0.10, H * 0.070, W * 0.34, 16);
+  ctx.fillStyle = vidaPct > 0.3 ? '#22c55e' : '#ef4444';
+  ctx.fillRect(W * 0.10, H * 0.070, W * 0.34 * vidaPct, 16);
+  ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.strokeRect(W * 0.10, H * 0.070, W * 0.34, 16);
+
+  ctx.fillStyle = '#facc15';
+  ctx.font = `900 ${Math.round(W * 0.035)}px system-ui, sans-serif`;
+  ctx.textAlign = 'right';
+  ctx.fillText(`FASE ${fase}  •  $${moedas}`, W * 0.90, H * 0.090);
+
+  if (botaoAtivo) {
+    ctx.translate(W * 0.80, H * 0.63);
+    ctx.fillStyle = botaoAtivo === 'PULAR' ? '#22c55e' : (botaoAtivo === 'ERRADO' ? '#ef4444' : '#f97316');
+    ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.arc(0, 0, W * 0.082, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#ffffff';
+    ctx.font = `900 ${Math.round(W * 0.030)}px system-ui, sans-serif`;
+    ctx.textAlign = 'center';
+    ctx.fillText(botaoAtivo, 0, 5);
+  }
   ctx.restore();
 }
 
@@ -83,7 +141,7 @@ function desenharBoneco(opts) {
   ctx.lineWidth = 6;
   ctx.lineJoin = 'round';
 
-  const passo = pulando ? 0.55 : Math.sin(t * 14) * andando * 0.5;
+  const passo = pulando ? 0.6 : Math.sin(t * 15) * andando * 0.55;
   const corCalca = tipo === 'avo' ? '#581c87' : (tipo === 'rival' ? '#7f1d1d' : '#1d4ed8');
   const corCamisa = tipo === 'avo' ? '#c084fc' : (tipo === 'rival' ? '#ef4444' : '#facc15');
 
@@ -93,7 +151,7 @@ function desenharBoneco(opts) {
   ctx.save(); ctx.translate(18, 122); ctx.rotate(passo);
   ctx.fillStyle = corCalca; ctx.beginPath(); ctx.roundRect(-17, 0, 34, 72, 10); ctx.fill(); ctx.stroke(); ctx.restore();
 
-  // Braco tras + Tronco + Braco frente
+  // Braco tras + Tronco
   ctx.save(); ctx.translate(-56, 34); ctx.rotate(passo * 0.85);
   ctx.fillStyle = corCamisa; ctx.beginPath(); ctx.roundRect(-15, 0, 30, 80, 10); ctx.fill(); ctx.stroke(); ctx.restore();
 
@@ -105,7 +163,6 @@ function desenharBoneco(opts) {
   ctx.beginPath(); ctx.roundRect(-66, -106, 132, 130, 18); ctx.fill(); ctx.stroke();
 
   if (tipo === 'avo') {
-    // Cabelo branco com coque + oculos redondos
     ctx.fillStyle = '#e2e8f0';
     ctx.beginPath(); ctx.arc(-14, -124, 34, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
     ctx.beginPath(); ctx.roundRect(-70, -112, 140, 34, 14); ctx.fill(); ctx.stroke();
@@ -114,18 +171,17 @@ function desenharBoneco(opts) {
     ctx.beginPath(); ctx.roundRect(-68, -114, 136, 35, 12); ctx.fill(); ctx.stroke();
     ctx.fillRect(0, -94, 88, 15); ctx.strokeRect(0, -94, 88, 15);
   } else {
-    // Faixa ninja vermelha do rival
     ctx.fillStyle = '#dc2626';
     ctx.fillRect(-68, -94, 136, 22); ctx.strokeRect(-68, -94, 136, 22);
   }
 
-  // Olhos + piscada
+  // Olhos
   const piscando = (frame % 88) < 3;
   ctx.fillStyle = '#0f172a';
   if (piscando) {
     ctx.fillRect(-24, -46, 24, 6); ctx.fillRect(16, -46, 24, 6);
   } else {
-    const r = expressao === 'choque' ? 13 : 10;
+    const r = expressao === 'choque' ? 14 : 10;
     ctx.beginPath(); ctx.arc(-12, -44, r, 0, Math.PI * 2); ctx.arc(30, -44, r, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = '#fff';
     ctx.beginPath(); ctx.arc(-9, -47, 4, 0, Math.PI * 2); ctx.arc(33, -47, 4, 0, Math.PI * 2); ctx.fill();
@@ -159,7 +215,6 @@ function desenharBoneco(opts) {
   }
   ctx.fill(); ctx.stroke();
 
-  // Detalhes expressivos do molde viral: gota de suor ou veia de raiva
   if (suor) {
     ctx.fillStyle = '#38bdf8'; ctx.strokeStyle = '#0284c7'; ctx.lineWidth = 3;
     ctx.beginPath();
@@ -195,87 +250,154 @@ window.renderFrame = function(frame, fps) {
   const ultima = palavras.filter(p => p.start <= t).pop();
   const falando = Boolean(atual);
 
+  // Soco de camera (punch zoom) suave nas palavras destacadas
+  let punch = 1.0;
+  if (atual && atual.destaque) {
+    const dt = t - atual.start;
+    punch = 1.0 + 0.13 * Math.exp(-dt * 9);
+  }
+
   const b = [0];
   for (let i = 1; i <= 6; i++) {
     const p = palavras.find(x => x.bloco === i);
     b[i] = p ? p.start : (i * (durTotal / 7));
   }
 
+  // SISTEMA DE CAMERA VIRTUAL (muda enquadramento a cada ~1.5s conforme a acao)
+  let camZoom = 1.0, camFocusX = W * 0.5, camFocusY = H * 0.5, camRot = 0;
+
   if (t < b[1]) {
-    // CENA 1: Close de susto no Bento com gota de suor -> Corte para maos da Avo segurando celular
-    const meio = b[1] * 0.55;
-    ctx.fillStyle = '#1e293b'; ctx.fillRect(0, 0, W, H);
-    if (t < meio) {
-      desenharBoneco({ tipo: 'bento', x: W * 0.5, y: H * 0.55, escala: s * 1.48, falando, expressao: 'choque', suor: true, frame, t });
+    // BLOCO 0: 3 cortes de enquadramento (Close Bento -> POV Celular -> Close Olhos Avo)
+    const prog = t / b[1];
+    if (prog < 0.35) {
+      camZoom = 1.75; camFocusY = H * 0.43; // Close no rosto do Bento
+    } else if (prog < 0.72) {
+      camZoom = 1.05; camFocusY = H * 0.48; // Plano aberto celular na mao
     } else {
-      // POV maos segurando celular na horizontal
-      ctx.fillStyle = '#0f172a'; ctx.beginPath(); ctx.roundRect(W * 0.12, H * 0.28, W * 0.76, H * 0.36, 28); ctx.fill();
-      ctx.fillStyle = '#38bdf8'; ctx.fillRect(W * 0.16, H * 0.31, W * 0.68, H * 0.30);
-      desenharBoneco({ tipo: 'avo', x: W * 0.5, y: H * 0.48, escala: s * 0.55, falando: false, frame, t });
-      desenharBalao(W, H, W * 0.5, H * 0.22, "ONDE ANDA NISSO?");
+      camZoom = 1.85; camFocusY = H * 0.43; camRot = -0.04; // Close dramatico no rosto da Avo
     }
   } else if (t < b[2]) {
-    // CENA 2: Dentro do jogo (Fase 1) -> Aperta botoes errados -> Descobre botao PULAR
-    const meio = (b[1] + b[2]) * 0.5;
-    ctx.fillStyle = '#0284c7'; ctx.fillRect(0, 0, W, H);
-    ctx.fillStyle = '#16a34a'; ctx.fillRect(0, H * 0.72, W, H * 0.28);
-    if (t < meio) {
-      desenharBoneco({ tipo: 'avo', x: W * 0.36, y: H * 0.54, escala: s * 0.95, andando: 1, expressao: 'choque', suor: true, frame, t });
-      desenharHUD(W, H, 1, 0, 1.0, 'ERRADO');
+    // BLOCO 1: Close susto apertando errado -> Plano medio descobrindo PULAR -> Close sorriso
+    const prog = (t - b[1]) / (b[2] - b[1]);
+    if (prog < 0.35) {
+      camZoom = 1.65; camFocusX = W * 0.42; camFocusY = H * 0.44;
+    } else if (prog < 0.78) {
+      camZoom = 1.05; camFocusX = W * 0.52; camFocusY = H * 0.50;
     } else {
-      const p = clamp((t - meio) / (b[2] - meio), 0, 1);
-      desenharBoneco({ tipo: 'avo', x: lerp(W * 0.36, W * 0.66, p), y: H * 0.54 - Math.sin(p * Math.PI) * (H * 0.22), escala: s * 0.95, pulando: true, frame, t });
-      desenharHUD(W, H, 1, 15, 1.0, 'PULAR');
+      camZoom = 1.75; camFocusX = W * 0.62; camFocusY = H * 0.42;
     }
   } else if (t < b[3]) {
-    // CENA 3: Corrida desviando de espinhos + Rival tentando empurrar na lava
-    const p = clamp((t - b[2]) / (b[3] - b[2]), 0, 1);
-    ctx.fillStyle = '#1e1b4b'; ctx.fillRect(0, 0, W, H);
-    ctx.fillStyle = '#334155'; ctx.fillRect(0, H * 0.72, W * 0.68, H * 0.28);
-    ctx.fillStyle = '#ea580c'; ctx.fillRect(W * 0.68, H * 0.75, W * 0.32, H * 0.25);
-    desenharBoneco({ tipo: 'avo', x: lerp(W * 0.25, W * 0.56, p), y: H * 0.54, escala: s * 0.92, andando: 1.3, frame, t });
-    desenharBoneco({ tipo: 'rival', x: lerp(W * 0.12, W * 0.42, p), y: H * 0.54, escala: s * 0.92, andando: 1.3, expressao: 'bravo', frame, t });
-    desenharHUD(W, H, 42, Math.floor(40 + p * 60), 0.45, 'CORRER');
-  } else if (t < b[4]) {
-    // CENA 4: Close de raiva controlada + Salto duplo com vida quase no zero
-    const meio = (b[3] + b[4]) * 0.5;
-    ctx.fillStyle = '#31102f'; ctx.fillRect(0, 0, W, H);
-    if (t < meio) {
-      desenharBoneco({ tipo: 'avo', x: W * 0.5, y: H * 0.55, escala: s * 1.45, expressao: 'bravo', raiva: true, frame, t });
-      desenharHUD(W, H, 78, 120, 0.15, null);
+    // BLOCO 2: Camera tracking correndo na lava + Close no rival bravo + Plano aberto salto
+    const prog = (t - b[2]) / (b[3] - b[2]);
+    if (prog < 0.45) {
+      camZoom = 1.15; camFocusX = W * 0.48; camRot = 0.03;
+    } else if (prog < 0.72) {
+      camZoom = 1.70; camFocusX = W * 0.32; camFocusY = H * 0.44; // Close no Rival
     } else {
-      const p = clamp((t - meio) / (b[4] - meio), 0, 1);
-      desenharBoneco({ tipo: 'avo', x: lerp(W * 0.28, W * 0.74, p), y: H * 0.44 - Math.sin(p * Math.PI) * (H * 0.25), escala: s * 0.95, pulando: true, expressao: 'bravo', frame, t });
-      desenharHUD(W, H, 78, 150, 0.15, '2X PULO');
+      camZoom = 1.05; camFocusX = W * 0.55;
+    }
+  } else if (t < b[4]) {
+    // BLOCO 3: Close extremo na Avo com veia de raiva -> Camera seguindo salto duplo no ar
+    const prog = (t - b[3]) / (b[4] - b[3]);
+    if (prog < 0.48) {
+      camZoom = 1.90; camFocusY = H * 0.43; camRot = -0.03;
+    } else {
+      camZoom = 1.12; camFocusY = H * 0.44;
     }
   } else if (t < b[5]) {
-    // CENA 5: Portao da FASE 99 em 1o lugar
-    const p = clamp((t - b[4]) / (b[5] - b[4]), 0, 1);
-    ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, W, H);
-    ctx.fillStyle = '#15803d'; ctx.fillRect(0, H * 0.72, W, H * 0.28);
-    // Arco do Portao FASE 99
-    ctx.strokeStyle = '#facc15'; ctx.lineWidth = 12;
-    ctx.strokeRect(W * 0.62, H * 0.34, W * 0.26, H * 0.38);
-    ctx.fillStyle = '#facc15'; ctx.font = `900 ${Math.round(W * 0.042)}px system-ui, sans-serif`; ctx.textAlign = 'center';
-    ctx.fillText('FASE 99', W * 0.75, H * 0.31);
-    desenharBoneco({ tipo: 'avo', x: lerp(W * 0.22, W * 0.75, p), y: H * 0.54, escala: s * 0.95, andando: 1.2, frame, t });
-    desenharHUD(W, H, 99, 999, 0.15, null);
+    // BLOCO 4: Tracking rapido ate FASE 99 -> Close vitoria na chegada
+    const prog = (t - b[4]) / (b[5] - b[4]);
+    if (prog < 0.65) {
+      camZoom = 1.10; camFocusX = W * 0.55;
+    } else {
+      camZoom = 1.75; camFocusX = W * 0.68; camFocusY = H * 0.44;
+    }
   } else if (t < b[6]) {
-    // CENA 6: Avo devolve o celular perguntando se tem modo mais dificil
-    ctx.fillStyle = '#fef3c7'; ctx.fillRect(0, 0, W, H);
-    ctx.fillStyle = '#94a3b8'; ctx.fillRect(0, H * 0.72, W, H * 0.28);
-    desenharBoneco({ tipo: 'avo', x: W * 0.35, y: H * 0.54, escala: s * 1.0, falando, frame, t });
-    desenharBoneco({ tipo: 'bento', x: W * 0.70, y: H * 0.56, escala: s * 0.92, dir: -1, expressao: 'choque', suor: true, frame, t });
-    desenharBalao(W, H, W * 0.38, H * 0.25, "TEM MODO DIFÍCIL?");
+    // BLOCO 5: Plano dois personagens na sala -> Close no rosto da Avo perguntando -> Close Bento suando
+    const prog = (t - b[5]) / (b[6] - b[5]);
+    if (prog < 0.35) {
+      camZoom = 1.0;
+    } else if (prog < 0.70) {
+      camZoom = 1.75; camFocusX = W * 0.36; camFocusY = H * 0.44;
+    } else {
+      camZoom = 1.80; camFocusX = W * 0.68; camFocusY = H * 0.45;
+    }
   } else {
-    // CENA 7: Close final do Bento travado + CTA VOVO
-    ctx.fillStyle = '#fef3c7'; ctx.fillRect(0, 0, W, H);
-    desenharBoneco({ tipo: 'bento', x: W * 0.5, y: H * 0.55, escala: s * 1.45, falando, expressao: 'choque', suor: true, frame, t });
+    // BLOCO 6: Close final no Bento travado
+    camZoom = 1.75; camFocusY = H * 0.44;
+  }
+
+  // Aplica transformacao da Camera Virtual ao mundo (cenario + personagens)
+  ctx.save();
+  ctx.translate(W * 0.5, H * 0.5);
+  ctx.rotate(camRot);
+  ctx.scale(camZoom * punch, camZoom * punch);
+  ctx.translate(-camFocusX, -camFocusY);
+
+  if (t < b[1]) {
+    const prog = t / b[1];
+    desenharCenarioParallax(W, H, 'sala', 0);
+    if (prog < 0.35) {
+      desenharBoneco({ tipo: 'bento', x: W * 0.5, y: H * 0.54, escala: s * 1.05, falando, expressao: 'choque', suor: true, frame, t });
+    } else if (prog < 0.72) {
+      ctx.fillStyle = '#0f172a'; ctx.beginPath(); ctx.roundRect(W * 0.14, H * 0.30, W * 0.72, H * 0.34, 24); ctx.fill();
+      ctx.fillStyle = '#38bdf8'; ctx.fillRect(W * 0.18, H * 0.33, W * 0.64, H * 0.28);
+      desenharBoneco({ tipo: 'avo', x: W * 0.5, y: H * 0.49, escala: s * 0.52, frame, t });
+    } else {
+      desenharBoneco({ tipo: 'avo', x: W * 0.5, y: H * 0.54, escala: s * 1.05, falando, expressao: 'normal', frame, t });
+    }
+  } else if (t < b[2]) {
+    const prog = (t - b[1]) / (b[2] - b[1]);
+    desenharCenarioParallax(W, H, 'jogo_dia', t * 240);
+    if (prog < 0.35) {
+      desenharBoneco({ tipo: 'avo', x: W * 0.42, y: H * 0.54, escala: s * 1.0, andando: 1, expressao: 'choque', suor: true, frame, t });
+    } else {
+      const jump = Math.abs(Math.sin(t * 6)) * (H * 0.16);
+      desenharBoneco({ tipo: 'avo', x: W * 0.56, y: H * 0.54 - jump, escala: s * 1.0, pulando: true, frame, t });
+    }
+  } else if (t < b[3]) {
+    desenharCenarioParallax(W, H, 'lava', t * 380);
+    desenharBoneco({ tipo: 'rival', x: W * 0.32, y: H * 0.54, escala: s * 0.96, andando: 1.4, expressao: 'bravo', frame, t });
+    desenharBoneco({ tipo: 'avo', x: W * 0.62, y: H * 0.52 - Math.abs(Math.sin(t * 7)) * 45, escala: s * 0.98, andando: 1.5, frame, t });
+  } else if (t < b[4]) {
+    const prog = (t - b[3]) / (b[4] - b[3]);
+    desenharCenarioParallax(W, H, 'lava', t * 420);
+    if (prog < 0.48) {
+      desenharBoneco({ tipo: 'avo', x: W * 0.5, y: H * 0.54, escala: s * 1.05, expressao: 'bravo', raiva: true, frame, t });
+    } else {
+      desenharBoneco({ tipo: 'avo', x: W * 0.52, y: H * 0.40 - Math.sin(prog * Math.PI) * 70, escala: s * 1.0, pulando: true, expressao: 'bravo', frame, t });
+    }
+  } else if (t < b[5]) {
+    const prog = (t - b[4]) / (b[5] - b[4]);
+    desenharCenarioParallax(W, H, 'jogo_dia', t * 480);
+    const portaoX = lerp(W * 0.95, W * 0.68, prog);
+    ctx.strokeStyle = '#facc15'; ctx.lineWidth = 12;
+    ctx.strokeRect(portaoX - 60, H * 0.34, 120, H * 0.38);
+    ctx.fillStyle = '#facc15'; ctx.font = `900 ${Math.round(W * 0.042)}px system-ui, sans-serif`; ctx.textAlign = 'center';
+    ctx.fillText('FASE 99', portaoX, H * 0.31);
+    desenharBoneco({ tipo: 'avo', x: lerp(W * 0.30, W * 0.68, prog), y: H * 0.54, escala: s * 1.0, andando: 1.4, frame, t });
+  } else if (t < b[6]) {
+    desenharCenarioParallax(W, H, 'sala', 0);
+    desenharBoneco({ tipo: 'avo', x: W * 0.36, y: H * 0.54, escala: s * 1.0, falando, frame, t });
+    desenharBoneco({ tipo: 'bento', x: W * 0.68, y: H * 0.55, escala: s * 0.95, dir: -1, expressao: 'choque', suor: true, frame, t });
+  } else {
+    desenharCenarioParallax(W, H, 'sala', 0);
+    desenharBoneco({ tipo: 'bento', x: W * 0.5, y: H * 0.54, escala: s * 1.05, falando, expressao: 'choque', suor: true, frame, t });
+  }
+
+  ctx.restore();
+
+  // HUD fixo na tela durante as cenas de jogo (Blocos 1 a 4)
+  if (t >= b[1] && t < b[5]) {
+    const fase = t < b[2] ? 1 : (t < b[3] ? 42 : (t < b[4] ? 78 : 99));
+    const vida = t < b[3] ? 0.9 : (t < b[4] ? 0.15 : 0.15);
+    const btn = t < b[2] ? 'PULAR' : (t < b[4] ? '2X PULO' : null);
+    desenharHUD(W, H, fase, Math.floor(t * 24), vida, btn);
   }
 
   // Legenda cinetica na zona segura inferior
   const pal = atual || ultima;
-  if (pal && pal.word && (t - pal.start) < 1.2) {
+  if (pal && pal.word && (t - pal.start) < 1.3) {
     ctx.save();
     const fontSize = Math.round(W * (pal.destaque ? 0.092 : 0.075));
     ctx.font = `900 ${fontSize}px system-ui, sans-serif`;
