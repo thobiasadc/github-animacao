@@ -197,7 +197,7 @@
     ctx.fillStyle = '#facc15';
     ctx.font = `900 ${Math.round(W * 0.035)}px system-ui, sans-serif`;
     ctx.textAlign = 'right';
-    ctx.fillText(`FASE ${hud.fase || 1}  •  $${moedas}`, W * 0.90, H * 0.090);
+    ctx.fillText(`FASE ${hud.fase || 1}  â€¢  $${moedas}`, W * 0.90, H * 0.090);
 
     if (hud.botao) {
       ctx.translate(W * 0.80, H * 0.63);
@@ -314,19 +314,72 @@
   };
 
   if (navigator.webdriver !== true) {
-    const hud = document.getElementById('hud-local');
-    const btn = document.getElementById('btnPlay');
-    const lbl = document.getElementById('lblTempo');
-    if (hud) hud.style.display = 'flex';
-    let tocando = true, f = 0;
-    if (btn) btn.onclick = () => { tocando = !tocando; btn.textContent = tocando ? 'Pausar' : 'Play'; };
-    setInterval(() => {
-      if (tocando) {
-        const dur = (window.TIMESTAMPS && window.TIMESTAMPS.duracao_total) || 35;
-        window.renderFrame(f, 60);
-        if (lbl) lbl.textContent = (f / 60).toFixed(1) + 's';
-        f = (f + 1) % Math.round(dur * 60);
+    (async function iniciarPreviewLocal() {
+      // Tenta carregar timestamps.json; se ainda nao existir, monta preview direto do roteiro.json
+      try {
+        const rTs = await fetch('timestamps.json');
+        if (rTs.ok) {
+          window.TIMESTAMPS = await rTs.json();
+        } else {
+          throw new Error('sem timestamps');
+        }
+      } catch (e) {
+        try {
+          const rRot = await fetch('roteiro.json');
+          if (rRot.ok) {
+            const rot = await rRot.json();
+            const palavras = [];
+            let cursor = 0;
+            rot.blocos.forEach((b, idx) => {
+              const tokens = b.fala.split(' ');
+              tokens.forEach(tok => {
+                const dur = Math.max(0.22, tok.length * 0.055);
+                palavras.push({
+                  bloco: idx,
+                  word: tok,
+                  start: cursor,
+                  end: cursor + dur,
+                  destaque: (b.destaques || []).includes(tok.replace(/[.,!?]/g, '').toUpperCase())
+                });
+                cursor += dur;
+              });
+            });
+            window.TIMESTAMPS = { duracao_total: cursor + 0.5, palavras, blocos_meta: rot.blocos };
+          }
+        } catch (err) {}
       }
-    }, 1000 / 60);
+
+      const audio = new Audio('voz.mp3');
+      const hud = document.getElementById('hud-local');
+      const btn = document.getElementById('btnPlay');
+      const lbl = document.getElementById('lblTempo');
+      if (hud) hud.style.display = 'flex';
+
+      let tocando = false, f = 0;
+      if (btn) {
+        btn.textContent = 'Play (com som)';
+        btn.onclick = () => {
+          tocando = !tocando;
+          btn.textContent = tocando ? 'Pausar' : 'Play';
+          if (tocando) { audio.currentTime = f / 60; audio.play().catch(() => {}); }
+          else { audio.pause(); }
+        };
+      }
+
+      window.renderFrame(0, 60);
+      setInterval(() => {
+        if (tocando) {
+          const dur = (window.TIMESTAMPS && window.TIMESTAMPS.duracao_total) || 35;
+          if (!audio.paused && !isNaN(audio.currentTime)) {
+            f = Math.floor(audio.currentTime * 60);
+          } else {
+            f = (f + 1) % Math.round(dur * 60);
+          }
+          window.renderFrame(f, 60);
+          if (lbl) lbl.textContent = (f / 60).toFixed(1) + 's';
+          if (f >= Math.round(dur * 60) - 2) { f = 0; audio.currentTime = 0; }
+        }
+      }, 1000 / 60);
+    })();
   }
 })();
