@@ -37,94 +37,89 @@
 
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
 
-  // Desenha cenarios no estilo limpo e vibrante da referencia (paredes listradas, prateleiras, blocos 3D)
   function desenharCenario(W, H, tipo, scrollX, t) {
     const imgBg = carregarImagem(`${tipo}.png`);
     if (imgBg) { ctx.drawImage(imgBg, 0, 0, W, H); return; }
 
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = '#1e293b';
+
     if (tipo === 'sala' || tipo === 'cozinha') {
-      // Parede roxa/lilÃ¡s (sala) ou creme (cozinha) com listras verticais suaves igual referencia
       ctx.fillStyle = tipo === 'sala' ? '#6d5dfc' : '#fef3c7';
       ctx.fillRect(0, 0, W, H);
-      ctx.fillStyle = tipo === 'sala' ? 'rgba(255,255,255,0.08)' : 'rgba(245,158,11,0.09)';
-      const wListra = W / 9;
-      for (let i = 0; i < 9; i += 2) ctx.fillRect(i * wListra, 0, wListra, H * 0.74);
+      ctx.fillStyle = tipo === 'sala' ? 'rgba(255,255,255,0.06)' : 'rgba(245,158,11,0.07)';
+      const wListra = W / 8;
+      for (let i = 0; i < 8; i += 2) ctx.fillRect(i * wListra, 0, wListra, H * 0.72);
 
-      // Prateleira com cubos e trofeu dourado
-      ctx.fillStyle = '#92400e'; ctx.strokeStyle = '#1e1b2e'; ctx.lineWidth = 5;
-      ctx.beginPath(); ctx.roundRect(W * 0.06, H * 0.24, W * 0.34, 18, 6); ctx.fill(); ctx.stroke();
+      // Prateleira minimalista
+      ctx.fillStyle = '#92400e';
+      ctx.beginPath(); ctx.roundRect(W * 0.08, H * 0.25, W * 0.30, 14, 5); ctx.fill(); ctx.stroke();
       ctx.fillStyle = '#facc15';
-      ctx.beginPath(); ctx.roundRect(W * 0.25, H * 0.17, 36, 44, 6); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = '#38bdf8';
-      ctx.fillRect(W * 0.10, H * 0.19, 34, 34); ctx.strokeRect(W * 0.10, H * 0.19, 34, 34);
+      ctx.beginPath(); ctx.roundRect(W * 0.22, H * 0.19, 30, 36, 5); ctx.fill(); ctx.stroke();
 
-      // Janela com ceu azul, nuvem e cortina
+      // Janela limpa
       ctx.fillStyle = '#bae6fd';
-      ctx.fillRect(W * 0.56, H * 0.12, W * 0.36, H * 0.24);
-      ctx.strokeRect(W * 0.56, H * 0.12, W * 0.36, H * 0.24);
-      ctx.beginPath(); ctx.moveTo(W * 0.74, H * 0.12); ctx.lineTo(W * 0.74, H * 0.36); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(W * 0.56, H * 0.24); ctx.lineTo(W * 0.92, H * 0.24); ctx.stroke();
+      ctx.beginPath(); ctx.roundRect(W * 0.58, H * 0.14, W * 0.32, H * 0.22, 8); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(W * 0.74, H * 0.14); ctx.lineTo(W * 0.74, H * 0.36); ctx.stroke();
 
-      // Chao + tapete redondo colorido
+      // Chao e tapete
       ctx.fillStyle = tipo === 'sala' ? '#a855f7' : '#cbd5e1';
       ctx.fillRect(0, H * 0.72, W, H * 0.28);
       ctx.beginPath(); ctx.moveTo(0, H * 0.72); ctx.lineTo(W, H * 0.72); ctx.stroke();
 
       ctx.fillStyle = tipo === 'sala' ? '#34d399' : '#38bdf8';
-      ctx.beginPath(); ctx.ellipse(W * 0.5, H * 0.83, W * 0.42, H * 0.08, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.ellipse(W * 0.5, H * 0.82, W * 0.40, H * 0.07, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
     } else if (tipo === 'lava' || tipo === 'torre') {
       const g = ctx.createLinearGradient(0, 0, 0, H);
       g.addColorStop(0, '#312e81'); g.addColorStop(0.65, '#991b1b'); g.addColorStop(1, '#f97316');
       ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-      // Plataforma de pedra cinza com contorno forte + Lava laranja brilhante
-      ctx.strokeStyle = '#1e1b2e'; ctx.lineWidth = 6;
       ctx.fillStyle = '#94a3b8';
-      ctx.fillRect(0, H * 0.68, W * 0.58, H * 0.32); ctx.strokeRect(-6, H * 0.68, W * 0.58 + 6, H * 0.34);
+      ctx.fillRect(0, H * 0.68, W * 0.58, H * 0.32); ctx.strokeRect(-4, H * 0.68, W * 0.58 + 4, H * 0.34);
       ctx.fillStyle = '#f97316';
       ctx.fillRect(W * 0.58, H * 0.72, W * 0.42, H * 0.28);
       ctx.fillStyle = '#facc15';
-      ctx.fillRect(W * 0.58, H * 0.72, W * 0.42, 16);
+      ctx.fillRect(W * 0.58, H * 0.72, W * 0.42, 12);
     } else if (tipo === 'floresta') {
       const g = ctx.createLinearGradient(0, 0, 0, H);
       g.addColorStop(0, '#090d16'); g.addColorStop(0.65, '#1e1b4b'); g.addColorStop(1, '#065f46');
       ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
       ctx.fillStyle = '#fef08a';
-      ctx.beginPath(); ctx.arc(W * 0.78, H * 0.15, 44, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(W * 0.78, H * 0.15, 40, 0, Math.PI * 2); ctx.fill();
       for (let i = 0; i < 5; i++) {
         const tx = ((i * 195 - scrollX * 0.5) % (W + 200) + (W + 200)) % (W + 200) - 100;
-        ctx.fillStyle = '#047857'; ctx.strokeStyle = '#1e1b2e'; ctx.lineWidth = 5;
-        ctx.beginPath(); ctx.moveTo(tx, H * 0.26); ctx.lineTo(tx - 70, H * 0.66); ctx.lineTo(tx + 70, H * 0.66); ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#047857';
+        ctx.beginPath(); ctx.moveTo(tx, H * 0.26); ctx.lineTo(tx - 68, H * 0.66); ctx.lineTo(tx + 68, H * 0.66); ctx.closePath(); ctx.fill(); ctx.stroke();
       }
       ctx.fillStyle = '#10b981'; ctx.fillRect(0, H * 0.72, W, H * 0.05);
       ctx.fillStyle = '#064e3b'; ctx.fillRect(0, H * 0.77, W, H * 0.23);
     } else {
-      // Cenario Obby / Parkour dia com blocos 3D coloridos flutuantes
+      // Cenario dia limpo (estilo Vida de Bloco)
       const g = ctx.createLinearGradient(0, 0, 0, H);
       g.addColorStop(0, '#38bdf8'); g.addColorStop(1, '#e0f2fe');
       ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
 
-      // Nuvens fofas
-      ctx.fillStyle = '#ffffff'; ctx.strokeStyle = '#1e1b2e'; ctx.lineWidth = 4;
+      // Nuvens fofas com contorno fino
+      ctx.fillStyle = '#ffffff';
       for (let c = 0; c < 3; c++) {
-        const cx = ((c * 240 - scrollX * 0.25) % (W + 200) + (W + 200)) % (W + 200) - 100;
-        ctx.beginPath(); ctx.roundRect(cx, H * (0.14 + c * 0.07), 120, 42, 21); ctx.fill(); ctx.stroke();
+        const cx = ((c * 240 - scrollX * 0.22) % (W + 200) + (W + 200)) % (W + 200) - 100;
+        ctx.beginPath(); ctx.roundRect(cx, H * (0.14 + c * 0.07), 115, 36, 18); ctx.fill(); ctx.stroke();
       }
 
-      // Blocos 3D coloridos de parkour (igual referencia)
+      // Blocos 3D suaves ao fundo
       const coresBlocos = ['#facc15', '#4ade80', '#f472b6', '#60a5fa'];
       for (let b = 0; b < 4; b++) {
-        const bx = ((b * 185 - scrollX * 0.85) % (W + 180) + (W + 180)) % (W + 180) - 90;
-        const by = H * (0.58 - (b % 2) * 0.07);
-        ctx.fillStyle = coresBlocos[b]; ctx.strokeStyle = '#1e1b2e'; ctx.lineWidth = 5;
-        ctx.beginPath(); ctx.roundRect(bx, by, 105, 85, 14); ctx.fill(); ctx.stroke();
-        // Brilho 3D na borda superior
-        ctx.fillStyle = 'rgba(255,255,255,0.45)';
-        ctx.fillRect(bx + 10, by + 8, 85, 10);
+        const bx = ((b * 190 - scrollX * 0.80) % (W + 180) + (W + 180)) % (W + 180) - 90;
+        const by = H * (0.58 - (b % 2) * 0.06);
+        ctx.fillStyle = coresBlocos[b];
+        ctx.beginPath(); ctx.roundRect(bx, by, 100, 80, 14); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = 'rgba(255,255,255,0.40)';
+        ctx.beginPath(); ctx.roundRect(bx + 8, by + 6, 84, 10, 5); ctx.fill();
       }
 
-      // Chao quadriculado verde
+      // Chao verde com grade sutil
       ctx.fillStyle = '#22c55e'; ctx.fillRect(0, H * 0.72, W, H * 0.28);
-      ctx.strokeStyle = '#15803d'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(0, H * 0.72); ctx.lineTo(W, H * 0.72); ctx.stroke();
+      ctx.strokeStyle = 'rgba(21, 128, 61, 0.35)'; ctx.lineWidth = 2;
       const step = 68;
       for (let gx = -(scrollX % step); gx < W; gx += step) {
         ctx.strokeRect(gx, H * 0.72, step, step);
@@ -133,48 +128,42 @@
     }
   }
 
-  // Desenha personagem no estilo exacto Vida de Bloco (cel-shading dividido ao meio, lingua rosa, ombros)
   function desenharAtor(opts) {
     const {
       tipo = 'luffy', sprite = null, x, y, chaoY, escala = 1, dir = 1,
       acao = 'parado', personagemFalando = false, expressao = 'normal',
-      borracha = false, progB = 0, frame = 0, t = 0
+      borracha = false, frame = 0, t = 0
     } = opts;
 
     const ficha = (window.ELENCO && window.ELENCO[tipo]) || ELENCO_PADRAO.luffy;
     const esc = escala * (ficha.escalaBase || 1);
     const corPele = ficha.pele || ficha.cabeca || '#f6c28b';
 
-    // Sombra oval no chao
+    // Sombra suave no chao
     const alturaDoChao = Math.max(0, chaoY - y);
     const fatorSombra = clamp(1 - alturaDoChao / 320, 0.35, 1);
     ctx.save();
-    ctx.fillStyle = 'rgba(15, 23, 42, 0.28)';
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.22)';
     ctx.beginPath();
-    ctx.ellipse(x, chaoY + 188 * esc, 74 * esc * fatorSombra, 18 * esc * fatorSombra, 0, 0, Math.PI * 2);
+    ctx.ellipse(x, chaoY + 186 * esc, 68 * esc * fatorSombra, 15 * esc * fatorSombra, 0, 0, Math.PI * 2);
     ctx.fill();
     ctx.restore();
 
-    // Fisica de Borracha do Luffy (bofetada, queda ou impacto estica o pescoco/cabeca e volta vibrando!)
-    let esticaPescoco = 0;
-    let inclinacaoBorracha = 0;
-    let sx = 1.0, sy = 1.0, bobY = 0;
-
+    // Fisica de borracha (estica pescoco e volta vibrando)
+    let esticaPescoco = 0, inclinacaoBorracha = 0, sx = 1.0, sy = 1.0, bobY = 0;
     const modoBorracha = borracha || acao === 'bofetada' || acao === 'queda';
     if (modoBorracha) {
-      // Pulso elastico amortecido: estica rapido e ricocheteia como borracha
-      const ciclo = Math.sin(t * 14) * Math.exp(-((t % 1.6) * 2.2));
-      esticaPescoco = Math.abs(ciclo) * 95;
-      inclinacaoBorracha = ciclo * 0.48;
-      sx = 1.0 - Math.abs(ciclo) * 0.16;
-      sy = 1.0 + Math.abs(ciclo) * 0.22;
+      const ciclo = Math.sin(t * 14) * Math.exp(-((t % 1.8) * 2.0));
+      esticaPescoco = Math.abs(ciclo) * 90;
+      inclinacaoBorracha = ciclo * 0.42;
+      sx = 1.0 - Math.abs(ciclo) * 0.14;
+      sy = 1.0 + Math.abs(ciclo) * 0.20;
     } else if (acao === 'correndo') {
-      const imp = Math.abs(Math.sin(t * 15));
-      bobY = -imp * 12;
-      inclinacaoBorracha = 0.11;
+      bobY = -Math.abs(Math.sin(t * 15)) * 10;
+      inclinacaoBorracha = 0.09;
     } else if (acao === 'andando') {
-      bobY = -Math.abs(Math.sin(t * 10)) * 6;
-      inclinacaoBorracha = 0.04;
+      bobY = -Math.abs(Math.sin(t * 10)) * 5;
+      inclinacaoBorracha = 0.03;
     }
 
     const imgSprite = carregarImagem(sprite || `${tipo}.png`);
@@ -190,252 +179,221 @@
     ctx.save();
     ctx.translate(x, y + bobY);
     ctx.scale(esc * dir * sx, esc * sy);
-    ctx.strokeStyle = '#1e1b2e';
-    ctx.lineWidth = 6.5;
+    // Traco fino, limpo e elegante igual referencia
+    ctx.strokeStyle = '#1e293b';
+    ctx.lineWidth = 3.4;
     ctx.lineJoin = 'round';
     ctx.lineCap = 'round';
 
     const velPasso = acao === 'correndo' ? 15 : (acao === 'andando' ? 10 : 0);
-    const ampPasso = acao === 'correndo' ? 0.62 : (acao === 'andando' ? 0.38 : 0);
-    const passo = (acao === 'pulando' && alturaDoChao > 8) ? 0.55 : Math.sin(t * velPasso) * ampPasso;
+    const ampPasso = acao === 'correndo' ? 0.58 : (acao === 'andando' ? 0.35 : 0);
+    const passo = (acao === 'pulando' && alturaDoChao > 8) ? 0.52 : Math.sin(t * velPasso) * ampPasso;
 
-    // 1. PERNAS + SAPATOS / SANDALIAS
+    // 1. PERNAS LIMPAS (sem dobras no meio)
     [-1, 1].forEach((lado, idx) => {
       const ang = idx === 0 ? -passo : passo;
       ctx.save();
-      ctx.translate(lado * 22, 120);
+      ctx.translate(lado * 20, 118);
       ctx.rotate(ang);
-      // Calca / Bermuda
-      ctx.fillStyle = ficha.calca;
-      ctx.beginPath(); ctx.roundRect(-18, 0, 36, 46, 10); ctx.fill(); ctx.stroke();
       if (tipo === 'luffy') {
-        // Barra branca peluda da bermuda do Luffy + canela a mostra + sandalia
-        ctx.fillStyle = '#f8fafc';
-        ctx.fillRect(-18, 36, 36, 10); ctx.strokeRect(-18, 36, 36, 10);
+        // Canela de pele + bermuda azul inteirica + sandalia simples
         ctx.fillStyle = corPele;
-        ctx.fillRect(-14, 46, 28, 22); ctx.strokeRect(-14, 46, 28, 22);
+        ctx.beginPath(); ctx.roundRect(-13, 32, 26, 36, 8); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = ficha.calca;
+        ctx.beginPath(); ctx.roundRect(-17, 0, 34, 42, 8); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#f8fafc';
+        ctx.fillRect(-16, 36, 32, 6);
         ctx.fillStyle = '#d97706';
-        ctx.beginPath(); ctx.roundRect(-20, 64, 42, 14, 7); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.roundRect(-18, 62, 38, 12, 6); ctx.fill(); ctx.stroke();
       } else {
         ctx.fillStyle = ficha.calca;
-        ctx.beginPath(); ctx.roundRect(-17, 36, 34, 34, 8); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.roundRect(-16, 0, 32, 66, 10); ctx.fill(); ctx.stroke();
         ctx.fillStyle = '#334155';
-        ctx.beginPath(); ctx.roundRect(-20, 64, 42, 14, 7); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.roundRect(-18, 60, 38, 13, 6); ctx.fill(); ctx.stroke();
       }
       ctx.restore();
     });
 
-    // 2. BRACOS (Para o Luffy: ombros e bracos de pele a mostra! Para outros: manga da camisa)
+    // 2. BRACOS INTEIRICOS (sem bolinha cortando o ombro!)
     const corBraco = ficha.estiloRoupa === 'regata_botoes' ? corPele : ficha.camisa;
     [-1, 1].forEach((lado, idx) => {
-      const angBraco = idx === 0 ? passo * 0.85 : -passo * 0.85;
+      const angBraco = idx === 0 ? passo * 0.80 : -passo * 0.80;
       ctx.save();
-      ctx.translate(lado * 66, 38);
-      ctx.rotate(angBraco + (modoBorracha ? lado * 0.6 : 0));
-      // Ombro arredondado estilo Vida de Bloco
+      ctx.translate(lado * 64, 34);
+      ctx.rotate(angBraco + (modoBorracha ? lado * 0.55 : 0));
       ctx.fillStyle = corBraco;
-      ctx.beginPath(); ctx.arc(0, 8, 19, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-      // Antebraco + Mao
-      ctx.beginPath(); ctx.roundRect(-15, 10, 30, 66, 14); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = corPele;
-      ctx.beginPath(); ctx.arc(0, 74, 15, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.roundRect(-14, 0, 28, 76, 14); ctx.fill(); ctx.stroke();
+      if (ficha.estiloRoupa !== 'regata_botoes') {
+        // Mao na ponta da manga
+        ctx.fillStyle = corPele;
+        ctx.beginPath(); ctx.arc(0, 72, 13, 0, Math.PI); ctx.fill(); ctx.stroke();
+      }
       ctx.restore();
     });
 
-    // 3. TRONCO (Com regatinha vermelha aberta + peito + botoes amarelos para o Luffy!)
+    // 3. TRONCO LIMPO (sem linha dividindo ao meio!)
     ctx.fillStyle = ficha.camisa;
-    ctx.beginPath(); ctx.roundRect(-56, 26, 112, 102, 18); ctx.fill();
-    // Cel-shading: metade direita do tronco levemente sombreada igual referencia
-    ctx.fillStyle = 'rgba(15, 23, 42, 0.14)';
-    ctx.beginPath(); ctx.roundRect(0, 26, 56, 102, [0, 18, 18, 0]); ctx.fill();
-    ctx.stroke();
+    ctx.beginPath(); ctx.roundRect(-52, 26, 104, 100, 18); ctx.fill(); ctx.stroke();
 
     if (ficha.estiloRoupa === 'regata_botoes') {
-      // Peito a mostra no centro da regatinha vermelha + Botoes amarelos
+      // Abertura limpa da regata vermelha + 3 bolinhas amarelas puras (sem borda grossa)
       ctx.fillStyle = corPele;
-      ctx.beginPath(); ctx.roundRect(-16, 28, 32, 96, 8); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.roundRect(-14, 28, 28, 96, 6); ctx.fill();
+      ctx.strokeStyle = 'rgba(30, 41, 59, 0.35)';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
       ctx.fillStyle = '#facc15';
-      [48, 76, 104].forEach(by => {
-        ctx.beginPath(); ctx.arc(0, by, 6.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      [48, 75, 102].forEach(by => {
+        ctx.beginPath(); ctx.arc(0, by, 5.2, 0, Math.PI * 2); ctx.fill();
       });
+      ctx.strokeStyle = '#1e293b';
+      ctx.lineWidth = 3.4;
     } else if (ficha.padraoRoupa === 'quadriculado') {
       ctx.save(); ctx.clip(); ctx.fillStyle = '#0f172a';
-      for (let qx = -56; qx < 56; qx += 28) {
-        for (let qy = 26; qy < 128; qy += 28) {
-          if (((Math.abs(qx) + qy) / 28) % 2 === 0) ctx.fillRect(qx, qy, 14, 14);
+      for (let qx = -52; qx < 52; qx += 26) {
+        for (let qy = 26; qy < 126; qy += 26) {
+          if (((Math.abs(qx) + qy) / 26) % 2 === 0) ctx.fillRect(qx, qy, 13, 13);
         }
       }
       ctx.restore();
     }
 
-    // 4. PESCOCO DE BORRACHA (Estica quando leva bofetada ou queda!)
+    // 4. PESCOCO DE BORRACHA (quando estica)
     if (esticaPescoco > 2) {
       ctx.fillStyle = corPele;
-      ctx.beginPath();
-      ctx.roundRect(-18, 26 - esticaPescoco, 36, esticaPescoco + 12, 10);
-      ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.roundRect(-16, 26 - esticaPescoco, 32, esticaPescoco + 10, 8); ctx.fill(); ctx.stroke();
     }
 
-    // 5. CABECA SQUIRCLE + CEL-SHADING DIVIDIDO AO MEIO
+    // 5. CABECA LISA E LIMPA (sem divisao vertical no meio!)
     ctx.save();
     ctx.translate(0, -esticaPescoco);
     ctx.rotate(inclinacaoBorracha);
 
     ctx.fillStyle = corPele;
-    ctx.beginPath(); ctx.roundRect(-72, -112, 144, 136, 26); ctx.fill();
-    // Sombra vertical caracteristica do Vida de Bloco na metade direita do rosto
-    ctx.fillStyle = 'rgba(15, 23, 42, 0.12)';
-    ctx.beginPath(); ctx.roundRect(0, -112, 72, 136, [0, 26, 26, 0]); ctx.fill();
-    ctx.stroke();
+    ctx.beginPath(); ctx.roundRect(-68, -108, 136, 132, 26); ctx.fill(); ctx.stroke();
 
     // Bochechas rosadas suaves
-    ctx.fillStyle = 'rgba(244, 63, 94, 0.28)';
-    ctx.beginPath(); ctx.ellipse(-44, -24, 13, 8, 0, 0, Math.PI * 2); ctx.fill();
-    ctx.beginPath(); ctx.ellipse(44, -24, 13, 8, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = 'rgba(244, 63, 94, 0.22)';
+    ctx.beginPath(); ctx.ellipse(-42, -22, 12, 7, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(42, -22, 12, 7, 0, 0, Math.PI * 2); ctx.fill();
 
-    // 6. CABELOS E CHAPEU DE PALHA (Luffy)
+    // 6. CABELO E CHAPEU DE PALHA SIMPLIFICADOS (sem excesso de pontas)
     ctx.fillStyle = ficha.cabelo;
     if (ficha.acessorio === 'chapeu_palha') {
-      // Cabelo preto baguncado saindo por baixo do chapeu
+      // Franja limpa saindo do chapeu
       ctx.beginPath();
-      ctx.moveTo(-74, -76); ctx.lineTo(-82, -52); ctx.lineTo(-64, -64);
-      ctx.lineTo(-42, -56); ctx.lineTo(-20, -68); ctx.lineTo(0, -54);
-      ctx.lineTo(22, -68); ctx.lineTo(44, -56); ctx.lineTo(66, -64);
-      ctx.lineTo(82, -52); ctx.lineTo(74, -76);
+      ctx.moveTo(-68, -76); ctx.lineTo(-72, -58); ctx.lineTo(-44, -68);
+      ctx.lineTo(-18, -58); ctx.lineTo(0, -68); ctx.lineTo(22, -58);
+      ctx.lineTo(48, -68); ctx.lineTo(72, -58); ctx.lineTo(68, -76);
       ctx.closePath(); ctx.fill(); ctx.stroke();
 
-      // Copa arredondada do chapeu de palha
+      // Copa + Faixa vermelha + Aba limpa
       ctx.fillStyle = '#facc15';
-      ctx.beginPath(); ctx.arc(0, -96, 62, Math.PI, 0); ctx.fill(); ctx.stroke();
-      // Faixa vermelha
+      ctx.beginPath(); ctx.arc(0, -94, 58, Math.PI, 0); ctx.fill(); ctx.stroke();
       ctx.fillStyle = '#dc2626';
-      ctx.fillRect(-62, -108, 124, 14); ctx.strokeRect(-62, -108, 124, 14);
-      // Aba larga do chapeu
+      ctx.fillRect(-58, -105, 116, 12); ctx.strokeRect(-58, -105, 116, 12);
       ctx.fillStyle = '#fde047';
-      ctx.beginPath(); ctx.roundRect(-98, -98, 196, 16, 8); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.roundRect(-92, -96, 184, 14, 7); ctx.fill(); ctx.stroke();
     } else if (ficha.acessorio === 'cartola_rena') {
-      ctx.strokeStyle = '#78350f'; ctx.lineWidth = 7;
-      ctx.beginPath();
-      ctx.moveTo(-46, -106); ctx.lineTo(-68, -148); ctx.moveTo(46, -106); ctx.lineTo(68, -148);
-      ctx.stroke();
-      ctx.strokeStyle = '#1e1b2e'; ctx.lineWidth = 6.5;
       ctx.fillStyle = '#ec4899';
-      ctx.beginPath(); ctx.roundRect(-48, -162, 96, 56, 12); ctx.fill(); ctx.stroke();
-      ctx.beginPath(); ctx.roundRect(-72, -114, 144, 18, 9); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.roundRect(-44, -154, 88, 52, 10); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.roundRect(-68, -110, 136, 16, 8); ctx.fill(); ctx.stroke();
     } else if (ficha.acessorio === 'coque_oculos') {
-      ctx.beginPath(); ctx.arc(-48, -124, 30, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-      ctx.beginPath(); ctx.roundRect(-74, -116, 148, 38, 18); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.arc(-44, -120, 26, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.roundRect(-70, -112, 140, 34, 16); ctx.fill(); ctx.stroke();
     } else if (ficha.acessorio === 'cabelo_espetado') {
       ctx.beginPath();
-      ctx.moveTo(-74, -84); ctx.lineTo(-78, -134); ctx.lineTo(-32, -112);
-      ctx.lineTo(0, -148); ctx.lineTo(32, -112);
-      ctx.lineTo(78, -132); ctx.lineTo(74, -84);
+      ctx.moveTo(-68, -82); ctx.lineTo(-70, -126); ctx.lineTo(-28, -108);
+      ctx.lineTo(0, -138); ctx.lineTo(28, -108);
+      ctx.lineTo(70, -126); ctx.lineTo(68, -82);
       ctx.closePath(); ctx.fill(); ctx.stroke();
     } else if (ficha.acessorio === 'bandana_loira') {
       ctx.beginPath();
-      ctx.moveTo(-74, -86); ctx.lineTo(-82, -138); ctx.lineTo(-28, -114);
-      ctx.lineTo(0, -150); ctx.lineTo(28, -114);
-      ctx.lineTo(82, -138); ctx.lineTo(74, -86);
+      ctx.moveTo(-68, -84); ctx.lineTo(-74, -130); ctx.lineTo(-26, -110);
+      ctx.lineTo(0, -140); ctx.lineTo(26, -110);
+      ctx.lineTo(74, -130); ctx.lineTo(68, -84);
       ctx.closePath(); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = '#1d4ed8'; ctx.fillRect(-74, -98, 148, 22); ctx.strokeRect(-74, -98, 148, 22);
-      ctx.fillStyle = '#cbd5e1'; ctx.fillRect(-30, -95, 60, 16); ctx.strokeRect(-30, -95, 60, 16);
+      ctx.fillStyle = '#1d4ed8'; ctx.fillRect(-68, -96, 136, 18); ctx.strokeRect(-68, -96, 136, 18);
+      ctx.fillStyle = '#cbd5e1'; ctx.fillRect(-26, -93, 52, 12); ctx.strokeRect(-26, -93, 52, 12);
     } else {
-      ctx.beginPath(); ctx.roundRect(-74, -116, 148, 36, 16); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.roundRect(-70, -112, 140, 34, 16); ctx.fill(); ctx.stroke();
     }
 
-    // 7. OLHOS GRANDES EXPRESSIVOS ESTILO VIDA DE BLOCO (com brilho, lagrimas, estrelas ou > <)
+    // 7. OLHOS GRANDES E DELICADOS
     const piscando = (frame % 90) < 3;
-    const ox1 = -28, ox2 = 28, oy = -42;
+    const ox1 = -26, ox2 = 26, oy = -40;
 
     if (expressao === 'dor' || modoBorracha) {
-      // Olhos apertados em > < igual referencia quando leva pancada!
-      ctx.strokeStyle = '#1e1b2e'; ctx.lineWidth = 6;
       ctx.beginPath();
-      ctx.moveTo(ox1 - 14, oy - 12); ctx.lineTo(ox1 + 10, oy); ctx.lineTo(ox1 - 14, oy + 12);
-      ctx.moveTo(ox2 + 14, oy - 12); ctx.lineTo(ox2 - 10, oy); ctx.lineTo(ox2 + 14, oy + 12);
+      ctx.moveTo(ox1 - 12, oy - 10); ctx.lineTo(ox1 + 8, oy); ctx.lineTo(ox1 - 12, oy + 10);
+      ctx.moveTo(ox2 + 12, oy - 10); ctx.lineTo(ox2 - 8, oy); ctx.lineTo(ox2 + 12, oy + 10);
       ctx.stroke();
     } else if (expressao === 'estrelas') {
-      // Olhos de estrela brilhante
       [ox1, ox2].forEach(ox => {
         ctx.fillStyle = '#ffffff';
-        ctx.beginPath(); ctx.arc(ox, oy, 20, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.arc(ox, oy, 18, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
         ctx.fillStyle = '#facc15';
-        ctx.beginPath(); ctx.arc(ox, oy, 11, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(ox, oy, 10, 0, Math.PI * 2); ctx.fill();
       });
     } else if (piscando) {
-      ctx.fillStyle = '#1e1b2e';
-      ctx.fillRect(ox1 - 14, oy - 3, 28, 6);
-      ctx.fillRect(ox2 - 14, oy - 3, 28, 6);
+      ctx.fillStyle = '#1e293b';
+      ctx.fillRect(ox1 - 12, oy - 2, 24, 4);
+      ctx.fillRect(ox2 - 12, oy - 2, 24, 4);
     } else {
-      // Olho branco grande com pupila e ponto de luz
-      const rOlho = expressao === 'choque' ? 21 : 17;
+      const rOlho = expressao === 'choque' ? 19 : 16;
       [ox1, ox2].forEach(ox => {
         ctx.fillStyle = '#ffffff';
         ctx.beginPath(); ctx.arc(ox, oy, rOlho, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = '#1e1b2e';
-        ctx.beginPath(); ctx.arc(ox + 3, oy, rOlho * 0.52, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#1e293b';
+        ctx.beginPath(); ctx.arc(ox + 2, oy, rOlho * 0.50, 0, Math.PI * 2); ctx.fill();
         ctx.fillStyle = '#ffffff';
-        ctx.beginPath(); ctx.arc(ox + 6, oy - 5, 4, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(ox + 5, oy - 4, 3.5, 0, Math.PI * 2); ctx.fill();
       });
     }
 
-    // Rios de lagrimas estilo cartoon quando em choque ou dor
-    if (expressao === 'chorando' || (expressao === 'choque' && modoBorracha)) {
-      ctx.fillStyle = 'rgba(56, 189, 248, 0.85)';
-      ctx.fillRect(ox1 - 12, oy + 12, 24, 54);
-      ctx.fillRect(ox2 - 12, oy + 12, 24, 54);
+    if (expressao === 'chorando') {
+      ctx.fillStyle = 'rgba(56, 189, 248, 0.78)';
+      ctx.fillRect(ox1 - 10, oy + 12, 20, 48);
+      ctx.fillRect(ox2 - 10, oy + 12, 20, 48);
     }
 
-    // Cicatriz do Luffy abaixo do olho
+    // Cicatriz sutil do Luffy
     if (ficha.detalheRosto === 'cicatriz_luffy') {
-      ctx.strokeStyle = '#7f1d1d'; ctx.lineWidth = 3.5;
-      ctx.beginPath(); ctx.moveTo(ox2 - 10, oy + 22); ctx.lineTo(ox2 + 12, oy + 24); ctx.stroke();
-      ctx.strokeStyle = '#1e1b2e'; ctx.lineWidth = 6.5;
+      ctx.strokeStyle = '#991b1b'; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.moveTo(ox2 - 8, oy + 20); ctx.lineTo(ox2 + 10, oy + 22); ctx.stroke();
+      ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 3.4;
     }
 
-    // Sobrancelhas + Veia de raiva (ðŸ’¢)
+    // Sobrancelhas finas
     ctx.beginPath();
     if (expressao === 'bravo') {
-      ctx.moveTo(ox1 - 16, oy - 28); ctx.lineTo(ox1 + 14, oy - 18);
-      ctx.moveTo(ox2 + 16, oy - 28); ctx.lineTo(ox2 - 14, oy - 18);
-      ctx.stroke();
-      // Veia de raiva vermelha na testa
-      ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 4.5;
-      ctx.beginPath();
-      ctx.moveTo(46, -86); ctx.lineTo(38, -78); ctx.lineTo(46, -70);
-      ctx.moveTo(58, -86); ctx.lineTo(50, -78); ctx.lineTo(58, -70);
-      ctx.stroke();
-      ctx.strokeStyle = '#1e1b2e'; ctx.lineWidth = 6.5;
+      ctx.moveTo(ox1 - 14, oy - 26); ctx.lineTo(ox1 + 12, oy - 17);
+      ctx.moveTo(ox2 + 14, oy - 26); ctx.lineTo(ox2 - 12, oy - 17);
     } else {
-      ctx.moveTo(ox1 - 14, oy - 24); ctx.lineTo(ox1 + 14, oy - 28);
-      ctx.moveTo(ox2 + 14, oy - 24); ctx.lineTo(ox2 - 14, oy - 28);
-      ctx.stroke();
+      ctx.moveTo(ox1 - 12, oy - 22); ctx.lineTo(ox1 + 12, oy - 25);
+      ctx.moveTo(ox2 + 12, oy - 22); ctx.lineTo(ox2 - 12, oy - 25);
     }
+    ctx.stroke();
 
-    // 8. BOCA ESTILO VIDA DE BLOCO (Fundo escuro + Lingua rosa visivel!)
+    // 8. BOCA COM LINGUA ROSA
     if (personagemFalando || expressao === 'choque' || expressao === 'estrelas' || modoBorracha) {
       ctx.fillStyle = '#450a0a';
-      ctx.beginPath();
-      ctx.roundRect(-22, -12, 44, 30, 14);
-      ctx.fill(); ctx.stroke();
-      // Lingua rosa
+      ctx.beginPath(); ctx.roundRect(-20, -10, 40, 26, 12); ctx.fill(); ctx.stroke();
       ctx.fillStyle = '#fb7185';
-      ctx.beginPath();
-      ctx.ellipse(0, 10, 14, 7, 0, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.beginPath(); ctx.ellipse(0, 9, 13, 6, 0, 0, Math.PI * 2); ctx.fill();
     } else if (expressao === 'bravo') {
       ctx.fillStyle = '#ffffff';
-      ctx.beginPath(); ctx.roundRect(-24, -10, 48, 20, 8); ctx.fill(); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(-24, 0); ctx.lineTo(24, 0); ctx.stroke();
+      ctx.beginPath(); ctx.roundRect(-22, -8, 44, 18, 7); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(-22, 1); ctx.lineTo(22, 1); ctx.stroke();
     } else {
-      ctx.beginPath(); ctx.arc(0, -8, 20, 0.12 * Math.PI, 0.88 * Math.PI); ctx.stroke();
+      ctx.beginPath(); ctx.arc(0, -6, 18, 0.12 * Math.PI, 0.88 * Math.PI); ctx.stroke();
     }
 
-    // Gota de suor grande azul
     if (expressao === 'choque') {
       ctx.fillStyle = '#38bdf8';
       ctx.beginPath();
-      ctx.moveTo(-56, -76); ctx.quadraticCurveTo(-68, -48, -56, -42); ctx.quadraticCurveTo(-44, -48, -56, -76);
+      ctx.moveTo(-52, -72); ctx.quadraticCurveTo(-62, -48, -52, -42); ctx.quadraticCurveTo(-42, -48, -52, -72);
       ctx.fill(); ctx.stroke();
     }
 
@@ -443,106 +401,89 @@
     ctx.restore();
   }
 
-  // POV de maos segurando o celular/controle (igual cenas de jogo da referencia)
-  // Nuvem de briga estilo desenho animado (fumaca girando + faiscas + objetos voando para cima)
+  // Nuvem de briga limpa (sem dezenas de circulos com contorno preto cruzando por dentro)
   function desenharNuvemBriga(W, H, cx, cy, t) {
     ctx.save();
     ctx.translate(cx, cy);
+    ctx.lineWidth = 3.2;
+    ctx.strokeStyle = '#1e293b';
 
-    // 1. Objetos voando para o alto e girando (espada, chinelo, osso, estrela)
+    // Objetos voando para o alto
     const itens = [
-      { cor: '#facc15', w: 34, h: 12, vel: 1.9, fase: 0.0, rot: 9 },
-      { cor: '#38bdf8', w: 28, h: 18, vel: 2.3, fase: 0.35, rot: -11 },
-      { cor: '#ef4444', w: 22, h: 22, vel: 2.1, fase: 0.70, rot: 13 }
+      { cor: '#facc15', w: 28, h: 10, vel: 1.8, fase: 0.0, rot: 8 },
+      { cor: '#38bdf8', w: 24, h: 14, vel: 2.2, fase: 0.35, rot: -10 },
+      { cor: '#ef4444', w: 18, h: 18, vel: 2.0, fase: 0.70, rot: 12 }
     ];
     itens.forEach((it, idx) => {
       const ciclo = (t * it.vel + it.fase) % 1;
-      const ix = (idx - 1) * 75 + Math.sin(ciclo * Math.PI) * (idx === 0 ? -45 : 45);
-      const iy = -60 - Math.sin(ciclo * Math.PI) * (H * 0.28);
+      const ix = (idx - 1) * 70 + Math.sin(ciclo * Math.PI) * (idx === 0 ? -40 : 40);
+      const iy = -50 - Math.sin(ciclo * Math.PI) * (H * 0.26);
       ctx.save();
       ctx.translate(ix, iy);
       ctx.rotate(t * it.rot);
       ctx.fillStyle = it.cor;
-      ctx.strokeStyle = '#1e1b2e';
-      ctx.lineWidth = 5;
-      ctx.beginPath();
-      ctx.roundRect(-it.w / 2, -it.h / 2, it.w, it.h, 6);
-      ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.roundRect(-it.w / 2, -it.h / 2, it.w, it.h, 5); ctx.fill(); ctx.stroke();
       ctx.restore();
     });
 
-    // 2. Nuvens de poeira/fumaca pulsando em circulo
-    const nuvens = [
-      { dx: -68, dy: 12, r: 58, fase: 0 },
-      { dx: 68,  dy: 16, r: 62, fase: 1.5 },
-      { dx: 0,   dy: -38, r: 66, fase: 3.0 },
-      { dx: -42, dy: -22, r: 52, fase: 4.2 },
-      { dx: 46,  dy: -18, r: 54, fase: 5.1 },
-      { dx: 0,   dy: 22,  r: 72, fase: 2.1 }
+    // Primeiro desenha o contorno externo unico da nuvem, depois preenche de branco liso por dentro
+    const bolhas = [
+      { dx: -64, dy: 10, r: 54, fase: 0 },
+      { dx: 64,  dy: 14, r: 58, fase: 1.5 },
+      { dx: 0,   dy: -34, r: 62, fase: 3.0 },
+      { dx: -38, dy: -18, r: 48, fase: 4.2 },
+      { dx: 42,  dy: -16, r: 50, fase: 5.1 },
+      { dx: 0,   dy: 20,  r: 68, fase: 2.1 }
     ];
-    nuvens.forEach(nv => {
-      const pulso = 1 + Math.sin(t * 14 + nv.fase) * 0.14;
-      const ox = nv.dx + Math.cos(t * 10 + nv.fase) * 12;
-      const oy = nv.dy + Math.sin(t * 10 + nv.fase) * 10;
-      ctx.fillStyle = '#f8fafc';
-      ctx.strokeStyle = '#1e1b2e';
-      ctx.lineWidth = 6;
-      ctx.beginPath();
-      ctx.arc(ox, oy, nv.r * pulso, 0, Math.PI * 2);
-      ctx.fill(); ctx.stroke();
+    const coords = bolhas.map(b => ({
+      x: b.dx + Math.cos(t * 9 + b.fase) * 10,
+      y: b.dy + Math.sin(t * 9 + b.fase) * 8,
+      r: b.r * (1 + Math.sin(t * 12 + b.fase) * 0.10)
+    }));
+
+    // Borda externa
+    coords.forEach(c => {
+      ctx.beginPath(); ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2); ctx.stroke();
     });
-
-    // 3. Faiscas e onomatopeias de impacto piscando na nuvem
-    const angSpark = t * 12;
-    ctx.strokeStyle = '#facc15';
-    ctx.lineWidth = 5;
-    for (let s = 0; s < 6; s++) {
-      const a = angSpark + (s * Math.PI) / 3;
-      ctx.beginPath();
-      ctx.moveTo(Math.cos(a) * 85, Math.sin(a) * 65);
-      ctx.lineTo(Math.cos(a) * 118, Math.sin(a) * 92);
-      ctx.stroke();
-    }
-
+    // Preenchimento branco continuo sem riscar por dentro
+    ctx.fillStyle = '#f8fafc';
+    coords.forEach(c => {
+      ctx.beginPath(); ctx.arc(c.x, c.y, c.r - 1.5, 0, Math.PI * 2); ctx.fill();
+    });
     ctx.restore();
   }
 
   function desenharPOVMaos(W, H, t) {
     ctx.save();
-    ctx.strokeStyle = '#1e1b2e'; ctx.lineWidth = 6;
-    // Aparelho no centro
+    ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 3.5;
     ctx.fillStyle = '#1e293b';
-    ctx.beginPath(); ctx.roundRect(W * 0.14, H * 0.30, W * 0.72, H * 0.34, 28); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.roundRect(W * 0.14, H * 0.30, W * 0.72, H * 0.34, 24); ctx.fill();
     ctx.fillStyle = '#38bdf8';
     ctx.fillRect(W * 0.18, H * 0.33, W * 0.64, H * 0.28);
-    // Botao verde PULAR dentro da tela
     ctx.fillStyle = '#22c55e';
-    ctx.beginPath(); ctx.roundRect(W * 0.56, H * 0.48, W * 0.20, H * 0.08, 12); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.roundRect(W * 0.56, H * 0.48, W * 0.20, H * 0.08, 10); ctx.fill(); ctx.stroke();
     ctx.fillStyle = '#fff'; ctx.font = `900 ${Math.round(W * 0.032)}px system-ui, sans-serif`; ctx.textAlign = 'center';
     ctx.fillText('PULAR', W * 0.66, H * 0.53);
-
-    // Polegares apertando os botoes
     const aperto = Math.sin(t * 16) * 8;
     ctx.fillStyle = '#f6c28b';
-    ctx.beginPath(); ctx.roundRect(W * 0.12, H * 0.48 + aperto, 44, 150, 22); ctx.fill(); ctx.stroke();
-    ctx.beginPath(); ctx.roundRect(W * 0.78, H * 0.48 - aperto, 44, 150, 22); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.roundRect(W * 0.12, H * 0.48 + aperto, 40, 140, 20); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.roundRect(W * 0.78, H * 0.48 - aperto, 40, 140, 20); ctx.fill(); ctx.stroke();
     ctx.restore();
   }
 
-  // Placa de impacto estilo HQ/Roblox ("CENA 1", "QUEDAS 20", "CARÃƒO!")
   function desenharPlacaImpacto(W, H, texto) {
     if (!texto) return;
     ctx.save();
-    ctx.translate(W * 0.5, H * 0.18);
-    ctx.rotate(-0.04);
-    ctx.fillStyle = '#ef4444'; ctx.strokeStyle = '#1e1b2e'; ctx.lineWidth = 6;
-    ctx.beginPath(); ctx.roundRect(-W * 0.34, -36, W * 0.68, 72, 18); ctx.fill(); ctx.stroke();
+    ctx.translate(W * 0.5, H * 0.17);
+    ctx.rotate(-0.03);
+    ctx.fillStyle = '#ef4444'; ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 3.5;
+    ctx.beginPath(); ctx.roundRect(-W * 0.30, -32, W * 0.60, 64, 16); ctx.fill(); ctx.stroke();
     ctx.fillStyle = '#facc15';
-    ctx.font = `900 ${Math.round(W * 0.068)}px system-ui, sans-serif`;
+    ctx.font = `900 ${Math.round(W * 0.062)}px system-ui, sans-serif`;
     ctx.textAlign = 'center';
-    ctx.lineWidth = 8; ctx.strokeStyle = '#1e1b2e';
-    ctx.strokeText(texto.toUpperCase(), 0, 14);
-    ctx.fillText(texto.toUpperCase(), 0, 14);
+    ctx.lineWidth = 6; ctx.strokeStyle = '#1e293b';
+    ctx.strokeText(texto.toUpperCase(), 0, 13);
+    ctx.fillText(texto.toUpperCase(), 0, 13);
     ctx.restore();
   }
 
@@ -571,23 +512,22 @@
     const fimB = palsBloco.length ? palsBloco[palsBloco.length - 1].end : ts.duracao_total;
     const progB = clamp((t - iniB) / Math.max(0.2, fimB - iniB), 0, 1);
 
-    // Cortes rapidos a cada ~1.5s dentro do bloco (Close gigante no rosto -> Plano aberto -> Close reacao)
-    const modoCam = meta.camera || 'close_depois_acao';
+    // 1 enquadramento estavel por cena (sem ficar pulando close/longe a cada 1s!)
+    const modoCam = meta.camera || 'plano_medio';
     let camZoom = 1.0, camX = W * 0.5, camY = H * 0.5;
     if (modoCam === 'close') {
-      camZoom = 1.88; camY = H * 0.42;
-    } else if (modoCam === 'close_depois_acao') {
-      if (progB < 0.38) { camZoom = 1.88; camY = H * 0.42; }
-      else if (progB < 0.80) { camZoom = 1.02; camY = H * 0.50; }
-      else { camZoom = 1.75; camY = H * 0.42; }
+      camZoom = 1.72 + progB * 0.06;
+      camY = H * 0.42;
     } else if (modoCam === 'acao_depois_close') {
-      if (progB < 0.58) { camZoom = 1.02; camY = H * 0.50; }
-      else { camZoom = 1.88; camY = H * 0.42; }
+      if (progB < 0.65) { camZoom = 1.02; camY = H * 0.50; }
+      else { camZoom = 1.72; camY = H * 0.42; }
+    } else {
+      camZoom = 1.02 + progB * 0.04;
+      camY = H * 0.50;
     }
 
     const emClose = camZoom > 1.4;
     const cenarioAtual = meta.cenario || 'sala';
-    // Protagonista padrao SEMPRE sera o Luffy se nao for informado outro!
     const atorPrincipal = meta.ator || 'luffy';
 
     ctx.save();
@@ -596,12 +536,12 @@
     ctx.translate(-camX, -camY);
 
     const acaoBruta = meta.acao || 'parado';
-    const velScroll = (!emClose && (acaoBruta === 'correndo' || acaoBruta === 'pulando')) ? 380 : 0;
+    const velScroll = (!emClose && (acaoBruta === 'correndo' || acaoBruta === 'pulando')) ? 360 : 0;
     desenharCenario(W, H, cenarioAtual, t * velScroll, t);
 
     if (meta.briga_fumaca && !emClose) {
       const chaoY = H * 0.54;
-      desenharNuvemBriga(W, H, W * 0.48, chaoY + 40, t);
+      desenharNuvemBriga(W, H, W * 0.46, chaoY + 40, t);
       if (meta.luffy_entrando) {
         desenharAtor({
           tipo: 'luffy',
@@ -612,7 +552,7 @@
           escala: s * 0.98,
           acao: 'correndo',
           expressao: 'choque',
-          progB, frame, t
+          frame, t
         });
       }
     } else if (meta.pov_maos && !emClose) {
@@ -649,25 +589,23 @@
         borracha: Boolean(meta.borracha || acaoBruta === 'bofetada' || acaoBruta === 'queda'),
         personagemFalando: Boolean(meta.personagem_fala && atual),
         expressao: meta.expressao || 'normal',
-        progB, frame, t
+        frame, t
       });
     }
 
     ctx.restore();
 
-    if (meta.placa && progB < 0.45) desenharPlacaImpacto(W, H, meta.placa);
+    if (meta.placa && progB < 0.55) desenharPlacaImpacto(W, H, meta.placa);
 
-    // Legenda de 3 palavras juntas com destaque colorido (igual referencia Vida de Bloco)
     const refIdx = idxAtual >= 0 ? idxAtual : palavras.findIndex(p => p === ultima);
     if (refIdx >= 0 && (t - palavras[refIdx].start) < 1.3) {
       const grupoIni = Math.floor(refIdx / 3) * 3;
       const grupo = palavras.slice(grupoIni, grupoIni + 3);
       ctx.save();
       const yLeg = H * 0.76;
-      const fontNormal = Math.round(W * 0.068);
-      const fontDestaque = Math.round(W * 0.088);
+      const fontNormal = Math.round(W * 0.066);
+      const fontDestaque = Math.round(W * 0.084);
 
-      // Mede largura total das 3 palavras para centralizar lado a lado
       let larguraTotal = 0;
       const itens = grupo.map(p => {
         const ehAtiva = (p === palavras[refIdx]) && p.destaque;
@@ -682,8 +620,8 @@
       ctx.textAlign = 'left';
       itens.forEach(it => {
         ctx.font = `900 ${it.ehAtiva ? fontDestaque : fontNormal}px system-ui, sans-serif`;
-        ctx.lineWidth = Math.max(8, W * 0.018);
-        ctx.strokeStyle = '#1e1b2e';
+        ctx.lineWidth = Math.max(6, W * 0.014);
+        ctx.strokeStyle = '#1e293b';
         ctx.strokeText(it.txt, cursorX, yLeg);
         ctx.fillStyle = it.ehAtiva ? '#facc15' : '#ffffff';
         ctx.fillText(it.txt, cursorX, yLeg);
