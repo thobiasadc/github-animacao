@@ -43,7 +43,7 @@
     if (imgBg) { ctx.drawImage(imgBg, 0, 0, W, H); return; }
 
     if (tipo === 'sala' || tipo === 'cozinha') {
-      // Parede roxa/lilás (sala) ou creme (cozinha) com listras verticais suaves igual referencia
+      // Parede roxa/lilÃ¡s (sala) ou creme (cozinha) com listras verticais suaves igual referencia
       ctx.fillStyle = tipo === 'sala' ? '#6d5dfc' : '#fef3c7';
       ctx.fillRect(0, 0, W, H);
       ctx.fillStyle = tipo === 'sala' ? 'rgba(255,255,255,0.08)' : 'rgba(245,158,11,0.09)';
@@ -393,7 +393,7 @@
       ctx.strokeStyle = '#1e1b2e'; ctx.lineWidth = 6.5;
     }
 
-    // Sobrancelhas + Veia de raiva (💢)
+    // Sobrancelhas + Veia de raiva (ðŸ’¢)
     ctx.beginPath();
     if (expressao === 'bravo') {
       ctx.moveTo(ox1 - 16, oy - 28); ctx.lineTo(ox1 + 14, oy - 18);
@@ -444,6 +444,69 @@
   }
 
   // POV de maos segurando o celular/controle (igual cenas de jogo da referencia)
+  // Nuvem de briga estilo desenho animado (fumaca girando + faiscas + objetos voando para cima)
+  function desenharNuvemBriga(W, H, cx, cy, t) {
+    ctx.save();
+    ctx.translate(cx, cy);
+
+    // 1. Objetos voando para o alto e girando (espada, chinelo, osso, estrela)
+    const itens = [
+      { cor: '#facc15', w: 34, h: 12, vel: 1.9, fase: 0.0, rot: 9 },
+      { cor: '#38bdf8', w: 28, h: 18, vel: 2.3, fase: 0.35, rot: -11 },
+      { cor: '#ef4444', w: 22, h: 22, vel: 2.1, fase: 0.70, rot: 13 }
+    ];
+    itens.forEach((it, idx) => {
+      const ciclo = (t * it.vel + it.fase) % 1;
+      const ix = (idx - 1) * 75 + Math.sin(ciclo * Math.PI) * (idx === 0 ? -45 : 45);
+      const iy = -60 - Math.sin(ciclo * Math.PI) * (H * 0.28);
+      ctx.save();
+      ctx.translate(ix, iy);
+      ctx.rotate(t * it.rot);
+      ctx.fillStyle = it.cor;
+      ctx.strokeStyle = '#1e1b2e';
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      ctx.roundRect(-it.w / 2, -it.h / 2, it.w, it.h, 6);
+      ctx.fill(); ctx.stroke();
+      ctx.restore();
+    });
+
+    // 2. Nuvens de poeira/fumaca pulsando em circulo
+    const nuvens = [
+      { dx: -68, dy: 12, r: 58, fase: 0 },
+      { dx: 68,  dy: 16, r: 62, fase: 1.5 },
+      { dx: 0,   dy: -38, r: 66, fase: 3.0 },
+      { dx: -42, dy: -22, r: 52, fase: 4.2 },
+      { dx: 46,  dy: -18, r: 54, fase: 5.1 },
+      { dx: 0,   dy: 22,  r: 72, fase: 2.1 }
+    ];
+    nuvens.forEach(nv => {
+      const pulso = 1 + Math.sin(t * 14 + nv.fase) * 0.14;
+      const ox = nv.dx + Math.cos(t * 10 + nv.fase) * 12;
+      const oy = nv.dy + Math.sin(t * 10 + nv.fase) * 10;
+      ctx.fillStyle = '#f8fafc';
+      ctx.strokeStyle = '#1e1b2e';
+      ctx.lineWidth = 6;
+      ctx.beginPath();
+      ctx.arc(ox, oy, nv.r * pulso, 0, Math.PI * 2);
+      ctx.fill(); ctx.stroke();
+    });
+
+    // 3. Faiscas e onomatopeias de impacto piscando na nuvem
+    const angSpark = t * 12;
+    ctx.strokeStyle = '#facc15';
+    ctx.lineWidth = 5;
+    for (let s = 0; s < 6; s++) {
+      const a = angSpark + (s * Math.PI) / 3;
+      ctx.beginPath();
+      ctx.moveTo(Math.cos(a) * 85, Math.sin(a) * 65);
+      ctx.lineTo(Math.cos(a) * 118, Math.sin(a) * 92);
+      ctx.stroke();
+    }
+
+    ctx.restore();
+  }
+
   function desenharPOVMaos(W, H, t) {
     ctx.save();
     ctx.strokeStyle = '#1e1b2e'; ctx.lineWidth = 6;
@@ -466,7 +529,7 @@
     ctx.restore();
   }
 
-  // Placa de impacto estilo HQ/Roblox ("CENA 1", "QUEDAS 20", "CARÃO!")
+  // Placa de impacto estilo HQ/Roblox ("CENA 1", "QUEDAS 20", "CARÃƒO!")
   function desenharPlacaImpacto(W, H, texto) {
     if (!texto) return;
     ctx.save();
@@ -536,7 +599,23 @@
     const velScroll = (!emClose && (acaoBruta === 'correndo' || acaoBruta === 'pulando')) ? 380 : 0;
     desenharCenario(W, H, cenarioAtual, t * velScroll, t);
 
-    if (meta.pov_maos && !emClose) {
+    if (meta.briga_fumaca && !emClose) {
+      const chaoY = H * 0.54;
+      desenharNuvemBriga(W, H, W * 0.48, chaoY + 40, t);
+      if (meta.luffy_entrando) {
+        desenharAtor({
+          tipo: 'luffy',
+          x: W * 0.78,
+          y: chaoY,
+          chaoY,
+          dir: -1,
+          escala: s * 0.98,
+          acao: 'correndo',
+          expressao: 'choque',
+          progB, frame, t
+        });
+      }
+    } else if (meta.pov_maos && !emClose) {
       desenharPOVMaos(W, H, t);
     } else {
       const chaoY = H * 0.54;

@@ -1,0 +1,51 @@
+{
+  "voz": "pt-BR-AntonioNeural",
+  "rate": "+15%",
+  "blocos": [
+    {
+      "fala": "E se o Luffy tentasse apartar uma briga gigante no meio da rua?",
+      "destaques": ["LUFFY", "BRIGA", "RUA"],
+      "cenario": "jogo_dia",
+      "camera": "close_depois_acao",
+      "expressao": "choque"
+    },
+    {
+      "fala": "A poeira sobe com tudo voando para o alto enquanto o Zoro e o rival rolam no chão,",
+      "destaques": ["POEIRA", "VOANDO", "ZORO"],
+      "cenario": "jogo_dia",
+      "camera": "acao_depois_close",
+      "briga_fumaca": true,
+      "placa": "TRETA!",
+      "expressao": "choque"
+    },
+    {
+      "fala": "portanto o Luffy entra correndo no meio da fumaça gritando para todo mundo parar,",
+      "destaques": ["CORRENDO", "FUMAÇA", "PARAR"],
+      "cenario": "jogo_dia",
+      "camera": "acao_depois_close",
+      "briga_fumaca": true,
+      "luffy_entrando": true,
+      "personagem_fala": true,
+      "expressao": "bravo"
+    },
+    {
+      "fala": "mas sem querer ele leva um murro direto no queixo que estica a cabeça dele igual borracha,",
+      "destaques": ["MURRO", "CABEÇA", "BORRACHA"],
+      "cenario": "jogo_dia",
+      "camera": "acao_depois_close",
+      "rival": "zoro",
+      "acao": "bofetada",
+      "borracha": true,
+      "placa": "POW!",
+      "expressao": "dor",
+      "expressao_rival": "choque"
+    },
+    {
+      "fala": "e no final os dois param de brigar só para rir da cara do capitão, comenta BORRACHA pra parte dois!",
+      "destaques": ["RIR", "CAPITÃO", "BORRACHA"],
+      "cenario": "jogo_dia",
+      "camera": "close",
+      "expressao": "chorando"
+    }
+  ]
+}
