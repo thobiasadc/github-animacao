@@ -5,14 +5,27 @@
   const cacheTexturas = {};
 
   const ELENCO_PADRAO = {
-    bento:   { escalaBase: 1.00, cabeca: '#fde047', camisa: '#facc15', calca: '#1d4ed8', cabelo: '#2563eb', acessorio: 'bone' },
-    crianca: { escalaBase: 0.90, cabeca: '#fed7aa', camisa: '#38bdf8', calca: '#1e3a8a', cabelo: '#78350f', acessorio: 'franja' },
-    lobo:    { escalaBase: 1.05, cabeca: '#94a3b8', camisa: '#475569', calca: '#334155', cabelo: '#64748b', acessorio: 'orelhas_lobo', olhoBrilho: '#facc15' },
-    cacador: { escalaBase: 1.12, cabeca: '#fdba74', camisa: '#991b1b', calca: '#1c1917', cabelo: '#451a03', acessorio: 'chapeu' },
-    mae:     { escalaBase: 1.04, cabeca: '#fde047', camisa: '#ec4899', calca: '#1e3a8a', cabelo: '#451a03', acessorio: 'coque_oculos' },
-    avo:     { escalaBase: 0.98, cabeca: '#fde047', camisa: '#c084fc', calca: '#581c87', cabelo: '#e2e8f0', acessorio: 'coque_oculos' },
-    rival:   { escalaBase: 1.02, cabeca: '#fde047', camisa: '#ef4444', calca: '#7f1d1d', cabelo: '#dc2626', acessorio: 'faixa' }
-  };
+  "bento":   { "nome": "Bento",   "escalaBase": 1.00, "cabeca": "#fde047", "camisa": "#facc15", "calca": "#1d4ed8", "cabelo": "#2563eb", "acessorio": "bone" },
+  "mae":     { "nome": "Mae",     "escalaBase": 1.04, "cabeca": "#fde047", "camisa": "#ec4899", "calca": "#1e3a8a", "cabelo": "#451a03", "acessorio": "coque_oculos" },
+  "avo":     { "nome": "Avo",     "escalaBase": 0.98, "cabeca": "#fde047", "camisa": "#c084fc", "calca": "#581c87", "cabelo": "#e2e8f0", "acessorio": "coque_oculos" },
+  "crianca": { "nome": "Lucas",   "escalaBase": 0.90, "cabeca": "#fed7aa", "camisa": "#38bdf8", "calca": "#1e3a8a", "cabelo": "#78350f", "acessorio": "franja" },
+  "lobo":    { "nome": "Alfa",    "escalaBase": 1.05, "cabeca": "#94a3b8", "camisa": "#475569", "calca": "#334155", "cabelo": "#64748b", "acessorio": "orelhas_lobo", "olhoBrilho": "#facc15" },
+  "cacador": { "nome": "Cacador", "escalaBase": 1.12, "cabeca": "#fdba74", "camisa": "#991b1b", "calca": "#1c1917", "cabelo": "#451a03", "acessorio": "chapeu" },
+  "rival":   { "nome": "Rival",   "escalaBase": 1.02, "cabeca": "#fde047", "camisa": "#ef4444", "calca": "#7f1d1d", "cabelo": "#dc2626", "acessorio": "faixa" },
+
+  "luffy":   { "nome": "Luffy Bloco",   "escalaBase": 0.98, "cabeca": "#fed7aa", "camisa": "#dc2626", "calca": "#1d4ed8", "cabelo": "#0f172a", "acessorio": "chapeu_palha", "detalheRosto": "cicatriz_luffy" },
+  "zoro":    { "nome": "Zoro Bloco",    "escalaBase": 1.04, "cabeca": "#fed7aa", "camisa": "#15803d", "calca": "#14532d", "cabelo": "#22c55e", "acessorio": "cabelo_espetado", "detalheRosto": "cicatriz_zoro" },
+  "chopper": { "nome": "Chopper Bloco", "escalaBase": 0.74, "cabeca": "#d97706", "camisa": "#f472b6", "calca": "#92400e", "cabelo": "#ec4899", "acessorio": "cartola_rena", "detalheRosto": "nariz_azul" },
+  "naruto":  { "nome": "Naruto Bloco",  "escalaBase": 0.98, "cabeca": "#fed7aa", "camisa": "#f97316", "calca": "#ea580c", "cabelo": "#facc15", "acessorio": "bandana_loira", "detalheRosto": "bigodes_raposa" },
+  "sasuke":  { "nome": "Sasuke Bloco",  "escalaBase": 1.00, "cabeca": "#ffedd5", "camisa": "#1e3a8a", "calca": "#e2e8f0", "cabelo": "#0f172a", "acessorio": "cabelo_sasuke" },
+  "goku":    { "nome": "Goku Bloco",    "escalaBase": 1.05, "cabeca": "#fed7aa", "camisa": "#ea580c", "calca": "#ea580c", "cabelo": "#0f172a", "acessorio": "cabelo_goku" },
+  "vegeta":  { "nome": "Vegeta Bloco",  "escalaBase": 0.96, "cabeca": "#fed7aa", "camisa": "#1d4ed8", "calca": "#1e3a8a", "cabelo": "#0f172a", "acessorio": "cabelo_vegeta" },
+  "tanjiro": { "nome": "Tanjiro Bloco", "escalaBase": 0.96, "cabeca": "#fed7aa", "camisa": "#10b981", "calca": "#0f172a", "cabelo": "#7f1d1d", "acessorio": "cabelo_espetado", "detalheRosto": "marca_testa", "padraoRoupa": "quadriculado" },
+  "nezuko":  { "nome": "Nezuko Bloco",  "escalaBase": 0.86, "cabeca": "#ffedd5", "camisa": "#f472b6", "calca": "#3f2e21", "cabelo": "#0f172a", "acessorio": "cabelo_longo", "detalheRosto": "bambu" },
+  "gojo":    { "nome": "Gojo Bloco",    "escalaBase": 1.08, "cabeca": "#ffedd5", "camisa": "#1e293b", "calca": "#0f172a", "cabelo": "#f8fafc", "acessorio": "cabelo_gojo", "detalheRosto": "venda_preta" },
+  "saitama": { "nome": "Saitama Bloco", "escalaBase": 1.03, "cabeca": "#fed7aa", "camisa": "#facc15", "calca": "#facc15", "cabelo": "#f8fafc", "acessorio": "careca_capa" },
+  "deku":    { "nome": "Deku Bloco",    "escalaBase": 0.95, "cabeca": "#fed7aa", "camisa": "#065f46", "calca": "#064e3b", "cabelo": "#15803d", "acessorio": "cabelo_espetado", "detalheRosto": "sardas" }
+};
   window.ELENCO = ELENCO_PADRAO;
 
   // Configuracao optica de direcao de luz por cenario
@@ -201,7 +214,7 @@
       }
       ctx.restore();
 
-      // Clarão laranja subindo da lava
+      // ClarÃ£o laranja subindo da lava
       const glowLava = ctx.createLinearGradient(0, H * 0.45, 0, H * 0.78);
       glowLava.addColorStop(0, 'rgba(249, 115, 22, 0)');
       glowLava.addColorStop(1, 'rgba(251, 146, 60, 0.38)');
@@ -373,10 +386,32 @@
     ctx.save(); ctx.translate(-48 * fatorPerfil, 34); ctx.rotate(passo * 0.9);
     ctx.fillStyle = ficha.camisa; ctx.beginPath(); ctx.roundRect(-14, 0, 28, 78, 10); ctx.fill(); ctx.stroke(); ctx.restore();
 
+        // Capa branca atras (Saitama)
+    if (ficha.acessorio === 'careca_capa') {
+      ctx.fillStyle = '#f8fafc';
+      ctx.beginPath();
+      ctx.moveTo(-wTronco * 0.45, 32);
+      ctx.lineTo(-wTronco * 0.85, 165);
+      ctx.lineTo(wTronco * 0.25, 165);
+      ctx.lineTo(wTronco * 0.35, 32);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+    }
+
     // Tronco com iluminacao direcional + Rim Light
     const wTronco = 108 * fatorPerfil;
-    ctx.fillStyle = ficha.camisa;
+        ctx.fillStyle = ficha.camisa;
     ctx.beginPath(); ctx.roundRect(-wTronco / 2, 28, wTronco, 102, 14); ctx.fill();
+    if (ficha.padraoRoupa === 'quadriculado') {
+      ctx.save();
+      ctx.clip();
+      ctx.fillStyle = '#0f172a';
+      for (let qx = -60; qx < 60; qx += 26) {
+        for (let qy = 28; qy < 130; qy += 26) {
+          if (((Math.abs(qx) + qy) / 26) % 2 === 0) ctx.fillRect(qx, qy, 13, 13);
+        }
+      }
+      ctx.restore();
+    }
     const gradTronco = ctx.createLinearGradient(luz.dirX * 60 * dir, luz.dirY * 60, -luz.dirX * 60 * dir, -luz.dirY * 60);
     gradTronco.addColorStop(0, luz.corRim);
     gradTronco.addColorStop(0.5, 'rgba(0,0,0,0)');
@@ -397,9 +432,79 @@
     ctx.fillStyle = gradCab; ctx.fill();
     ctx.stroke();
 
-    // Acessorios
+        // Acessorios da Biblioteca de Elenco e Animes
     ctx.fillStyle = ficha.cabelo;
-    if (ficha.acessorio === 'orelhas_lobo') {
+    if (ficha.acessorio === 'chapeu_palha') {
+      // Cabelo preto curto + Chapeu de palha com faixa vermelha
+      ctx.beginPath(); ctx.roundRect(-wCab / 2 - 2, -108, wCab + 4, 28, 12); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#facc15';
+      ctx.beginPath(); ctx.arc(0, -106, wCab * 0.44, Math.PI, 0); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#dc2626';
+      ctx.fillRect(-wCab * 0.44, -116, wCab * 0.88, 11); ctx.strokeRect(-wCab * 0.44, -116, wCab * 0.88, 11);
+      ctx.fillStyle = '#fde047';
+      ctx.beginPath(); ctx.roundRect(-wCab * 0.72, -108, wCab * 1.44, 14, 7); ctx.fill(); ctx.stroke();
+    } else if (ficha.acessorio === 'cartola_rena') {
+      // Chifres de rena + Cartola rosa com X
+      ctx.strokeStyle = '#78350f'; ctx.lineWidth = 7;
+      ctx.beginPath();
+      ctx.moveTo(-wCab * 0.38, -104); ctx.lineTo(-wCab * 0.56, -142); ctx.moveTo(-wCab * 0.48, -126); ctx.lineTo(-wCab * 0.62, -124);
+      ctx.moveTo(wCab * 0.38, -104); ctx.lineTo(wCab * 0.56, -142); ctx.moveTo(wCab * 0.48, -126); ctx.lineTo(wCab * 0.62, -124);
+      ctx.stroke();
+      ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 6;
+      ctx.fillStyle = '#ec4899';
+      ctx.beginPath(); ctx.roundRect(-wCab * 0.36, -158, wCab * 0.72, 54, 10); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.roundRect(-wCab * 0.56, -112, wCab * 1.12, 16, 8); ctx.fill(); ctx.stroke();
+      ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 5;
+      ctx.beginPath(); ctx.moveTo(-10, -140); ctx.lineTo(10, -122); ctx.moveTo(10, -140); ctx.lineTo(-10, -122); ctx.stroke();
+      ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 6;
+    } else if (ficha.acessorio === 'bandana_loira') {
+      // Cabelo loiro espetado + Bandana ninja azul com placa metalica
+      ctx.beginPath();
+      ctx.moveTo(-wCab * 0.52, -96); ctx.lineTo(-wCab * 0.62, -135); ctx.lineTo(-wCab * 0.25, -115);
+      ctx.lineTo(-wCab * 0.05, -148); ctx.lineTo(wCab * 0.15, -115);
+      ctx.lineTo(wCab * 0.42, -142); ctx.lineTo(wCab * 0.54, -96);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#1d4ed8';
+      ctx.fillRect(-wCab / 2 - 2, -98, wCab + 4, 22); ctx.strokeRect(-wCab / 2 - 2, -98, wCab + 4, 22);
+      ctx.fillStyle = '#cbd5e1';
+      ctx.fillRect(-wCab * 0.22, -95, wCab * 0.48, 16); ctx.strokeRect(-wCab * 0.22, -95, wCab * 0.48, 16);
+    } else if (ficha.acessorio === 'cabelo_goku') {
+      // Pontas grandes estilo Goku
+      ctx.beginPath();
+      ctx.moveTo(-wCab * 0.52, -92); ctx.lineTo(-wCab * 0.78, -125); ctx.lineTo(-wCab * 0.40, -120);
+      ctx.lineTo(-wCab * 0.55, -162); ctx.lineTo(-wCab * 0.12, -132);
+      ctx.lineTo(wCab * 0.18, -168); ctx.lineTo(wCab * 0.32, -128);
+      ctx.lineTo(wCab * 0.74, -136); ctx.lineTo(wCab * 0.52, -92);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+    } else if (ficha.acessorio === 'cabelo_vegeta' || ficha.acessorio === 'cabelo_gojo') {
+      // Chama alta para cima (Vegeta / Gojo)
+      ctx.beginPath();
+      ctx.moveTo(-wCab * 0.50, -94); ctx.lineTo(-wCab * 0.42, -152); ctx.lineTo(-wCab * 0.18, -132);
+      ctx.lineTo(0, -172); ctx.lineTo(wCab * 0.18, -132);
+      ctx.lineTo(wCab * 0.42, -152); ctx.lineTo(wCab * 0.50, -94);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+    } else if (ficha.acessorio === 'cabelo_sasuke') {
+      // Pontas arrepiadas para tras + franja
+      ctx.beginPath();
+      ctx.moveTo(-wCab * 0.52, -88); ctx.lineTo(-wCab * 0.78, -118); ctx.lineTo(-wCab * 0.45, -135);
+      ctx.lineTo(0, -126); ctx.lineTo(wCab * 0.52, -104); ctx.lineTo(wCab * 0.35, -72); ctx.lineTo(wCab * 0.12, -96);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+    } else if (ficha.acessorio === 'cabelo_espetado') {
+      // Cabelo espetado medio (Zoro, Tanjiro, Deku)
+      ctx.beginPath();
+      ctx.moveTo(-wCab * 0.52, -94); ctx.lineTo(-wCab * 0.55, -132); ctx.lineTo(-wCab * 0.22, -114);
+      ctx.lineTo(0, -142); ctx.lineTo(wCab * 0.24, -114);
+      ctx.lineTo(wCab * 0.55, -130); ctx.lineTo(wCab * 0.52, -94);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+    } else if (ficha.acessorio === 'cabelo_longo') {
+      // Cabelo longo atras (Nezuko)
+      ctx.fillRect(-wCab * 0.54, -96, wCab * 0.28, 155); ctx.strokeRect(-wCab * 0.54, -96, wCab * 0.28, 155);
+      ctx.beginPath(); ctx.roundRect(-wCab / 2 - 2, -112, wCab + 4, 32, 14); ctx.fill(); ctx.stroke();
+    } else if (ficha.acessorio === 'careca_capa') {
+      // Brilho na careca (Saitama)
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.75)';
+      ctx.beginPath(); ctx.ellipse(-wCab * 0.22, -84, 14, 7, -0.4, 0, Math.PI * 2); ctx.fill();
+    } else if (ficha.acessorio === 'orelhas_lobo') {
       ctx.beginPath(); ctx.moveTo(-wCab * 0.44, -102); ctx.lineTo(-wCab * 0.30, -152); ctx.lineTo(-wCab * 0.12, -106); ctx.closePath(); ctx.fill(); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(wCab * 0.12, -106); ctx.lineTo(wCab * 0.30, -152); ctx.lineTo(wCab * 0.44, -102); ctx.closePath(); ctx.fill(); ctx.stroke();
     } else if (ficha.acessorio === 'coque_oculos') {
@@ -441,7 +546,42 @@
     ctx.beginPath();
     if (expressao === 'bravo') {
       ctx.moveTo(ox1 - 14, -72); ctx.lineTo(ox1 + 14, -60); ctx.moveTo(ox2 + 14, -72); ctx.lineTo(ox2 - 14, -60);
-    } else if (expressao === 'choque') {
+    } else     // Detalhes faciais da Biblioteca de Animes
+    if (ficha.detalheRosto === 'venda_preta') {
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(-wCab / 2 - 2, -62, wCab + 4, 34);
+    } else if (ficha.detalheRosto === 'nariz_azul') {
+      ctx.fillStyle = '#0284c7';
+      ctx.beginPath(); ctx.arc(10 * fatorPerfil, -28, 10, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    } else if (ficha.detalheRosto === 'bigodes_raposa') {
+      ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 3;
+      for (let m = 0; m < 3; m++) {
+        const my = -24 + m * 7;
+        ctx.beginPath(); ctx.moveTo(-wCab * 0.42, my); ctx.lineTo(-wCab * 0.22, my + 2); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(wCab * 0.26, my + 2); ctx.lineTo(wCab * 0.46, my); ctx.stroke();
+      }
+      ctx.lineWidth = 6;
+    } else if (ficha.detalheRosto === 'cicatriz_luffy') {
+      ctx.strokeStyle = '#7f1d1d'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(ox2 - 8, -26); ctx.lineTo(ox2 + 10, -24); ctx.stroke();
+      ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 6;
+    } else if (ficha.detalheRosto === 'cicatriz_zoro') {
+      ctx.strokeStyle = '#7f1d1d'; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(ox1 - 6, -62); ctx.lineTo(ox1 + 6, -26); ctx.stroke();
+      ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 6;
+    } else if (ficha.detalheRosto === 'marca_testa') {
+      ctx.fillStyle = '#991b1b';
+      ctx.beginPath(); ctx.arc(-wCab * 0.28, -78, 11, 0, Math.PI * 2); ctx.fill();
+    } else if (ficha.detalheRosto === 'sardas') {
+      ctx.fillStyle = '#78350f';
+      [-26, -18, 22, 30].forEach(sx => { ctx.beginPath(); ctx.arc(sx * fatorPerfil, -24, 2.5, 0, Math.PI * 2); ctx.fill(); });
+    } else if (ficha.detalheRosto === 'bambu') {
+      ctx.fillStyle = '#16a34a'; ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.roundRect(-24 * fatorPerfil, -16, 68 * fatorPerfil, 16, 6); ctx.fill(); ctx.stroke();
+      ctx.lineWidth = 6;
+    }
+
+    if (expressao === 'choque') {
       ctx.moveTo(ox1 - 14, -76); ctx.lineTo(ox1 + 12, -70); ctx.moveTo(ox2 + 14, -76); ctx.lineTo(ox2 - 12, -70);
     } else {
       ctx.moveTo(ox1 - 14, -68); ctx.lineTo(ox1 + 14, -72); ctx.moveTo(ox2 + 14, -68); ctx.lineTo(ox2 - 14, -72);
@@ -454,7 +594,42 @@
     if (personagemFalando && Math.sin(t * 20) > -0.2) {
       ctx.ellipse(10 * fatorPerfil, -8, 16 * fatorPerfil, 10 + Math.abs(Math.sin(t * 20)) * 12, 0, 0, Math.PI * 2);
       ctx.fill(); ctx.stroke();
-    } else if (expressao === 'choque') {
+    } else     // Detalhes faciais da Biblioteca de Animes
+    if (ficha.detalheRosto === 'venda_preta') {
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(-wCab / 2 - 2, -62, wCab + 4, 34);
+    } else if (ficha.detalheRosto === 'nariz_azul') {
+      ctx.fillStyle = '#0284c7';
+      ctx.beginPath(); ctx.arc(10 * fatorPerfil, -28, 10, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    } else if (ficha.detalheRosto === 'bigodes_raposa') {
+      ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 3;
+      for (let m = 0; m < 3; m++) {
+        const my = -24 + m * 7;
+        ctx.beginPath(); ctx.moveTo(-wCab * 0.42, my); ctx.lineTo(-wCab * 0.22, my + 2); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(wCab * 0.26, my + 2); ctx.lineTo(wCab * 0.46, my); ctx.stroke();
+      }
+      ctx.lineWidth = 6;
+    } else if (ficha.detalheRosto === 'cicatriz_luffy') {
+      ctx.strokeStyle = '#7f1d1d'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(ox2 - 8, -26); ctx.lineTo(ox2 + 10, -24); ctx.stroke();
+      ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 6;
+    } else if (ficha.detalheRosto === 'cicatriz_zoro') {
+      ctx.strokeStyle = '#7f1d1d'; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(ox1 - 6, -62); ctx.lineTo(ox1 + 6, -26); ctx.stroke();
+      ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 6;
+    } else if (ficha.detalheRosto === 'marca_testa') {
+      ctx.fillStyle = '#991b1b';
+      ctx.beginPath(); ctx.arc(-wCab * 0.28, -78, 11, 0, Math.PI * 2); ctx.fill();
+    } else if (ficha.detalheRosto === 'sardas') {
+      ctx.fillStyle = '#78350f';
+      [-26, -18, 22, 30].forEach(sx => { ctx.beginPath(); ctx.arc(sx * fatorPerfil, -24, 2.5, 0, Math.PI * 2); ctx.fill(); });
+    } else if (ficha.detalheRosto === 'bambu') {
+      ctx.fillStyle = '#16a34a'; ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.roundRect(-24 * fatorPerfil, -16, 68 * fatorPerfil, 16, 6); ctx.fill(); ctx.stroke();
+      ctx.lineWidth = 6;
+    }
+
+    if (expressao === 'choque') {
       ctx.arc(10 * fatorPerfil, -6, 13, 0, Math.PI * 2);
       ctx.fill(); ctx.stroke();
     } else if (expressao === 'bravo') {
@@ -465,6 +640,41 @@
       ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 6;
       ctx.arc(10 * fatorPerfil, -15, 17, 0.15 * Math.PI, 0.85 * Math.PI);
       ctx.stroke();
+    }
+
+        // Detalhes faciais da Biblioteca de Animes
+    if (ficha.detalheRosto === 'venda_preta') {
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(-wCab / 2 - 2, -62, wCab + 4, 34);
+    } else if (ficha.detalheRosto === 'nariz_azul') {
+      ctx.fillStyle = '#0284c7';
+      ctx.beginPath(); ctx.arc(10 * fatorPerfil, -28, 10, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    } else if (ficha.detalheRosto === 'bigodes_raposa') {
+      ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 3;
+      for (let m = 0; m < 3; m++) {
+        const my = -24 + m * 7;
+        ctx.beginPath(); ctx.moveTo(-wCab * 0.42, my); ctx.lineTo(-wCab * 0.22, my + 2); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(wCab * 0.26, my + 2); ctx.lineTo(wCab * 0.46, my); ctx.stroke();
+      }
+      ctx.lineWidth = 6;
+    } else if (ficha.detalheRosto === 'cicatriz_luffy') {
+      ctx.strokeStyle = '#7f1d1d'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(ox2 - 8, -26); ctx.lineTo(ox2 + 10, -24); ctx.stroke();
+      ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 6;
+    } else if (ficha.detalheRosto === 'cicatriz_zoro') {
+      ctx.strokeStyle = '#7f1d1d'; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(ox1 - 6, -62); ctx.lineTo(ox1 + 6, -26); ctx.stroke();
+      ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 6;
+    } else if (ficha.detalheRosto === 'marca_testa') {
+      ctx.fillStyle = '#991b1b';
+      ctx.beginPath(); ctx.arc(-wCab * 0.28, -78, 11, 0, Math.PI * 2); ctx.fill();
+    } else if (ficha.detalheRosto === 'sardas') {
+      ctx.fillStyle = '#78350f';
+      [-26, -18, 22, 30].forEach(sx => { ctx.beginPath(); ctx.arc(sx * fatorPerfil, -24, 2.5, 0, Math.PI * 2); ctx.fill(); });
+    } else if (ficha.detalheRosto === 'bambu') {
+      ctx.fillStyle = '#16a34a'; ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.roundRect(-24 * fatorPerfil, -16, 68 * fatorPerfil, 16, 6); ctx.fill(); ctx.stroke();
+      ctx.lineWidth = 6;
     }
 
     if (expressao === 'choque') {
@@ -493,7 +703,7 @@
     ctx.fillStyle = '#facc15';
     ctx.font = `900 ${Math.round(W * 0.035)}px system-ui, sans-serif`;
     ctx.textAlign = 'right';
-    ctx.fillText(`FASE ${hud.fase || 1}  •  $${moedas}`, W * 0.90, H * 0.090);
+    ctx.fillText(`FASE ${hud.fase || 1}  â€¢  $${moedas}`, W * 0.90, H * 0.090);
     ctx.restore();
   }
 
