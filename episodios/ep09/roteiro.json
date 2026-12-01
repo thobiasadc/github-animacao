@@ -1,0 +1,59 @@
+{
+  "voz": "pt-BR-AntonioNeural",
+  "rate": "+15%",
+  "blocos": [
+    {
+      "fala": "E se o Luffy, o Naruto e o Goku apostassem quem aguenta comer mais tigelas de lámen?",
+      "destaques": ["LUFFY", "NARUTO", "GOKU"],
+      "cenario": "vila",
+      "camera": "plano_medio",
+      "rival": "naruto",
+      "aliado": "chopper",
+      "expressao": "estrelas",
+      "expressao_rival": "bravo",
+      "expressao_aliado": "normal"
+    },
+    {
+      "fala": "O Goku já começa devorando trinta pratos sem nem respirar enquanto o Naruto ativa o modo sennin,",
+      "destaques": ["GOKU", "TRINTA", "NARUTO"],
+      "cenario": "vila",
+      "camera": "plano_medio",
+      "ator": "goku",
+      "rival": "naruto",
+      "expressao": "estrelas",
+      "expressao_rival": "choque"
+    },
+    {
+      "fala": "portanto o Luffy estica o braço e o pescoço igual borracha para roubar a tigela inteira da mesa,",
+      "destaques": ["LUFFY", "BORRACHA", "TIGELA"],
+      "cenario": "vila",
+      "camera": "plano_medio",
+      "rival": "goku",
+      "acao": "bofetada",
+      "borracha": true,
+      "placa": "GOMU!",
+      "expressao": "estrelas",
+      "expressao_rival": "bravo"
+    },
+    {
+      "fala": "mas no final quem ganha a disputa de sobremesa é o pequeno Chopper comendo algodão doce,",
+      "destaques": ["DISPUTA", "CHOPPER", "DOCE"],
+      "cenario": "porto",
+      "camera": "close",
+      "ator": "chopper",
+      "personagem_fala": true,
+      "expressao": "estrelas"
+    },
+    {
+      "fala": "e os três maiores heróis dos animes acabam passando mal na calçada, comenta GOKU pra parte dois!",
+      "destaques": ["HERÓIS", "ANIMES", "GOKU"],
+      "cenario": "vila",
+      "camera": "plano_medio",
+      "rival": "goku",
+      "aliado": "naruto",
+      "expressao": "chorando",
+      "expressao_rival": "dor",
+      "expressao_aliado": "choque"
+    }
+  ]
+}

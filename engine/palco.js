@@ -6,7 +6,7 @@
   const ELENCO_PADRAO = {
   "luffy":   { "nome": "Luffy",   "escalaBase": 1.00, "pele": "#f6c28b", "cabeca": "#f6c28b", "camisa": "#dc2626", "calca": "#2563eb", "cabelo": "#111827", "acessorio": "chapeu_palha", "estiloRoupa": "regata_botoes", "detalheRosto": "cicatriz_luffy", "cicatrizPeito": true },
   "zoro":    { "nome": "Zoro",    "escalaBase": 1.04, "pele": "#f6c28b", "cabeca": "#f6c28b", "camisa": "#15803d", "calca": "#14532d", "cabelo": "#22c55e", "acessorio": "cabelo_espetado", "estiloRoupa": "zoro_haramaki", "detalheRosto": "cicatriz_zoro" },
-  "chopper": { "nome": "Chopper", "escalaBase": 0.78, "pele": "#d97706", "cabeca": "#d97706", "camisa": "#f472b6", "calca": "#92400e", "cabelo": "#ec4899", "acessorio": "cartola_rena", "estiloRoupa": "mochila_azul", "detalheRosto": "nariz_azul" },
+  "chopper": { "nome": "Chopper", "escalaBase": 1.00, "estiloCorpo": "chibi", "pele": "#d97706", "cabeca": "#d97706", "camisa": "#f472b6", "calca": "#92400e", "cabelo": "#ec4899", "acessorio": "cartola_rena", "estiloRoupa": "mochila_azul", "detalheRosto": "nariz_azul" },
   "naruto":  { "nome": "Naruto",  "escalaBase": 1.00, "pele": "#f6c28b", "cabeca": "#f6c28b", "camisa": "#f97316", "calca": "#ea580c", "cabelo": "#facc15", "acessorio": "bandana_loira", "estiloRoupa": "jaqueta_ninja", "detalheRosto": "bigodes_raposa" },
   "sasuke":  { "nome": "Sasuke",  "escalaBase": 1.00, "pele": "#fde6d8", "cabeca": "#fde6d8", "camisa": "#1e3a8a", "calca": "#e2e8f0", "cabelo": "#0f172a", "acessorio": "cabelo_sasuke", "estiloRoupa": "faixa_roxa" },
   "goku":    { "nome": "Goku",    "escalaBase": 1.05, "pele": "#f6c28b", "cabeca": "#f6c28b", "camisa": "#ea580c", "calca": "#ea580c", "cabelo": "#0f172a", "acessorio": "cabelo_goku", "estiloRoupa": "kimono_azul" },
@@ -302,26 +302,40 @@
     const ampPasso = acao === 'correndo' ? 0.58 : (acao === 'andando' ? 0.35 : 0);
     const passo = (acao === 'pulando' && alturaDoChao > 8) ? 0.52 : Math.sin(t * velPasso) * ampPasso;
 
+    const ehChibi = ficha.estiloCorpo === 'chibi';
+    // Desloca o corpo pequeno para baixo para os pes tocarem exatamente a mesma linha do chao
+    if (ehChibi) ctx.translate(0, 82);
+
     // 1. PERNAS E CALCADOS
     [-1, 1].forEach((lado, idx) => {
       const ang = idx === 0 ? -passo : passo;
       ctx.save();
-      ctx.translate(lado * 20, 118);
-      ctx.rotate(ang);
-      if (tipo === 'luffy') {
-        ctx.fillStyle = corPele;
-        ctx.beginPath(); ctx.roundRect(-13, 32, 26, 36, 8); ctx.fill(); ctx.stroke();
+      if (ehChibi) {
+        ctx.translate(lado * 15, 72);
+        ctx.rotate(ang * 0.7);
         ctx.fillStyle = ficha.calca;
-        ctx.beginPath(); ctx.roundRect(-17, 0, 34, 42, 8); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = '#f8fafc';
-        ctx.fillRect(-16, 36, 32, 6);
-        ctx.fillStyle = '#d97706';
-        ctx.beginPath(); ctx.roundRect(-18, 62, 38, 12, 6); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.roundRect(-12, 0, 24, 24, 8); ctx.fill(); ctx.stroke();
+        // Cascos escuros de rena
+        ctx.fillStyle = '#1e293b';
+        ctx.beginPath(); ctx.roundRect(-13, 20, 26, 12, 5); ctx.fill(); ctx.stroke();
       } else {
-        ctx.fillStyle = ficha.calca;
-        ctx.beginPath(); ctx.roundRect(-16, 0, 32, 66, 10); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = tipo === 'deku' ? '#dc2626' : '#334155';
-        ctx.beginPath(); ctx.roundRect(-18, 60, 38, 13, 6); ctx.fill(); ctx.stroke();
+        ctx.translate(lado * 20, 118);
+        ctx.rotate(ang);
+        if (tipo === 'luffy') {
+          ctx.fillStyle = corPele;
+          ctx.beginPath(); ctx.roundRect(-13, 32, 26, 36, 8); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = ficha.calca;
+          ctx.beginPath(); ctx.roundRect(-17, 0, 34, 42, 8); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#f8fafc';
+          ctx.fillRect(-16, 36, 32, 6);
+          ctx.fillStyle = '#d97706';
+          ctx.beginPath(); ctx.roundRect(-18, 62, 38, 12, 6); ctx.fill(); ctx.stroke();
+        } else {
+          ctx.fillStyle = ficha.calca;
+          ctx.beginPath(); ctx.roundRect(-16, 0, 32, 66, 10); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = tipo === 'deku' ? '#dc2626' : '#334155';
+          ctx.beginPath(); ctx.roundRect(-18, 60, 38, 13, 6); ctx.fill(); ctx.stroke();
+        }
       }
       ctx.restore();
     });
@@ -353,10 +367,10 @@
     [-1, 1].forEach((lado, idx) => {
       const angBraco = idx === 0 ? passo * 0.80 : -passo * 0.80;
       ctx.save();
-      ctx.translate(lado * 64, 34);
+      ctx.translate(lado * (ehChibi ? 42 : 64), ehChibi ? 28 : 34);
       ctx.rotate(angBraco + (modoBorracha ? lado * 0.55 : 0));
       ctx.fillStyle = corBraco;
-      ctx.beginPath(); ctx.roundRect(-14, 0, 28, 76, 14); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.roundRect(ehChibi ? -11 : -14, 0, ehChibi ? 22 : 28, ehChibi ? 38 : 76, 12); ctx.fill(); ctx.stroke();
       if (ficha.estiloRoupa !== 'regata_botoes') {
         ctx.fillStyle = ficha.acessorio === 'careca_capa' ? '#dc2626' : corPele;
         ctx.beginPath(); ctx.arc(0, 72, 13, 0, Math.PI); ctx.fill(); ctx.stroke();
@@ -366,7 +380,7 @@
 
     // 5. TRONCO E DETALHES DE ROUPA POR PERSONAGEM
     ctx.fillStyle = ficha.camisa;
-    ctx.beginPath(); ctx.roundRect(-52, 26, 104, 100, 18); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.roundRect(ehChibi ? -36 : -52, 24, ehChibi ? 72 : 104, ehChibi ? 54 : 100, 16); ctx.fill(); ctx.stroke();
 
     if (ficha.estiloRoupa === 'regata_botoes') {
       // Peito descoberto do Luffy
@@ -398,7 +412,7 @@
     } else if (ficha.estiloRoupa === 'mochila_azul') {
       // Alcas da mochila azul do Chopper + X
       ctx.strokeStyle = '#2563eb'; ctx.lineWidth = 7;
-      ctx.beginPath(); ctx.moveTo(-28, 28); ctx.lineTo(-28, 124); ctx.moveTo(28, 28); ctx.lineTo(28, 124); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(-20, 26); ctx.lineTo(-20, 76); ctx.moveTo(20, 26); ctx.lineTo(20, 76); ctx.stroke();
       ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 3.2;
     } else if (ficha.estiloRoupa === 'jaqueta_ninja') {
       // Ziper branco + gola + faixa azul na cintura (Naruto)
@@ -900,7 +914,7 @@
       slider.type = 'range'; slider.min = 0; slider.max = 1000; slider.value = 0;
       slider.style.cssText = 'width:130px;accent-color:#facc15;cursor:pointer;';
       const btnReload = document.createElement('button');
-      btnReload.textContent = '↻';
+      btnReload.textContent = 'â†»';
       btnReload.title = 'Recarregar roteiro';
       btnReload.style.cssText = 'background:#334155;color:#fff;padding:4px 9px;';
       btnReload.onclick = () => location.reload();
