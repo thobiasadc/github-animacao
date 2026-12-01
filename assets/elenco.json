@@ -1,0 +1,9 @@
+{
+  "bento":   { "nome": "Bento",   "escalaBase": 1.00, "cabeca": "#fde047", "camisa": "#facc15", "calca": "#1d4ed8", "cabelo": "#2563eb", "acessorio": "bone" },
+  "crianca": { "nome": "Lucas",   "escalaBase": 0.90, "cabeca": "#fed7aa", "camisa": "#38bdf8", "calca": "#1e3a8a", "cabelo": "#78350f", "acessorio": "franja" },
+  "lobo":    { "nome": "Alfa",    "escalaBase": 1.05, "cabeca": "#94a3b8", "camisa": "#475569", "calca": "#334155", "cabelo": "#64748b", "acessorio": "orelhas_lobo" },
+  "cacador": { "nome": "Cacador", "escalaBase": 1.12, "cabeca": "#fdba74", "camisa": "#991b1b", "calca": "#1c1917", "cabelo": "#451a03", "acessorio": "chapeu" },
+  "mae":     { "nome": "Mae",     "escalaBase": 1.04, "cabeca": "#fde047", "camisa": "#ec4899", "calca": "#1e3a8a", "cabelo": "#451a03", "acessorio": "coque_oculos" },
+  "avo":     { "nome": "Avo",     "escalaBase": 0.98, "cabeca": "#fde047", "camisa": "#c084fc", "calca": "#581c87", "cabelo": "#e2e8f0", "acessorio": "coque_oculos" },
+  "rival":   { "nome": "Rival",   "escalaBase": 1.02, "cabeca": "#fde047", "camisa": "#ef4444", "calca": "#7f1d1d", "cabelo": "#dc2626", "acessorio": "faixa" }
+}
