@@ -19,6 +19,8 @@
       "ator": "crianca",
       "rival": "lobo",
       "acao": "parado",
+      "acao_rival": "andando",
+      "expressao_rival": "normal",
       "expressao": "choque"
     },
     {
@@ -29,6 +31,8 @@
       "ator": "crianca",
       "rival": "lobo",
       "acao": "correndo",
+      "acao_rival": "correndo",
+      "expressao_rival": "normal",
       "expressao": "normal"
     },
     {
@@ -39,6 +43,8 @@
       "ator": "cacador",
       "rival": "lobo",
       "acao": "andando",
+      "acao_rival": "parado",
+      "expressao_rival": "choque",
       "expressao": "bravo"
     },
     {
@@ -48,7 +54,9 @@
       "camera": "acao_depois_close",
       "ator": "crianca",
       "rival": "lobo",
-      "acao": "pulando",
+      "acao": "parado_depois_pulando",
+      "acao_rival": "correndo",
+      "expressao_rival": "bravo",
       "expressao": "bravo"
     },
     {

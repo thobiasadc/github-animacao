@@ -7,7 +7,7 @@
   const ELENCO_PADRAO = {
     bento:   { escalaBase: 1.00, cabeca: '#fde047', camisa: '#facc15', calca: '#1d4ed8', cabelo: '#2563eb', acessorio: 'bone' },
     crianca: { escalaBase: 0.90, cabeca: '#fed7aa', camisa: '#38bdf8', calca: '#1e3a8a', cabelo: '#78350f', acessorio: 'franja' },
-    lobo:    { escalaBase: 1.05, cabeca: '#94a3b8', camisa: '#475569', calca: '#334155', cabelo: '#64748b', acessorio: 'orelhas_lobo' },
+    lobo:    { escalaBase: 1.05, cabeca: '#94a3b8', camisa: '#475569', calca: '#334155', cabelo: '#64748b', acessorio: 'orelhas_lobo', olhoBrilho: '#facc15' },
     cacador: { escalaBase: 1.12, cabeca: '#fdba74', camisa: '#991b1b', calca: '#1c1917', cabelo: '#451a03', acessorio: 'chapeu' },
     mae:     { escalaBase: 1.04, cabeca: '#fde047', camisa: '#ec4899', calca: '#1e3a8a', cabelo: '#451a03', acessorio: 'coque_oculos' },
     avo:     { escalaBase: 0.98, cabeca: '#fde047', camisa: '#c084fc', calca: '#581c87', cabelo: '#e2e8f0', acessorio: 'coque_oculos' },
@@ -26,25 +26,15 @@
 
     if (tipo === 'grama_terra') {
       octx.fillStyle = corDetalhe;
-      for (let i = 0; i < 48; i++) {
-        const rx = (i * 37) % 92, ry = (i * 53) % 92;
-        octx.fillRect(rx, ry, 6, 6);
-      }
-      octx.strokeStyle = 'rgba(0,0,0,0.18)';
-      octx.lineWidth = 2;
-      octx.strokeRect(1, 1, 94, 94);
+      for (let i = 0; i < 48; i++) octx.fillRect((i * 37) % 92, (i * 53) % 92, 6, 6);
+      octx.strokeStyle = 'rgba(0,0,0,0.18)'; octx.lineWidth = 2; octx.strokeRect(1, 1, 94, 94);
     } else if (tipo === 'rocha') {
       octx.fillStyle = corDetalhe;
       octx.beginPath(); octx.arc(24, 28, 16, 0, Math.PI * 2); octx.fill();
       octx.beginPath(); octx.arc(70, 66, 20, 0, Math.PI * 2); octx.fill();
-      octx.strokeStyle = 'rgba(255,255,255,0.08)';
-      octx.strokeRect(2, 2, 92, 92);
     } else if (tipo === 'tecido') {
-      octx.strokeStyle = 'rgba(255,255,255,0.12)';
-      octx.lineWidth = 1;
-      for (let x = 0; x < 96; x += 8) {
-        octx.beginPath(); octx.moveTo(x, 0); octx.lineTo(x, 96); octx.stroke();
-      }
+      octx.fillStyle = 'rgba(0,0,0,0.10)';
+      for (let y = 0; y < 96; y += 12) octx.fillRect(0, y, 96, 4);
     }
     cacheTexturas[chave] = ctx.createPattern(off, 'repeat');
     return cacheTexturas[chave];
@@ -61,7 +51,16 @@
   }
 
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
-  function lerp(a, b, t) { return a + (b - a) * clamp(t, 0, 1); }
+
+  function resolverAcaoNoMomento(acaoBruta, progB, emClose) {
+    // Em close de rosto, o personagem para o corpo para focar na expressao facial
+    if (emClose) return 'parado';
+    if (!acaoBruta) return 'parado';
+    if (acaoBruta === 'parado_depois_correndo') return progB < 0.45 ? 'parado' : 'correndo';
+    if (acaoBruta === 'correndo_depois_parado') return progB < 0.65 ? 'correndo' : 'parado';
+    if (acaoBruta === 'parado_depois_pulando') return progB < 0.35 ? 'parado' : 'pulando';
+    return acaoBruta;
+  }
 
   function desenharCenario(W, H, tipo, scrollX, t) {
     const imgBg = carregarImagem(`${tipo}.png`);
@@ -72,37 +71,33 @@
       g.addColorStop(0, '#020617'); g.addColorStop(0.55, '#0f172a'); g.addColorStop(1, '#064e3b');
       ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
 
-      // Lua com halo volumetrico
-      const halo = ctx.createRadialGradient(W * 0.78, H * 0.16, 15, W * 0.78, H * 0.16, 150);
-      halo.addColorStop(0, 'rgba(254, 240, 138, 0.95)');
-      halo.addColorStop(0.35, 'rgba(254, 240, 138, 0.22)');
-      halo.addColorStop(1, 'rgba(254, 240, 138, 0)');
-      ctx.fillStyle = halo; ctx.beginPath(); ctx.arc(W * 0.78, H * 0.16, 150, 0, Math.PI * 2); ctx.fill();
+      const lx = W * 0.78, ly = H * 0.16;
+      const halo = ctx.createRadialGradient(lx, ly, 12, lx, ly, 180);
+      halo.addColorStop(0, 'rgba(254, 240, 138, 0.98)');
+      halo.addColorStop(0.30, 'rgba(186, 230, 253, 0.25)');
+      halo.addColorStop(1, 'rgba(186, 230, 253, 0)');
+      ctx.fillStyle = halo; ctx.beginPath(); ctx.arc(lx, ly, 180, 0, Math.PI * 2); ctx.fill();
 
-      // Camada distante (arvores com neblina)
       for (let i = 0; i < 6; i++) {
-        const tx = ((i * 155 - scrollX * 0.30) % (W + 160) + (W + 160)) % (W + 160) - 80;
+        const tx = ((i * 155 - scrollX * 0.28) % (W + 160) + (W + 160)) % (W + 160) - 80;
         ctx.fillStyle = '#064e3b';
         ctx.beginPath(); ctx.moveTo(tx, H * 0.22); ctx.lineTo(tx - 68, H * 0.65); ctx.lineTo(tx + 68, H * 0.65); ctx.closePath(); ctx.fill();
       }
-
-      // Camada media (pinheiros detalhados)
       for (let i = 0; i < 5; i++) {
-        const tx = ((i * 190 - scrollX * 0.60) % (W + 200) + (W + 200)) % (W + 200) - 100;
+        const tx = ((i * 190 - scrollX * 0.58) % (W + 200) + (W + 200)) % (W + 200) - 100;
         ctx.fillStyle = '#291d14'; ctx.fillRect(tx - 14, H * 0.48, 28, H * 0.26);
         ctx.fillStyle = '#047857';
         ctx.beginPath(); ctx.moveTo(tx, H * 0.25); ctx.lineTo(tx - 70, H * 0.52); ctx.lineTo(tx + 70, H * 0.52); ctx.closePath(); ctx.fill();
         ctx.fillStyle = '#059669';
         ctx.beginPath(); ctx.moveTo(tx, H * 0.35); ctx.lineTo(tx - 84, H * 0.63); ctx.lineTo(tx + 84, H * 0.63); ctx.closePath(); ctx.fill();
       }
-
-      // Neblina rasteira animada
-      const fog = ctx.createLinearGradient(0, H * 0.60, 0, H * 0.76);
-      fog.addColorStop(0, 'rgba(16, 185, 129, 0)');
-      fog.addColorStop(1, 'rgba(167, 243, 208, 0.22)');
-      ctx.fillStyle = fog; ctx.fillRect(0, H * 0.60, W, H * 0.16);
-
-      // Chao texturizado em blocos
+      for (let v = 0; v < 12; v++) {
+        const vx = ((v * 97 - scrollX * 0.85 + Math.sin(t * 2 + v) * 25) % W + W) % W;
+        const vy = H * (0.28 + (v % 5) * 0.08) + Math.cos(t * 3 + v) * 14;
+        const alfa = 0.45 + 0.55 * Math.sin(t * 5 + v * 1.7);
+        ctx.fillStyle = `rgba(250, 204, 21, ${alfa})`;
+        ctx.beginPath(); ctx.arc(vx, vy, 3.5, 0, Math.PI * 2); ctx.fill();
+      }
       ctx.save();
       ctx.translate(-(scrollX % 96), H * 0.72);
       ctx.fillStyle = obterTextura('grama_terra', '#065f46', '#10b981');
@@ -141,22 +136,38 @@
     }
   }
 
+  function desenharPrimeiroPlano(W, H, tipo, scrollX) {
+    if (scrollX <= 0) return;
+    ctx.save();
+    ctx.fillStyle = tipo === 'lava' ? 'rgba(15, 23, 42, 0.82)' : 'rgba(2, 6, 23, 0.78)';
+    for (let i = 0; i < 3; i++) {
+      const fx = ((i * 340 - scrollX * 1.85) % (W + 260) + (W + 260)) % (W + 260) - 130;
+      ctx.beginPath();
+      ctx.arc(fx, H * 0.76, 55, Math.PI, 0);
+      ctx.arc(fx + 42, H * 0.77, 42, Math.PI, 0);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
   function desenharAtor(opts) {
-    const { tipo = 'bento', sprite = null, x, y, chaoY, escala = 1, dir = 1, acao = 'parado', falando = false, expressao = 'normal', frame = 0, t = 0 } = opts;
+    const {
+      tipo = 'bento', sprite = null, x, y, chaoY, escala = 1, dir = 1,
+      acao = 'parado', personagemFalando = false, expressao = 'normal',
+      cenario = 'jogo_dia', frame = 0, t = 0
+    } = opts;
     const ficha = (window.ELENCO && window.ELENCO[tipo]) || ELENCO_PADRAO.bento;
     const esc = escala * (ficha.escalaBase || 1);
 
-    // 1. Sombra de contato realista no chao
     const alturaDoChao = Math.max(0, chaoY - y);
     const fatorSombra = clamp(1 - alturaDoChao / 320, 0.35, 1);
     ctx.save();
-    ctx.fillStyle = 'rgba(0, 0, 0, 0.35)';
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.36)';
     ctx.beginPath();
-    ctx.ellipse(x, chaoY + 185 * esc, 72 * esc * fatorSombra, 18 * esc * fatorSombra, 0, 0, Math.PI * 2);
+    ctx.ellipse(x, chaoY + 185 * esc, 68 * esc * fatorSombra, 16 * esc * fatorSombra, 0, 0, Math.PI * 2);
     ctx.fill();
     ctx.restore();
 
-    // 2. Particulas de poeira nos pes ao correr
     if (acao === 'correndo' || acao === 'andando') {
       ctx.save();
       for (let p = 0; p < 3; p++) {
@@ -169,23 +180,25 @@
       ctx.restore();
     }
 
-    // 3. Dinamica secundaria: inclinacao do tronco + Squash & Stretch
-    let sx = 1, sy = 1, inclinacao = 0, bobY = 0;
+    let sx = 1.0, sy = 1.0, inclinacao = 0, bobY = 0;
+    const emMovimento = (acao === 'correndo' || acao === 'andando');
     if (acao === 'correndo') {
-      inclinacao = 0.14;
-      bobY = Math.abs(Math.sin(t * 16)) * -14;
+      inclinacao = 0.13;
+      const impactoPasso = Math.abs(Math.sin(t * 15));
+      bobY = -impactoPasso * 12;
+      sy = 0.96 + impactoPasso * 0.04;
     } else if (acao === 'andando') {
-      inclinacao = 0.06;
-      bobY = Math.abs(Math.sin(t * 10)) * -7;
+      inclinacao = 0.05;
+      const impactoPasso = Math.abs(Math.sin(t * 10));
+      bobY = -impactoPasso * 6;
+      sy = 0.98 + impactoPasso * 0.02;
     } else if (acao === 'pulando') {
-      const fasePulo = Math.sin(t * 6.5);
-      sx = fasePulo > 0.2 ? 0.88 : 1.14;
-      sy = fasePulo > 0.2 ? 1.14 : 0.86;
-      inclinacao = 0.10;
+      const noAr = alturaDoChao > 8;
+      inclinacao = noAr ? 0.10 : 0.0;
+      sx = noAr ? 0.95 : 1.0;
+      sy = noAr ? 1.06 : 1.0;
     } else {
-      // Respiracao sutil mesmo parado
-      sy = 1 + Math.sin(t * 3.5) * 0.025;
-      sx = 1 - Math.sin(t * 3.5) * 0.015;
+      sy = 1.0 + Math.sin(t * 3.2) * 0.012;
     }
 
     const imgSprite = carregarImagem(sprite || `${tipo}.png`);
@@ -199,6 +212,8 @@
       return;
     }
 
+    const fatorPerfil = emMovimento ? 0.86 : 1.0;
+
     ctx.save();
     ctx.translate(x, y + bobY);
     ctx.rotate(inclinacao * dir);
@@ -207,103 +222,123 @@
     ctx.lineWidth = 6;
     ctx.lineJoin = 'round';
 
-    const velPasso = acao === 'correndo' ? 16 : (acao === 'andando' ? 10 : 0);
-    const ampPasso = acao === 'correndo' ? 0.68 : (acao === 'andando' ? 0.42 : 0);
-    const passo = acao === 'pulando' ? 0.65 : Math.sin(t * velPasso) * ampPasso;
+    const velPasso = acao === 'correndo' ? 15 : (acao === 'andando' ? 10 : 0);
+    const ampPasso = acao === 'correndo' ? 0.65 : (acao === 'andando' ? 0.40 : 0);
+    const passo = (acao === 'pulando' && alturaDoChao > 8) ? 0.58 : Math.sin(t * velPasso) * ampPasso;
 
-    // Pernas com textura de tecido
-    ctx.save(); ctx.translate(-18, 122); ctx.rotate(-passo);
+    // Pernas
+    ctx.save(); ctx.translate(-16 * fatorPerfil, 122); ctx.rotate(-passo);
     ctx.fillStyle = obterTextura('tecido', ficha.calca, '#000');
-    ctx.beginPath(); ctx.roundRect(-17, 0, 34, 72, 10); ctx.fill(); ctx.stroke(); ctx.restore();
+    ctx.beginPath(); ctx.roundRect(-16, 0, 32, 72, 10); ctx.fill(); ctx.stroke(); ctx.restore();
 
-    ctx.save(); ctx.translate(18, 122); ctx.rotate(passo);
+    ctx.save(); ctx.translate(16 * fatorPerfil, 122); ctx.rotate(passo);
     ctx.fillStyle = obterTextura('tecido', ficha.calca, '#000');
-    ctx.beginPath(); ctx.roundRect(-17, 0, 34, 72, 10); ctx.fill(); ctx.stroke(); ctx.restore();
+    ctx.beginPath(); ctx.roundRect(-16, 0, 32, 72, 10); ctx.fill(); ctx.stroke(); ctx.restore();
 
     // Braco traseiro
-    ctx.save(); ctx.translate(-56, 34); ctx.rotate(passo * 0.9);
-    ctx.fillStyle = ficha.camisa; ctx.beginPath(); ctx.roundRect(-15, 0, 30, 80, 10); ctx.fill(); ctx.stroke(); ctx.restore();
+    ctx.save(); ctx.translate(-48 * fatorPerfil, 34); ctx.rotate(passo * 0.9);
+    ctx.fillStyle = ficha.camisa; ctx.beginPath(); ctx.roundRect(-14, 0, 28, 78, 10); ctx.fill(); ctx.stroke(); ctx.restore();
 
-    // Tronco com gradiente de profundidade + luz de recorte
-    const gradTronco = ctx.createLinearGradient(-54, 28, 54, 130);
-    gradTronco.addColorStop(0, ficha.camisa);
-    gradTronco.addColorStop(1, 'rgba(0,0,0,0.25)');
+    // Tronco
+    const wTronco = 108 * fatorPerfil;
     ctx.fillStyle = ficha.camisa;
-    ctx.beginPath(); ctx.roundRect(-54, 28, 108, 102, 14); ctx.fill();
-    ctx.fillStyle = gradTronco; ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.roundRect(-wTronco / 2, 28, wTronco, 102, 14); ctx.fill();
+    const sombraTronco = ctx.createLinearGradient(-wTronco / 2, 28, wTronco / 2, 130);
+    sombraTronco.addColorStop(0, 'rgba(255,255,255,0.18)');
+    sombraTronco.addColorStop(1, 'rgba(0,0,0,0.28)');
+    ctx.fillStyle = sombraTronco; ctx.fill(); ctx.stroke();
 
-    // Cabeca com atraso leve (follow-through) e brilho superior
+    // Cabeca
+    const wCab = 132 * fatorPerfil;
     ctx.save();
-    ctx.rotate(-inclinacao * 0.35 + Math.sin(t * velPasso) * 0.04);
+    ctx.rotate(-inclinacao * 0.30);
     ctx.fillStyle = ficha.cabeca;
-    ctx.beginPath(); ctx.roundRect(-66, -106, 132, 130, 18); ctx.fill();
-    // Luz de recorte (rim light) no topo da cabeca
-    ctx.fillStyle = 'rgba(255,255,255,0.28)';
-    ctx.beginPath(); ctx.roundRect(-60, -100, 120, 18, 10); ctx.fill();
+    ctx.beginPath(); ctx.roundRect(-wCab / 2, -106, wCab, 130, 18); ctx.fill();
+
+    const corLuz = cenario === 'floresta' ? 'rgba(147, 197, 253, 0.35)' : (cenario === 'lava' ? 'rgba(251, 146, 60, 0.35)' : 'rgba(255, 255, 255, 0.30)');
+    ctx.fillStyle = corLuz;
+    ctx.beginPath(); ctx.roundRect(-wCab / 2 + 6, -100, wCab - 12, 20, 10); ctx.fill();
     ctx.stroke();
 
-    // Acessorios fixos da ficha do personagem
+    // Acessorios
     ctx.fillStyle = ficha.cabelo;
     if (ficha.acessorio === 'orelhas_lobo') {
-      ctx.beginPath(); ctx.moveTo(-58, -102); ctx.lineTo(-42, -152); ctx.lineTo(-16, -106); ctx.closePath(); ctx.fill(); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(16, -106); ctx.lineTo(42, -152); ctx.lineTo(58, -102); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(-wCab * 0.44, -102); ctx.lineTo(-wCab * 0.30, -152); ctx.lineTo(-wCab * 0.12, -106); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(wCab * 0.12, -106); ctx.lineTo(wCab * 0.30, -152); ctx.lineTo(wCab * 0.44, -102); ctx.closePath(); ctx.fill(); ctx.stroke();
     } else if (ficha.acessorio === 'coque_oculos') {
-      ctx.beginPath(); ctx.arc(-14, -124, 34, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-      ctx.beginPath(); ctx.roundRect(-70, -112, 140, 34, 14); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.arc(-10, -124, 32, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.roundRect(-wCab / 2 - 4, -112, wCab + 8, 34, 14); ctx.fill(); ctx.stroke();
     } else if (ficha.acessorio === 'bone') {
-      ctx.beginPath(); ctx.roundRect(-68, -114, 136, 35, 12); ctx.fill(); ctx.stroke();
-      ctx.fillRect(0, -94, 88, 15); ctx.strokeRect(0, -94, 88, 15);
+      ctx.beginPath(); ctx.roundRect(-wCab / 2 - 2, -114, wCab + 4, 35, 12); ctx.fill(); ctx.stroke();
+      ctx.fillRect(0, -94, wCab * 0.68, 15); ctx.strokeRect(0, -94, wCab * 0.68, 15);
     } else if (ficha.acessorio === 'chapeu') {
-      ctx.fillRect(-84, -104, 168, 16); ctx.strokeRect(-84, -104, 168, 16);
-      ctx.beginPath(); ctx.roundRect(-52, -138, 104, 36, 10); ctx.fill(); ctx.stroke();
+      ctx.fillRect(-wCab * 0.62, -104, wCab * 1.24, 16); ctx.strokeRect(-wCab * 0.62, -104, wCab * 1.24, 16);
+      ctx.beginPath(); ctx.roundRect(-wCab * 0.38, -138, wCab * 0.76, 36, 10); ctx.fill(); ctx.stroke();
     } else if (ficha.acessorio === 'faixa') {
-      ctx.fillRect(-68, -94, 136, 22); ctx.strokeRect(-68, -94, 136, 22);
+      ctx.fillRect(-wCab / 2 - 2, -94, wCab + 4, 22); ctx.strokeRect(-wCab / 2 - 2, -94, wCab + 4, 22);
     } else {
-      ctx.beginPath(); ctx.roundRect(-68, -112, 136, 32, 14); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.roundRect(-wCab / 2 - 2, -112, wCab + 4, 32, 14); ctx.fill(); ctx.stroke();
     }
 
-    // Olhos expressivos
+    // Olhos
     const piscando = (frame % 88) < 3;
-    ctx.fillStyle = '#0f172a';
+    const ox1 = -10 * fatorPerfil, ox2 = 28 * fatorPerfil;
     if (piscando) {
-      ctx.fillRect(-24, -46, 24, 6); ctx.fillRect(16, -46, 24, 6);
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(ox1 - 12, -46, 22, 6); ctx.fillRect(ox2 - 12, -46, 22, 6);
     } else {
       const r = expressao === 'choque' ? 14 : 10;
-      ctx.beginPath(); ctx.arc(-12, -44, r, 0, Math.PI * 2); ctx.arc(30, -44, r, 0, Math.PI * 2); ctx.fill();
+      if (ficha.olhoBrilho) {
+        ctx.save(); ctx.shadowColor = ficha.olhoBrilho; ctx.shadowBlur = 16; ctx.fillStyle = ficha.olhoBrilho;
+        ctx.beginPath(); ctx.arc(ox1, -44, r + 2, 0, Math.PI * 2); ctx.arc(ox2, -44, r + 2, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      }
+      ctx.fillStyle = '#0f172a';
+      ctx.beginPath(); ctx.arc(ox1, -44, r, 0, Math.PI * 2); ctx.arc(ox2, -44, r, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = '#fff';
-      ctx.beginPath(); ctx.arc(-9, -47, 4, 0, Math.PI * 2); ctx.arc(33, -47, 4, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(ox1 + 3, -47, 4, 0, Math.PI * 2); ctx.arc(ox2 + 3, -47, 4, 0, Math.PI * 2); ctx.fill();
     }
 
-    // Sobrancelhas e Boca
+    // Sobrancelhas
     ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 6;
     ctx.beginPath();
     if (expressao === 'bravo') {
-      ctx.moveTo(-28, -72); ctx.lineTo(2, -60); ctx.moveTo(44, -72); ctx.lineTo(14, -60);
+      ctx.moveTo(ox1 - 14, -72); ctx.lineTo(ox1 + 14, -60); ctx.moveTo(ox2 + 14, -72); ctx.lineTo(ox2 - 14, -60);
+    } else if (expressao === 'choque') {
+      ctx.moveTo(ox1 - 14, -76); ctx.lineTo(ox1 + 12, -70); ctx.moveTo(ox2 + 14, -76); ctx.lineTo(ox2 - 12, -70);
     } else {
-      ctx.moveTo(-28, -68); ctx.lineTo(2, -72); ctx.moveTo(44, -68); ctx.lineTo(14, -72);
+      ctx.moveTo(ox1 - 14, -68); ctx.lineTo(ox1 + 14, -72); ctx.moveTo(ox2 + 14, -68); ctx.lineTo(ox2 - 14, -72);
     }
     ctx.stroke();
 
+    // Boca: SO abre quando o proprio personagem fala (personagemFalando === true), nunca durante narracao!
     ctx.fillStyle = '#e11d48';
     ctx.beginPath();
-    if (falando && Math.sin(t * 22) > -0.2) {
-      ctx.ellipse(10, -8, 17, 10 + Math.abs(Math.sin(t * 22)) * 12, 0, 0, Math.PI * 2);
+    if (personagemFalando && Math.sin(t * 20) > -0.2) {
+      ctx.ellipse(10 * fatorPerfil, -8, 16 * fatorPerfil, 10 + Math.abs(Math.sin(t * 20)) * 12, 0, 0, Math.PI * 2);
+      ctx.fill(); ctx.stroke();
     } else if (expressao === 'choque') {
-      ctx.arc(10, -6, 15, 0, Math.PI * 2);
+      ctx.arc(10 * fatorPerfil, -6, 13, 0, Math.PI * 2);
+      ctx.fill(); ctx.stroke();
+    } else if (expressao === 'bravo') {
+      ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 6;
+      ctx.moveTo(-4 * fatorPerfil, -6); ctx.lineTo(24 * fatorPerfil, -12);
+      ctx.stroke();
     } else {
-      ctx.arc(10, -14, 19, 0.15 * Math.PI, 0.85 * Math.PI);
+      ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 6;
+      ctx.arc(10 * fatorPerfil, -15, 17, 0.15 * Math.PI, 0.85 * Math.PI);
+      ctx.stroke();
     }
-    ctx.fill(); ctx.stroke();
 
     if (expressao === 'choque') {
       ctx.fillStyle = '#38bdf8'; ctx.strokeStyle = '#0284c7'; ctx.lineWidth = 3;
-      ctx.beginPath(); ctx.moveTo(-52, -75); ctx.quadraticCurveTo(-64, -50, -52, -44); ctx.quadraticCurveTo(-40, -50, -52, -75); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(-wCab * 0.38, -75); ctx.quadraticCurveTo(-wCab * 0.48, -50, -wCab * 0.38, -44); ctx.quadraticCurveTo(-wCab * 0.28, -50, -wCab * 0.38, -75); ctx.fill(); ctx.stroke();
     }
     ctx.restore();
 
     // Braco dianteiro
-    ctx.save(); ctx.translate(50, 40); ctx.rotate(-passo * 0.9);
-    ctx.fillStyle = ficha.camisa; ctx.beginPath(); ctx.roundRect(-14, 0, 28, 76, 10); ctx.fill(); ctx.stroke(); ctx.restore();
+    ctx.save(); ctx.translate(44 * fatorPerfil, 40); ctx.rotate(-passo * 0.9);
+    ctx.fillStyle = ficha.camisa; ctx.beginPath(); ctx.roundRect(-13, 0, 26, 74, 10); ctx.fill(); ctx.stroke(); ctx.restore();
     ctx.restore();
   }
 
@@ -322,6 +357,19 @@
     ctx.font = `900 ${Math.round(W * 0.035)}px system-ui, sans-serif`;
     ctx.textAlign = 'right';
     ctx.fillText(`FASE ${hud.fase || 1}  •  $${moedas}`, W * 0.90, H * 0.090);
+    ctx.restore();
+  }
+
+  function desenharLinhasVelocidade(W, H, t) {
+    ctx.save();
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.22)';
+    ctx.lineWidth = 3;
+    for (let i = 0; i < 8; i++) {
+      const y = H * (0.12 + i * 0.09);
+      const len = 45 + ((i * 29) % 55);
+      const x = W - ((t * 950 + i * 170) % (W + 120));
+      ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + len, y); ctx.stroke();
+    }
     ctx.restore();
   }
 
@@ -351,7 +399,7 @@
 
     let punch = 1.0;
     if (atual && atual.destaque) {
-      punch = 1.0 + 0.13 * Math.exp(-(t - atual.start) * 9);
+      punch = 1.0 + 0.11 * Math.exp(-(t - atual.start) * 9);
     }
 
     const modoCam = meta.camera || 'close_depois_acao';
@@ -366,16 +414,26 @@
       else { camZoom = 1.80; camY = H * 0.43; }
     }
 
+    const emClose = camZoom > 1.4;
+    const acaoAtor = resolverAcaoNoMomento(meta.acao || 'parado', progB, emClose);
+    const acaoRival = resolverAcaoNoMomento(meta.acao_rival || meta.acao || 'parado', progB, emClose);
+
     ctx.save();
     ctx.translate(W * 0.5, H * 0.5);
     ctx.scale(camZoom * punch, camZoom * punch);
     ctx.translate(-camX, -camY);
 
-    const velScroll = (meta.acao === 'correndo' || meta.acao === 'pulando') ? 380 : 0;
-    desenharCenario(W, H, meta.cenario || 'jogo_dia', t * velScroll, t);
+    const cenarioAtual = meta.cenario || 'jogo_dia';
+    const velScroll = (acaoAtor === 'correndo' || acaoAtor === 'pulando') ? 400 : (acaoAtor === 'andando' ? 180 : 0);
+    desenharCenario(W, H, cenarioAtual, t * velScroll, t);
 
     const chaoY = H * 0.54;
-    const saltoY = meta.acao === 'pulando' ? Math.abs(Math.sin(t * 6.5)) * (H * 0.16) : 0;
+    // Pulo em arco unico (sobe e aterriza uma unica vez no bloco, sem ficar quicando infinito)
+    let saltoY = 0;
+    if (acaoAtor === 'pulando') {
+      const janelaPulo = clamp((progB - 0.15) / 0.55, 0, 1);
+      saltoY = Math.sin(janelaPulo * Math.PI) * (H * 0.21);
+    }
 
     if (meta.rival) {
       desenharAtor({
@@ -384,8 +442,10 @@
         y: chaoY,
         chaoY,
         escala: s * 0.94,
-        acao: meta.acao || 'correndo',
-        expressao: 'bravo',
+        acao: acaoRival,
+        personagemFalando: false,
+        expressao: meta.expressao_rival || 'bravo',
+        cenario: cenarioAtual,
         frame, t
       });
     }
@@ -397,19 +457,22 @@
       y: chaoY - saltoY,
       chaoY,
       escala: s * 1.0,
-      acao: meta.acao || 'parado',
-      falando: Boolean(atual),
+      acao: acaoAtor,
+      personagemFalando: Boolean(meta.personagem_fala && atual),
       expressao: meta.expressao || 'normal',
+      cenario: cenarioAtual,
       frame, t
     });
 
+    desenharPrimeiroPlano(W, H, cenarioAtual, t * velScroll);
     ctx.restore();
+
+    if (acaoAtor === 'correndo') desenharLinhasVelocidade(W, H, t);
     desenharHUD(W, H, meta.hud || null, t);
 
-    // Vinheta cinematica suave nas bordas
     const vin = ctx.createRadialGradient(W * 0.5, H * 0.5, W * 0.35, W * 0.5, H * 0.5, H * 0.72);
     vin.addColorStop(0, 'rgba(0,0,0,0)');
-    vin.addColorStop(1, 'rgba(0,0,0,0.38)');
+    vin.addColorStop(1, 'rgba(0,0,0,0.40)');
     ctx.fillStyle = vin; ctx.fillRect(0, 0, W, H);
 
     const pal = atual || ultima;
