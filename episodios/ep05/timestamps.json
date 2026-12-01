@@ -1,0 +1,871 @@
+{
+  "duracao_total": 30.806,
+  "blocos_meta": [
+    {
+      "fala": "E se uma criança perdida na floresta fosse encontrada por uma alcateia de lobos?",
+      "destaques": [
+        "CRIANÇA",
+        "FLORESTA",
+        "LOBOS"
+      ],
+      "cenario": "floresta",
+      "camera": "close_depois_acao",
+      "ator": "crianca",
+      "acao": "parado",
+      "expressao": "choque"
+    },
+    {
+      "fala": "Na primeira noite ele treme de frio no escuro, mas o lobo alfa se aproxima devagar sem atacar,",
+      "destaques": [
+        "NOITE",
+        "ALFA",
+        "ATACAR"
+      ],
+      "cenario": "floresta",
+      "camera": "acao_depois_close",
+      "ator": "crianca",
+      "rival": "lobo",
+      "acao": "parado",
+      "acao_rival": "andando",
+      "expressao_rival": "normal",
+      "expressao": "choque"
+    },
+    {
+      "fala": "portanto a alcateia inteira decide proteger o garoto e ensinar ele a correr pelos troncos,",
+      "destaques": [
+        "PROTEGER",
+        "CORRER"
+      ],
+      "cenario": "floresta",
+      "camera": "acao_depois_close",
+      "ator": "crianca",
+      "rival": "lobo",
+      "acao": "correndo",
+      "acao_rival": "correndo",
+      "expressao_rival": "normal",
+      "expressao": "normal"
+    },
+    {
+      "fala": "mas meses depois um caçador invade a mata e tenta capturar o lobo líder na armadilha,",
+      "destaques": [
+        "CAÇADOR",
+        "CAPTURAR",
+        "ARMADILHA"
+      ],
+      "cenario": "floresta",
+      "camera": "close_depois_acao",
+      "ator": "cacador",
+      "rival": "lobo",
+      "acao": "andando",
+      "acao_rival": "parado",
+      "expressao_rival": "choque",
+      "expressao": "bravo"
+    },
+    {
+      "fala": "portanto o garoto salta na frente com os lobos ao seu lado e espanta o invasor para longe,",
+      "destaques": [
+        "SALTA",
+        "ESPANTA"
+      ],
+      "cenario": "floresta",
+      "camera": "acao_depois_close",
+      "ator": "crianca",
+      "rival": "lobo",
+      "acao": "parado_depois_pulando",
+      "acao_rival": "correndo",
+      "expressao_rival": "bravo",
+      "expressao": "bravo"
+    },
+    {
+      "fala": "e hoje ele virou o guardião daquela floresta inteira, comenta LOBO para liberar a parte dois!",
+      "destaques": [
+        "GUARDIÃO",
+        "LOBO",
+        "DOIS"
+      ],
+      "cenario": "floresta",
+      "camera": "close",
+      "ator": "crianca",
+      "acao": "parado",
+      "expressao": "normal"
+    }
+  ],
+  "palavras": [
+    {
+      "bloco": 0,
+      "cena": 0,
+      "word": "E",
+      "start": 0.093,
+      "end": 0.213,
+      "destaque": false
+    },
+    {
+      "bloco": 0,
+      "cena": 0,
+      "word": "se",
+      "start": 0.213,
+      "end": 0.333,
+      "destaque": false
+    },
+    {
+      "bloco": 0,
+      "cena": 0,
+      "word": "uma",
+      "start": 0.333,
+      "end": 0.485,
+      "destaque": false
+    },
+    {
+      "bloco": 0,
+      "cena": 0,
+      "word": "criança",
+      "start": 0.485,
+      "end": 0.92,
+      "destaque": true
+    },
+    {
+      "bloco": 0,
+      "cena": 0,
+      "word": "perdida",
+      "start": 0.92,
+      "end": 1.311,
+      "destaque": false
+    },
+    {
+      "bloco": 0,
+      "cena": 0,
+      "word": "na",
+      "start": 1.311,
+      "end": 1.43,
+      "destaque": false
+    },
+    {
+      "bloco": 0,
+      "cena": 0,
+      "word": "floresta",
+      "start": 1.43,
+      "end": 1.865,
+      "destaque": true
+    },
+    {
+      "bloco": 0,
+      "cena": 0,
+      "word": "fosse",
+      "start": 1.865,
+      "end": 2.093,
+      "destaque": false
+    },
+    {
+      "bloco": 0,
+      "cena": 0,
+      "word": "encontrada",
+      "start": 2.093,
+      "end": 2.604,
+      "destaque": false
+    },
+    {
+      "bloco": 0,
+      "cena": 0,
+      "word": "por",
+      "start": 2.604,
+      "end": 2.735,
+      "destaque": false
+    },
+    {
+      "bloco": 0,
+      "cena": 0,
+      "word": "uma",
+      "start": 2.735,
+      "end": 2.822,
+      "destaque": false
+    },
+    {
+      "bloco": 0,
+      "cena": 0,
+      "word": "alcateia",
+      "start": 2.822,
+      "end": 3.289,
+      "destaque": false
+    },
+    {
+      "bloco": 0,
+      "cena": 0,
+      "word": "de",
+      "start": 3.289,
+      "end": 3.376,
+      "destaque": false
+    },
+    {
+      "bloco": 0,
+      "cena": 0,
+      "word": "lobos",
+      "start": 3.376,
+      "end": 4.56,
+      "destaque": true
+    },
+    {
+      "bloco": 1,
+      "cena": 1,
+      "word": "Na",
+      "start": 4.653,
+      "end": 4.838,
+      "destaque": false
+    },
+    {
+      "bloco": 1,
+      "cena": 1,
+      "word": "primeira",
+      "start": 4.838,
+      "end": 5.121,
+      "destaque": false
+    },
+    {
+      "bloco": 1,
+      "cena": 1,
+      "word": "noite",
+      "start": 5.121,
+      "end": 5.436,
+      "destaque": true
+    },
+    {
+      "bloco": 1,
+      "cena": 1,
+      "word": "ele",
+      "start": 5.436,
+      "end": 5.567,
+      "destaque": false
+    },
+    {
+      "bloco": 1,
+      "cena": 1,
+      "word": "treme",
+      "start": 5.567,
+      "end": 5.817,
+      "destaque": false
+    },
+    {
+      "bloco": 1,
+      "cena": 1,
+      "word": "de",
+      "start": 5.817,
+      "end": 5.936,
+      "destaque": false
+    },
+    {
+      "bloco": 1,
+      "cena": 1,
+      "word": "frio",
+      "start": 5.936,
+      "end": 6.186,
+      "destaque": false
+    },
+    {
+      "bloco": 1,
+      "cena": 1,
+      "word": "no",
+      "start": 6.186,
+      "end": 6.266,
+      "destaque": false
+    },
+    {
+      "bloco": 1,
+      "cena": 1,
+      "word": "escuro",
+      "start": 6.251,
+      "end": 6.871,
+      "destaque": false
+    },
+    {
+      "bloco": 1,
+      "cena": 1,
+      "word": "mas",
+      "start": 6.871,
+      "end": 6.99,
+      "destaque": false
+    },
+    {
+      "bloco": 1,
+      "cena": 1,
+      "word": "o",
+      "start": 6.99,
+      "end": 7.121,
+      "destaque": false
+    },
+    {
+      "bloco": 1,
+      "cena": 1,
+      "word": "lobo",
+      "start": 7.121,
+      "end": 7.36,
+      "destaque": false
+    },
+    {
+      "bloco": 1,
+      "cena": 1,
+      "word": "alfa",
+      "start": 7.36,
+      "end": 7.632,
+      "destaque": true
+    },
+    {
+      "bloco": 1,
+      "cena": 1,
+      "word": "se",
+      "start": 7.632,
+      "end": 7.719,
+      "destaque": false
+    },
+    {
+      "bloco": 1,
+      "cena": 1,
+      "word": "aproxima",
+      "start": 7.719,
+      "end": 8.164,
+      "destaque": false
+    },
+    {
+      "bloco": 1,
+      "cena": 1,
+      "word": "devagar",
+      "start": 8.164,
+      "end": 8.556,
+      "destaque": false
+    },
+    {
+      "bloco": 1,
+      "cena": 1,
+      "word": "sem",
+      "start": 8.556,
+      "end": 8.751,
+      "destaque": false
+    },
+    {
+      "bloco": 1,
+      "cena": 1,
+      "word": "atacar",
+      "start": 8.751,
+      "end": 9.936,
+      "destaque": true
+    },
+    {
+      "bloco": 2,
+      "cena": 2,
+      "word": "portanto",
+      "start": 10.029,
+      "end": 10.508,
+      "destaque": false
+    },
+    {
+      "bloco": 2,
+      "cena": 2,
+      "word": "a",
+      "start": 10.508,
+      "end": 10.588,
+      "destaque": false
+    },
+    {
+      "bloco": 2,
+      "cena": 2,
+      "word": "alcateia",
+      "start": 10.529,
+      "end": 10.964,
+      "destaque": false
+    },
+    {
+      "bloco": 2,
+      "cena": 2,
+      "word": "inteira",
+      "start": 10.964,
+      "end": 11.258,
+      "destaque": false
+    },
+    {
+      "bloco": 2,
+      "cena": 2,
+      "word": "decide",
+      "start": 11.258,
+      "end": 11.627,
+      "destaque": false
+    },
+    {
+      "bloco": 2,
+      "cena": 2,
+      "word": "proteger",
+      "start": 11.627,
+      "end": 12.019,
+      "destaque": true
+    },
+    {
+      "bloco": 2,
+      "cena": 2,
+      "word": "o",
+      "start": 12.019,
+      "end": 12.099,
+      "destaque": false
+    },
+    {
+      "bloco": 2,
+      "cena": 2,
+      "word": "garoto",
+      "start": 12.051,
+      "end": 12.432,
+      "destaque": false
+    },
+    {
+      "bloco": 2,
+      "cena": 2,
+      "word": "e",
+      "start": 12.432,
+      "end": 12.512,
+      "destaque": false
+    },
+    {
+      "bloco": 2,
+      "cena": 2,
+      "word": "ensinar",
+      "start": 12.453,
+      "end": 12.834,
+      "destaque": false
+    },
+    {
+      "bloco": 2,
+      "cena": 2,
+      "word": "ele",
+      "start": 12.834,
+      "end": 12.953,
+      "destaque": false
+    },
+    {
+      "bloco": 2,
+      "cena": 2,
+      "word": "a",
+      "start": 12.953,
+      "end": 13.033,
+      "destaque": false
+    },
+    {
+      "bloco": 2,
+      "cena": 2,
+      "word": "correr",
+      "start": 12.997,
+      "end": 13.323,
+      "destaque": true
+    },
+    {
+      "bloco": 2,
+      "cena": 2,
+      "word": "pelos",
+      "start": 13.323,
+      "end": 13.573,
+      "destaque": false
+    },
+    {
+      "bloco": 2,
+      "cena": 2,
+      "word": "troncos",
+      "start": 13.573,
+      "end": 14.808,
+      "destaque": false
+    },
+    {
+      "bloco": 3,
+      "cena": 3,
+      "word": "mas",
+      "start": 14.901,
+      "end": 15.195,
+      "destaque": false
+    },
+    {
+      "bloco": 3,
+      "cena": 3,
+      "word": "meses",
+      "start": 15.195,
+      "end": 15.499,
+      "destaque": false
+    },
+    {
+      "bloco": 3,
+      "cena": 3,
+      "word": "depois",
+      "start": 15.499,
+      "end": 15.825,
+      "destaque": false
+    },
+    {
+      "bloco": 3,
+      "cena": 3,
+      "word": "um",
+      "start": 15.825,
+      "end": 15.945,
+      "destaque": false
+    },
+    {
+      "bloco": 3,
+      "cena": 3,
+      "word": "caçador",
+      "start": 15.945,
+      "end": 16.347,
+      "destaque": true
+    },
+    {
+      "bloco": 3,
+      "cena": 3,
+      "word": "invade",
+      "start": 16.347,
+      "end": 16.695,
+      "destaque": false
+    },
+    {
+      "bloco": 3,
+      "cena": 3,
+      "word": "a",
+      "start": 16.695,
+      "end": 16.775,
+      "destaque": false
+    },
+    {
+      "bloco": 3,
+      "cena": 3,
+      "word": "mata",
+      "start": 16.738,
+      "end": 17.032,
+      "destaque": false
+    },
+    {
+      "bloco": 3,
+      "cena": 3,
+      "word": "e",
+      "start": 17.032,
+      "end": 17.112,
+      "destaque": false
+    },
+    {
+      "bloco": 3,
+      "cena": 3,
+      "word": "tenta",
+      "start": 17.075,
+      "end": 17.293,
+      "destaque": false
+    },
+    {
+      "bloco": 3,
+      "cena": 3,
+      "word": "capturar",
+      "start": 17.293,
+      "end": 17.749,
+      "destaque": true
+    },
+    {
+      "bloco": 3,
+      "cena": 3,
+      "word": "o",
+      "start": 17.749,
+      "end": 17.828999999999997,
+      "destaque": false
+    },
+    {
+      "bloco": 3,
+      "cena": 3,
+      "word": "lobo",
+      "start": 17.782,
+      "end": 18.054,
+      "destaque": false
+    },
+    {
+      "bloco": 3,
+      "cena": 3,
+      "word": "líder",
+      "start": 18.054,
+      "end": 18.358,
+      "destaque": false
+    },
+    {
+      "bloco": 3,
+      "cena": 3,
+      "word": "na",
+      "start": 18.358,
+      "end": 18.445,
+      "destaque": false
+    },
+    {
+      "bloco": 3,
+      "cena": 3,
+      "word": "armadilha",
+      "start": 18.445,
+      "end": 19.752,
+      "destaque": true
+    },
+    {
+      "bloco": 4,
+      "cena": 4,
+      "word": "portanto",
+      "start": 19.845,
+      "end": 20.345,
+      "destaque": false
+    },
+    {
+      "bloco": 4,
+      "cena": 4,
+      "word": "o",
+      "start": 20.345,
+      "end": 20.424999999999997,
+      "destaque": false
+    },
+    {
+      "bloco": 4,
+      "cena": 4,
+      "word": "garoto",
+      "start": 20.378,
+      "end": 20.769,
+      "destaque": false
+    },
+    {
+      "bloco": 4,
+      "cena": 4,
+      "word": "salta",
+      "start": 20.769,
+      "end": 21.085,
+      "destaque": true
+    },
+    {
+      "bloco": 4,
+      "cena": 4,
+      "word": "na",
+      "start": 21.085,
+      "end": 21.193,
+      "destaque": false
+    },
+    {
+      "bloco": 4,
+      "cena": 4,
+      "word": "frente",
+      "start": 21.193,
+      "end": 21.519,
+      "destaque": false
+    },
+    {
+      "bloco": 4,
+      "cena": 4,
+      "word": "com",
+      "start": 21.519,
+      "end": 21.672,
+      "destaque": false
+    },
+    {
+      "bloco": 4,
+      "cena": 4,
+      "word": "os",
+      "start": 21.672,
+      "end": 21.78,
+      "destaque": false
+    },
+    {
+      "bloco": 4,
+      "cena": 4,
+      "word": "lobos",
+      "start": 21.78,
+      "end": 22.041,
+      "destaque": false
+    },
+    {
+      "bloco": 4,
+      "cena": 4,
+      "word": "ao",
+      "start": 22.041,
+      "end": 22.215,
+      "destaque": false
+    },
+    {
+      "bloco": 4,
+      "cena": 4,
+      "word": "seu",
+      "start": 22.215,
+      "end": 22.389,
+      "destaque": false
+    },
+    {
+      "bloco": 4,
+      "cena": 4,
+      "word": "lado",
+      "start": 22.389,
+      "end": 22.672,
+      "destaque": false
+    },
+    {
+      "bloco": 4,
+      "cena": 4,
+      "word": "e",
+      "start": 22.672,
+      "end": 22.752,
+      "destaque": false
+    },
+    {
+      "bloco": 4,
+      "cena": 4,
+      "word": "espanta",
+      "start": 22.693,
+      "end": 23.074,
+      "destaque": true
+    },
+    {
+      "bloco": 4,
+      "cena": 4,
+      "word": "o",
+      "start": 23.074,
+      "end": 23.154,
+      "destaque": false
+    },
+    {
+      "bloco": 4,
+      "cena": 4,
+      "word": "invasor",
+      "start": 23.106,
+      "end": 23.552,
+      "destaque": false
+    },
+    {
+      "bloco": 4,
+      "cena": 4,
+      "word": "para",
+      "start": 23.552,
+      "end": 23.737,
+      "destaque": false
+    },
+    {
+      "bloco": 4,
+      "cena": 4,
+      "word": "longe",
+      "start": 23.737,
+      "end": 24.888,
+      "destaque": false
+    },
+    {
+      "bloco": 5,
+      "cena": 5,
+      "word": "e",
+      "start": 24.981,
+      "end": 25.155,
+      "destaque": false
+    },
+    {
+      "bloco": 5,
+      "cena": 5,
+      "word": "hoje",
+      "start": 25.155,
+      "end": 25.427,
+      "destaque": false
+    },
+    {
+      "bloco": 5,
+      "cena": 5,
+      "word": "ele",
+      "start": 25.427,
+      "end": 25.558,
+      "destaque": false
+    },
+    {
+      "bloco": 5,
+      "cena": 5,
+      "word": "virou",
+      "start": 25.558,
+      "end": 25.775,
+      "destaque": false
+    },
+    {
+      "bloco": 5,
+      "cena": 5,
+      "word": "o",
+      "start": 25.775,
+      "end": 25.854999999999997,
+      "destaque": false
+    },
+    {
+      "bloco": 5,
+      "cena": 5,
+      "word": "guardião",
+      "start": 25.808,
+      "end": 26.242,
+      "destaque": true
+    },
+    {
+      "bloco": 5,
+      "cena": 5,
+      "word": "daquela",
+      "start": 26.242,
+      "end": 26.558,
+      "destaque": false
+    },
+    {
+      "bloco": 5,
+      "cena": 5,
+      "word": "floresta",
+      "start": 26.558,
+      "end": 26.96,
+      "destaque": false
+    },
+    {
+      "bloco": 5,
+      "cena": 5,
+      "word": "inteira",
+      "start": 26.96,
+      "end": 27.558,
+      "destaque": false
+    },
+    {
+      "bloco": 5,
+      "cena": 5,
+      "word": "comenta",
+      "start": 27.558,
+      "end": 28.014,
+      "destaque": false
+    },
+    {
+      "bloco": 5,
+      "cena": 5,
+      "word": "LOBO",
+      "start": 28.014,
+      "end": 28.384,
+      "destaque": true
+    },
+    {
+      "bloco": 5,
+      "cena": 5,
+      "word": "para",
+      "start": 28.384,
+      "end": 28.536,
+      "destaque": false
+    },
+    {
+      "bloco": 5,
+      "cena": 5,
+      "word": "liberar",
+      "start": 28.536,
+      "end": 28.873,
+      "destaque": false
+    },
+    {
+      "bloco": 5,
+      "cena": 5,
+      "word": "a",
+      "start": 28.873,
+      "end": 28.96,
+      "destaque": false
+    },
+    {
+      "bloco": 5,
+      "cena": 5,
+      "word": "parte",
+      "start": 28.96,
+      "end": 29.275,
+      "destaque": false
+    },
+    {
+      "bloco": 5,
+      "cena": 5,
+      "word": "dois",
+      "start": 29.275,
+      "end": 30.456,
+      "destaque": true
+    }
+  ]
+}

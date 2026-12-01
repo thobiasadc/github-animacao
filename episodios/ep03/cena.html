@@ -25,11 +25,11 @@ window.TIMESTAMPS = {
   duracao_total: 42.0,
   palavras: [
     { bloco: 0, word: "E SE A SUA", start: 0.0, end: 0.7, destaque: false },
-    { bloco: 0, word: "AVÓ", start: 0.7, end: 1.4, destaque: true },
+    { bloco: 0, word: "AVÃ“", start: 0.7, end: 1.4, destaque: true },
     { bloco: 0, word: "PEGASSE O SEU", start: 1.4, end: 2.3, destaque: false },
     { bloco: 0, word: "CELULAR", start: 2.3, end: 3.1, destaque: true },
     { bloco: 0, word: "NA PARTIDA FINAL?", start: 3.1, end: 4.5, destaque: true },
-    { bloco: 1, word: "ELA APERTA BOTÕES", start: 4.5, end: 6.4, destaque: false },
+    { bloco: 1, word: "ELA APERTA BOTÃ•ES", start: 4.5, end: 6.4, destaque: false },
     { bloco: 1, word: "ERRADOS", start: 6.4, end: 7.8, destaque: true },
     { bloco: 1, word: "MAS DESCOBRE", start: 7.8, end: 9.4, destaque: false },
     { bloco: 1, word: "PULAR!", start: 9.4, end: 11.2, destaque: true },
@@ -41,14 +41,14 @@ window.TIMESTAMPS = {
     { bloco: 3, word: "ZERO", start: 19.6, end: 21.2, destaque: true },
     { bloco: 3, word: "ELA ATIVA SALTO", start: 21.2, end: 22.8, destaque: false },
     { bloco: 3, word: "DUPLO!", start: 22.8, end: 24.6, destaque: true },
-    { bloco: 4, word: "CRUZA O PORTÃO DA", start: 24.6, end: 26.8, destaque: false },
+    { bloco: 4, word: "CRUZA O PORTÃƒO DA", start: 24.6, end: 26.8, destaque: false },
     { bloco: 4, word: "FASE 99", start: 26.8, end: 28.8, destaque: true },
     { bloco: 4, word: "EM PRIMEIRO!", start: 28.8, end: 31.0, destaque: true },
     { bloco: 5, word: "DEVOLVE O CELULAR", start: 31.0, end: 33.4, destaque: false },
     { bloco: 5, word: "PERGUNTANDO SE TEM", start: 33.4, end: 35.4, destaque: false },
-    { bloco: 5, word: "MODO DIFÍCIL?", start: 35.4, end: 37.5, destaque: true },
+    { bloco: 5, word: "MODO DIFÃCIL?", start: 35.4, end: 37.5, destaque: true },
     { bloco: 6, word: "COMENTA", start: 37.5, end: 39.0, destaque: false },
-    { bloco: 6, word: "VOVÓ", start: 39.0, end: 40.6, destaque: true },
+    { bloco: 6, word: "VOVÃ“", start: 39.0, end: 40.6, destaque: true },
     { bloco: 6, word: "PRA PARTE DOIS!", start: 40.6, end: 42.0, destaque: true }
   ]
 };
@@ -117,7 +117,7 @@ function desenharHUD(W, H, fase, moedas, vidaPct, botaoAtivo) {
   ctx.fillStyle = '#facc15';
   ctx.font = `900 ${Math.round(W * 0.035)}px system-ui, sans-serif`;
   ctx.textAlign = 'right';
-  ctx.fillText(`FASE ${fase}  •  $${moedas}`, W * 0.90, H * 0.090);
+  ctx.fillText(`FASE ${fase}  â€¢  $${moedas}`, W * 0.90, H * 0.090);
 
   if (botaoAtivo) {
     ctx.translate(W * 0.80, H * 0.63);

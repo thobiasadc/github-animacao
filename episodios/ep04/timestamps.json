@@ -1,0 +1,589 @@
+{
+  "duracao_total": 20.462,
+  "blocos_meta": [
+    {
+      "fala": "E se o seu cachorro pisasse no teclado no meio do campeonato?",
+      "destaques": [
+        "CACHORRO",
+        "TECLADO",
+        "CAMPEONATO"
+      ],
+      "cenario": "sala",
+      "camera": "close_depois_acao",
+      "ator": "bento",
+      "acao": "parado",
+      "expressao": "choque"
+    },
+    {
+      "fala": "Ele sai apertando espaço sem parar, mas sem querer ele acerta o pulo mais impossível do mapa,",
+      "destaques": [
+        "ESPAÇO",
+        "IMPOSSÍVEL"
+      ],
+      "cenario": "jogo_dia",
+      "camera": "acao_depois_close",
+      "ator": "bento",
+      "acao": "pulando",
+      "expressao": "normal",
+      "hud": {
+        "fase": 12,
+        "botao": "PULAR",
+        "vida": 0.9
+      }
+    },
+    {
+      "fala": "portanto o rival tenta alcançar ele na ponte de lava, mas acaba caindo sozinho no buraco,",
+      "destaques": [
+        "RIVAL",
+        "LAVA",
+        "BURACO"
+      ],
+      "cenario": "lava",
+      "camera": "close_depois_acao",
+      "ator": "bento",
+      "rival": "rival",
+      "acao": "correndo",
+      "expressao": "bravo",
+      "hud": {
+        "fase": 55,
+        "botao": "CORRER",
+        "vida": 0.4
+      }
+    },
+    {
+      "fala": "e no final o seu cachorro ganha o troféu de ouro e ainda pede petisco, comenta AU pra parte dois!",
+      "destaques": [
+        "TROFÉU",
+        "PETISCO",
+        "AU"
+      ],
+      "cenario": "sala",
+      "camera": "close",
+      "ator": "bento",
+      "acao": "parado",
+      "expressao": "choque"
+    }
+  ],
+  "palavras": [
+    {
+      "bloco": 0,
+      "cena": 0,
+      "word": "E",
+      "start": 0.093,
+      "end": 0.224,
+      "destaque": false
+    },
+    {
+      "bloco": 0,
+      "cena": 0,
+      "word": "se",
+      "start": 0.224,
+      "end": 0.343,
+      "destaque": false
+    },
+    {
+      "bloco": 0,
+      "cena": 0,
+      "word": "o",
+      "start": 0.343,
+      "end": 0.42300000000000004,
+      "destaque": false
+    },
+    {
+      "bloco": 0,
+      "cena": 0,
+      "word": "seu",
+      "start": 0.387,
+      "end": 0.572,
+      "destaque": false
+    },
+    {
+      "bloco": 0,
+      "cena": 0,
+      "word": "cachorro",
+      "start": 0.572,
+      "end": 0.996,
+      "destaque": true
+    },
+    {
+      "bloco": 0,
+      "cena": 0,
+      "word": "pisasse",
+      "start": 0.996,
+      "end": 1.43,
+      "destaque": false
+    },
+    {
+      "bloco": 0,
+      "cena": 0,
+      "word": "no",
+      "start": 1.43,
+      "end": 1.528,
+      "destaque": false
+    },
+    {
+      "bloco": 0,
+      "cena": 0,
+      "word": "teclado",
+      "start": 1.528,
+      "end": 1.941,
+      "destaque": true
+    },
+    {
+      "bloco": 0,
+      "cena": 0,
+      "word": "no",
+      "start": 1.941,
+      "end": 2.028,
+      "destaque": false
+    },
+    {
+      "bloco": 0,
+      "cena": 0,
+      "word": "meio",
+      "start": 2.028,
+      "end": 2.278,
+      "destaque": false
+    },
+    {
+      "bloco": 0,
+      "cena": 0,
+      "word": "do",
+      "start": 2.278,
+      "end": 2.398,
+      "destaque": false
+    },
+    {
+      "bloco": 0,
+      "cena": 0,
+      "word": "campeonato",
+      "start": 2.398,
+      "end": 3.72,
+      "destaque": true
+    },
+    {
+      "bloco": 1,
+      "cena": 1,
+      "word": "Ele",
+      "start": 3.813,
+      "end": 4.02,
+      "destaque": false
+    },
+    {
+      "bloco": 1,
+      "cena": 1,
+      "word": "sai",
+      "start": 4.02,
+      "end": 4.237,
+      "destaque": false
+    },
+    {
+      "bloco": 1,
+      "cena": 1,
+      "word": "apertando",
+      "start": 4.237,
+      "end": 4.618,
+      "destaque": false
+    },
+    {
+      "bloco": 1,
+      "cena": 1,
+      "word": "espaço",
+      "start": 4.618,
+      "end": 5.009,
+      "destaque": true
+    },
+    {
+      "bloco": 1,
+      "cena": 1,
+      "word": "sem",
+      "start": 5.009,
+      "end": 5.194,
+      "destaque": false
+    },
+    {
+      "bloco": 1,
+      "cena": 1,
+      "word": "parar",
+      "start": 5.194,
+      "end": 5.748,
+      "destaque": false
+    },
+    {
+      "bloco": 1,
+      "cena": 1,
+      "word": "mas",
+      "start": 5.748,
+      "end": 5.944,
+      "destaque": false
+    },
+    {
+      "bloco": 1,
+      "cena": 1,
+      "word": "sem",
+      "start": 5.944,
+      "end": 6.085,
+      "destaque": false
+    },
+    {
+      "bloco": 1,
+      "cena": 1,
+      "word": "querer",
+      "start": 6.085,
+      "end": 6.313,
+      "destaque": false
+    },
+    {
+      "bloco": 1,
+      "cena": 1,
+      "word": "ele",
+      "start": 6.313,
+      "end": 6.411,
+      "destaque": false
+    },
+    {
+      "bloco": 1,
+      "cena": 1,
+      "word": "acerta",
+      "start": 6.411,
+      "end": 6.77,
+      "destaque": false
+    },
+    {
+      "bloco": 1,
+      "cena": 1,
+      "word": "o",
+      "start": 6.77,
+      "end": 6.85,
+      "destaque": false
+    },
+    {
+      "bloco": 1,
+      "cena": 1,
+      "word": "pulo",
+      "start": 6.824,
+      "end": 7.074,
+      "destaque": false
+    },
+    {
+      "bloco": 1,
+      "cena": 1,
+      "word": "mais",
+      "start": 7.074,
+      "end": 7.292,
+      "destaque": false
+    },
+    {
+      "bloco": 1,
+      "cena": 1,
+      "word": "impossível",
+      "start": 7.292,
+      "end": 7.835,
+      "destaque": true
+    },
+    {
+      "bloco": 1,
+      "cena": 1,
+      "word": "do",
+      "start": 7.835,
+      "end": 7.933,
+      "destaque": false
+    },
+    {
+      "bloco": 1,
+      "cena": 1,
+      "word": "mapa",
+      "start": 7.933,
+      "end": 9.0,
+      "destaque": false
+    },
+    {
+      "bloco": 2,
+      "cena": 2,
+      "word": "portanto",
+      "start": 9.093,
+      "end": 9.572,
+      "destaque": false
+    },
+    {
+      "bloco": 2,
+      "cena": 2,
+      "word": "o",
+      "start": 9.572,
+      "end": 9.652,
+      "destaque": false
+    },
+    {
+      "bloco": 2,
+      "cena": 2,
+      "word": "rival",
+      "start": 9.604,
+      "end": 9.93,
+      "destaque": true
+    },
+    {
+      "bloco": 2,
+      "cena": 2,
+      "word": "tenta",
+      "start": 9.93,
+      "end": 10.137,
+      "destaque": false
+    },
+    {
+      "bloco": 2,
+      "cena": 2,
+      "word": "alcançar",
+      "start": 10.137,
+      "end": 10.583,
+      "destaque": false
+    },
+    {
+      "bloco": 2,
+      "cena": 2,
+      "word": "ele",
+      "start": 10.583,
+      "end": 10.757,
+      "destaque": false
+    },
+    {
+      "bloco": 2,
+      "cena": 2,
+      "word": "na",
+      "start": 10.757,
+      "end": 10.898,
+      "destaque": false
+    },
+    {
+      "bloco": 2,
+      "cena": 2,
+      "word": "ponte",
+      "start": 10.898,
+      "end": 11.213,
+      "destaque": false
+    },
+    {
+      "bloco": 2,
+      "cena": 2,
+      "word": "de",
+      "start": 11.213,
+      "end": 11.3,
+      "destaque": false
+    },
+    {
+      "bloco": 2,
+      "cena": 2,
+      "word": "lava",
+      "start": 11.3,
+      "end": 11.843,
+      "destaque": true
+    },
+    {
+      "bloco": 2,
+      "cena": 2,
+      "word": "mas",
+      "start": 11.843,
+      "end": 11.941,
+      "destaque": false
+    },
+    {
+      "bloco": 2,
+      "cena": 2,
+      "word": "acaba",
+      "start": 11.941,
+      "end": 12.311,
+      "destaque": false
+    },
+    {
+      "bloco": 2,
+      "cena": 2,
+      "word": "caindo",
+      "start": 12.311,
+      "end": 12.593,
+      "destaque": false
+    },
+    {
+      "bloco": 2,
+      "cena": 2,
+      "word": "sozinho",
+      "start": 12.593,
+      "end": 13.05,
+      "destaque": false
+    },
+    {
+      "bloco": 2,
+      "cena": 2,
+      "word": "no",
+      "start": 13.05,
+      "end": 13.13,
+      "destaque": false
+    },
+    {
+      "bloco": 2,
+      "cena": 2,
+      "word": "buraco",
+      "start": 13.126,
+      "end": 14.28,
+      "destaque": true
+    },
+    {
+      "bloco": 3,
+      "cena": 3,
+      "word": "e",
+      "start": 14.373,
+      "end": 14.482,
+      "destaque": false
+    },
+    {
+      "bloco": 3,
+      "cena": 3,
+      "word": "no",
+      "start": 14.482,
+      "end": 14.58,
+      "destaque": false
+    },
+    {
+      "bloco": 3,
+      "cena": 3,
+      "word": "final",
+      "start": 14.58,
+      "end": 14.906,
+      "destaque": false
+    },
+    {
+      "bloco": 3,
+      "cena": 3,
+      "word": "o",
+      "start": 14.906,
+      "end": 14.986,
+      "destaque": false
+    },
+    {
+      "bloco": 3,
+      "cena": 3,
+      "word": "seu",
+      "start": 14.96,
+      "end": 15.134,
+      "destaque": false
+    },
+    {
+      "bloco": 3,
+      "cena": 3,
+      "word": "cachorro",
+      "start": 15.134,
+      "end": 15.558,
+      "destaque": false
+    },
+    {
+      "bloco": 3,
+      "cena": 3,
+      "word": "ganha",
+      "start": 15.558,
+      "end": 15.841,
+      "destaque": false
+    },
+    {
+      "bloco": 3,
+      "cena": 3,
+      "word": "o",
+      "start": 15.841,
+      "end": 15.921,
+      "destaque": false
+    },
+    {
+      "bloco": 3,
+      "cena": 3,
+      "word": "troféu",
+      "start": 15.906,
+      "end": 16.243,
+      "destaque": true
+    },
+    {
+      "bloco": 3,
+      "cena": 3,
+      "word": "de",
+      "start": 16.243,
+      "end": 16.363,
+      "destaque": false
+    },
+    {
+      "bloco": 3,
+      "cena": 3,
+      "word": "ouro",
+      "start": 16.363,
+      "end": 16.591,
+      "destaque": false
+    },
+    {
+      "bloco": 3,
+      "cena": 3,
+      "word": "e",
+      "start": 16.591,
+      "end": 16.671,
+      "destaque": false
+    },
+    {
+      "bloco": 3,
+      "cena": 3,
+      "word": "ainda",
+      "start": 16.634,
+      "end": 16.895,
+      "destaque": false
+    },
+    {
+      "bloco": 3,
+      "cena": 3,
+      "word": "pede",
+      "start": 16.895,
+      "end": 17.156,
+      "destaque": false
+    },
+    {
+      "bloco": 3,
+      "cena": 3,
+      "word": "petisco",
+      "start": 17.156,
+      "end": 17.917,
+      "destaque": true
+    },
+    {
+      "bloco": 3,
+      "cena": 3,
+      "word": "comenta",
+      "start": 17.917,
+      "end": 18.373,
+      "destaque": false
+    },
+    {
+      "bloco": 3,
+      "cena": 3,
+      "word": "AU",
+      "start": 18.373,
+      "end": 18.453,
+      "destaque": true
+    },
+    {
+      "bloco": 3,
+      "cena": 3,
+      "word": "pra",
+      "start": 18.45,
+      "end": 18.623,
+      "destaque": false
+    },
+    {
+      "bloco": 3,
+      "cena": 3,
+      "word": "parte",
+      "start": 18.623,
+      "end": 18.939,
+      "destaque": false
+    },
+    {
+      "bloco": 3,
+      "cena": 3,
+      "word": "dois",
+      "start": 18.939,
+      "end": 20.112,
+      "destaque": false
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+AUDITORIA DE RETENCAO (ep06)
+- Duracao: 30.77s (923 frames @ 30fps)
+- Quadros parados: 64.4% (Meta: <30%) -> REPROVADO
+- Trocas visuais (>30% tela) / 10s: 3.3 (Meta: ~12-13)

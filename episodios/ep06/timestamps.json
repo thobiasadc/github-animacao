@@ -1,0 +1,925 @@
+{
+  "duracao_total": 30.758,
+  "blocos_meta": [
+    {
+      "fala": "E se o Luffy estivesse na última fase do videogame quando a mãe dele chegasse em casa?",
+      "destaques": [
+        "LUFFY",
+        "VIDEOGAME",
+        "MÃE"
+      ],
+      "cenario": "sala",
+      "camera": "close_depois_acao",
+      "ator": "luffy",
+      "acao": "parado",
+      "expressao": "bravo"
+    },
+    {
+      "fala": "Ele estica os dedos no controle tentando acertar o salto impossível antes do tempo acabar,",
+      "destaques": [
+        "CONTROLE",
+        "IMPOSSÍVEL"
+      ],
+      "cenario": "jogo_dia",
+      "camera": "acao_depois_close",
+      "ator": "luffy",
+      "acao": "parado_depois_pulando",
+      "expressao": "bravo",
+      "hud": {
+        "fase": 98,
+        "vida": 0.35
+      }
+    },
+    {
+      "fala": "portanto o boneco dele dispara pela ponte de lava desviando do chefe final com um fio de vida,",
+      "destaques": [
+        "DISPARA",
+        "LAVA",
+        "CHEFE"
+      ],
+      "cenario": "lava",
+      "camera": "acao_depois_close",
+      "ator": "luffy",
+      "rival": "rival",
+      "acao": "correndo",
+      "acao_rival": "correndo",
+      "expressao_rival": "bravo",
+      "expressao": "normal",
+      "hud": {
+        "fase": 99,
+        "vida": 0.12
+      }
+    },
+    {
+      "fala": "mas bem na hora do golpe final a porta abre e a mãe entra dando o maior carão nele,",
+      "destaques": [
+        "PORTA",
+        "MÃE",
+        "CARÃO"
+      ],
+      "cenario": "sala",
+      "camera": "close_depois_acao",
+      "ator": "mae",
+      "rival": "luffy",
+      "acao": "parado",
+      "acao_rival": "parado",
+      "expressao": "bravo",
+      "expressao_rival": "choque"
+    },
+    {
+      "fala": "portanto ela desliga a televisão na tomada e manda o rei dos piratas direto para a pia da cozinha,",
+      "destaques": [
+        "TOMADA",
+        "PIRATAS",
+        "COZINHA"
+      ],
+      "cenario": "cozinha",
+      "camera": "acao_depois_close",
+      "ator": "mae",
+      "rival": "luffy",
+      "acao": "parado",
+      "acao_rival": "parado",
+      "expressao": "bravo",
+      "expressao_rival": "choque"
+    },
+    {
+      "fala": "e nem a borracha salvou ele dessa vez, comenta LUFFY para liberar a parte dois!",
+      "destaques": [
+        "BORRACHA",
+        "LUFFY",
+        "DOIS"
+      ],
+      "cenario": "cozinha",
+      "camera": "close",
+      "ator": "luffy",
+      "acao": "parado",
+      "expressao": "choque"
+    }
+  ],
+  "palavras": [
+    {
+      "bloco": 0,
+      "cena": 0,
+      "word": "E",
+      "start": 0.093,
+      "end": 0.213,
+      "destaque": false
+    },
+    {
+      "bloco": 0,
+      "cena": 0,
+      "word": "se",
+      "start": 0.213,
+      "end": 0.365,
+      "destaque": false
+    },
+    {
+      "bloco": 0,
+      "cena": 0,
+      "word": "o",
+      "start": 0.365,
+      "end": 0.445,
+      "destaque": false
+    },
+    {
+      "bloco": 0,
+      "cena": 0,
+      "word": "Luffy",
+      "start": 0.43,
+      "end": 0.713,
+      "destaque": true
+    },
+    {
+      "bloco": 0,
+      "cena": 0,
+      "word": "estivesse",
+      "start": 0.713,
+      "end": 1.148,
+      "destaque": false
+    },
+    {
+      "bloco": 0,
+      "cena": 0,
+      "word": "na",
+      "start": 1.148,
+      "end": 1.289,
+      "destaque": false
+    },
+    {
+      "bloco": 0,
+      "cena": 0,
+      "word": "última",
+      "start": 1.289,
+      "end": 1.604,
+      "destaque": false
+    },
+    {
+      "bloco": 0,
+      "cena": 0,
+      "word": "fase",
+      "start": 1.604,
+      "end": 1.92,
+      "destaque": false
+    },
+    {
+      "bloco": 0,
+      "cena": 0,
+      "word": "do",
+      "start": 1.92,
+      "end": 2.007,
+      "destaque": false
+    },
+    {
+      "bloco": 0,
+      "cena": 0,
+      "word": "videogame",
+      "start": 2.007,
+      "end": 2.55,
+      "destaque": true
+    },
+    {
+      "bloco": 0,
+      "cena": 0,
+      "word": "quando",
+      "start": 2.55,
+      "end": 2.713,
+      "destaque": false
+    },
+    {
+      "bloco": 0,
+      "cena": 0,
+      "word": "a",
+      "start": 2.713,
+      "end": 2.793,
+      "destaque": false
+    },
+    {
+      "bloco": 0,
+      "cena": 0,
+      "word": "mãe",
+      "start": 2.757,
+      "end": 3.028,
+      "destaque": true
+    },
+    {
+      "bloco": 0,
+      "cena": 0,
+      "word": "dele",
+      "start": 3.028,
+      "end": 3.246,
+      "destaque": false
+    },
+    {
+      "bloco": 0,
+      "cena": 0,
+      "word": "chegasse",
+      "start": 3.246,
+      "end": 3.68,
+      "destaque": false
+    },
+    {
+      "bloco": 0,
+      "cena": 0,
+      "word": "em",
+      "start": 3.68,
+      "end": 3.7600000000000002,
+      "destaque": false
+    },
+    {
+      "bloco": 0,
+      "cena": 0,
+      "word": "casa",
+      "start": 3.757,
+      "end": 4.872,
+      "destaque": false
+    },
+    {
+      "bloco": 1,
+      "cena": 1,
+      "word": "Ele",
+      "start": 4.965,
+      "end": 5.139,
+      "destaque": false
+    },
+    {
+      "bloco": 1,
+      "cena": 1,
+      "word": "estica",
+      "start": 5.139,
+      "end": 5.455,
+      "destaque": false
+    },
+    {
+      "bloco": 1,
+      "cena": 1,
+      "word": "os",
+      "start": 5.455,
+      "end": 5.563,
+      "destaque": false
+    },
+    {
+      "bloco": 1,
+      "cena": 1,
+      "word": "dedos",
+      "start": 5.563,
+      "end": 5.879,
+      "destaque": false
+    },
+    {
+      "bloco": 1,
+      "cena": 1,
+      "word": "no",
+      "start": 5.879,
+      "end": 5.976,
+      "destaque": false
+    },
+    {
+      "bloco": 1,
+      "cena": 1,
+      "word": "controle",
+      "start": 5.976,
+      "end": 6.379,
+      "destaque": true
+    },
+    {
+      "bloco": 1,
+      "cena": 1,
+      "word": "tentando",
+      "start": 6.379,
+      "end": 6.748,
+      "destaque": false
+    },
+    {
+      "bloco": 1,
+      "cena": 1,
+      "word": "acertar",
+      "start": 6.748,
+      "end": 7.15,
+      "destaque": false
+    },
+    {
+      "bloco": 1,
+      "cena": 1,
+      "word": "o",
+      "start": 7.15,
+      "end": 7.23,
+      "destaque": false
+    },
+    {
+      "bloco": 1,
+      "cena": 1,
+      "word": "salto",
+      "start": 7.205,
+      "end": 7.552,
+      "destaque": false
+    },
+    {
+      "bloco": 1,
+      "cena": 1,
+      "word": "impossível",
+      "start": 7.552,
+      "end": 8.139,
+      "destaque": true
+    },
+    {
+      "bloco": 1,
+      "cena": 1,
+      "word": "antes",
+      "start": 8.139,
+      "end": 8.433,
+      "destaque": false
+    },
+    {
+      "bloco": 1,
+      "cena": 1,
+      "word": "do",
+      "start": 8.433,
+      "end": 8.552,
+      "destaque": false
+    },
+    {
+      "bloco": 1,
+      "cena": 1,
+      "word": "tempo",
+      "start": 8.552,
+      "end": 8.824,
+      "destaque": false
+    },
+    {
+      "bloco": 1,
+      "cena": 1,
+      "word": "acabar",
+      "start": 8.824,
+      "end": 9.96,
+      "destaque": false
+    },
+    {
+      "bloco": 2,
+      "cena": 2,
+      "word": "portanto",
+      "start": 10.053,
+      "end": 10.553,
+      "destaque": false
+    },
+    {
+      "bloco": 2,
+      "cena": 2,
+      "word": "o",
+      "start": 10.553,
+      "end": 10.633000000000001,
+      "destaque": false
+    },
+    {
+      "bloco": 2,
+      "cena": 2,
+      "word": "boneco",
+      "start": 10.586,
+      "end": 10.967,
+      "destaque": false
+    },
+    {
+      "bloco": 2,
+      "cena": 2,
+      "word": "dele",
+      "start": 10.967,
+      "end": 11.151,
+      "destaque": false
+    },
+    {
+      "bloco": 2,
+      "cena": 2,
+      "word": "dispara",
+      "start": 11.151,
+      "end": 11.499,
+      "destaque": true
+    },
+    {
+      "bloco": 2,
+      "cena": 2,
+      "word": "pela",
+      "start": 11.499,
+      "end": 11.717,
+      "destaque": false
+    },
+    {
+      "bloco": 2,
+      "cena": 2,
+      "word": "ponte",
+      "start": 11.717,
+      "end": 12.053,
+      "destaque": false
+    },
+    {
+      "bloco": 2,
+      "cena": 2,
+      "word": "de",
+      "start": 12.053,
+      "end": 12.14,
+      "destaque": false
+    },
+    {
+      "bloco": 2,
+      "cena": 2,
+      "word": "lava",
+      "start": 12.14,
+      "end": 12.39,
+      "destaque": true
+    },
+    {
+      "bloco": 2,
+      "cena": 2,
+      "word": "desviando",
+      "start": 12.39,
+      "end": 12.825,
+      "destaque": false
+    },
+    {
+      "bloco": 2,
+      "cena": 2,
+      "word": "do",
+      "start": 12.825,
+      "end": 12.912,
+      "destaque": false
+    },
+    {
+      "bloco": 2,
+      "cena": 2,
+      "word": "chefe",
+      "start": 12.912,
+      "end": 13.249,
+      "destaque": true
+    },
+    {
+      "bloco": 2,
+      "cena": 2,
+      "word": "final",
+      "start": 13.249,
+      "end": 13.575,
+      "destaque": false
+    },
+    {
+      "bloco": 2,
+      "cena": 2,
+      "word": "com",
+      "start": 13.575,
+      "end": 13.717,
+      "destaque": false
+    },
+    {
+      "bloco": 2,
+      "cena": 2,
+      "word": "um",
+      "start": 13.717,
+      "end": 13.797,
+      "destaque": false
+    },
+    {
+      "bloco": 2,
+      "cena": 2,
+      "word": "fio",
+      "start": 13.793,
+      "end": 14.01,
+      "destaque": false
+    },
+    {
+      "bloco": 2,
+      "cena": 2,
+      "word": "de",
+      "start": 14.01,
+      "end": 14.108,
+      "destaque": false
+    },
+    {
+      "bloco": 2,
+      "cena": 2,
+      "word": "vida",
+      "start": 14.108,
+      "end": 15.192,
+      "destaque": false
+    },
+    {
+      "bloco": 3,
+      "cena": 3,
+      "word": "mas",
+      "start": 15.285,
+      "end": 15.59,
+      "destaque": false
+    },
+    {
+      "bloco": 3,
+      "cena": 3,
+      "word": "bem",
+      "start": 15.59,
+      "end": 15.807,
+      "destaque": false
+    },
+    {
+      "bloco": 3,
+      "cena": 3,
+      "word": "na",
+      "start": 15.807,
+      "end": 15.938,
+      "destaque": false
+    },
+    {
+      "bloco": 3,
+      "cena": 3,
+      "word": "hora",
+      "start": 15.938,
+      "end": 16.144,
+      "destaque": false
+    },
+    {
+      "bloco": 3,
+      "cena": 3,
+      "word": "do",
+      "start": 16.144,
+      "end": 16.253,
+      "destaque": false
+    },
+    {
+      "bloco": 3,
+      "cena": 3,
+      "word": "golpe",
+      "start": 16.253,
+      "end": 16.535,
+      "destaque": false
+    },
+    {
+      "bloco": 3,
+      "cena": 3,
+      "word": "final",
+      "start": 16.535,
+      "end": 16.818,
+      "destaque": false
+    },
+    {
+      "bloco": 3,
+      "cena": 3,
+      "word": "a",
+      "start": 16.818,
+      "end": 16.898,
+      "destaque": false
+    },
+    {
+      "bloco": 3,
+      "cena": 3,
+      "word": "porta",
+      "start": 16.883,
+      "end": 17.166,
+      "destaque": true
+    },
+    {
+      "bloco": 3,
+      "cena": 3,
+      "word": "abre",
+      "start": 17.166,
+      "end": 17.427,
+      "destaque": false
+    },
+    {
+      "bloco": 3,
+      "cena": 3,
+      "word": "e",
+      "start": 17.427,
+      "end": 17.506999999999998,
+      "destaque": false
+    },
+    {
+      "bloco": 3,
+      "cena": 3,
+      "word": "a",
+      "start": 17.481,
+      "end": 17.561,
+      "destaque": false
+    },
+    {
+      "bloco": 3,
+      "cena": 3,
+      "word": "mãe",
+      "start": 17.557,
+      "end": 17.84,
+      "destaque": true
+    },
+    {
+      "bloco": 3,
+      "cena": 3,
+      "word": "entra",
+      "start": 17.84,
+      "end": 18.046,
+      "destaque": false
+    },
+    {
+      "bloco": 3,
+      "cena": 3,
+      "word": "dando",
+      "start": 18.046,
+      "end": 18.296,
+      "destaque": false
+    },
+    {
+      "bloco": 3,
+      "cena": 3,
+      "word": "o",
+      "start": 18.296,
+      "end": 18.375999999999998,
+      "destaque": false
+    },
+    {
+      "bloco": 3,
+      "cena": 3,
+      "word": "maior",
+      "start": 18.329,
+      "end": 18.612,
+      "destaque": false
+    },
+    {
+      "bloco": 3,
+      "cena": 3,
+      "word": "carão",
+      "start": 18.612,
+      "end": 18.905,
+      "destaque": true
+    },
+    {
+      "bloco": 3,
+      "cena": 3,
+      "word": "nele",
+      "start": 18.905,
+      "end": 19.944,
+      "destaque": false
+    },
+    {
+      "bloco": 4,
+      "cena": 4,
+      "word": "portanto",
+      "start": 20.037,
+      "end": 20.559,
+      "destaque": false
+    },
+    {
+      "bloco": 4,
+      "cena": 4,
+      "word": "ela",
+      "start": 20.559,
+      "end": 20.722,
+      "destaque": false
+    },
+    {
+      "bloco": 4,
+      "cena": 4,
+      "word": "desliga",
+      "start": 20.722,
+      "end": 21.092,
+      "destaque": false
+    },
+    {
+      "bloco": 4,
+      "cena": 4,
+      "word": "a",
+      "start": 21.092,
+      "end": 21.171999999999997,
+      "destaque": false
+    },
+    {
+      "bloco": 4,
+      "cena": 4,
+      "word": "televisão",
+      "start": 21.124,
+      "end": 21.57,
+      "destaque": false
+    },
+    {
+      "bloco": 4,
+      "cena": 4,
+      "word": "na",
+      "start": 21.57,
+      "end": 21.679,
+      "destaque": false
+    },
+    {
+      "bloco": 4,
+      "cena": 4,
+      "word": "tomada",
+      "start": 21.679,
+      "end": 22.103,
+      "destaque": true
+    },
+    {
+      "bloco": 4,
+      "cena": 4,
+      "word": "e",
+      "start": 22.103,
+      "end": 22.183,
+      "destaque": false
+    },
+    {
+      "bloco": 4,
+      "cena": 4,
+      "word": "manda",
+      "start": 22.168,
+      "end": 22.461,
+      "destaque": false
+    },
+    {
+      "bloco": 4,
+      "cena": 4,
+      "word": "o",
+      "start": 22.461,
+      "end": 22.540999999999997,
+      "destaque": false
+    },
+    {
+      "bloco": 4,
+      "cena": 4,
+      "word": "rei",
+      "start": 22.494,
+      "end": 22.657,
+      "destaque": false
+    },
+    {
+      "bloco": 4,
+      "cena": 4,
+      "word": "dos",
+      "start": 22.657,
+      "end": 22.853,
+      "destaque": false
+    },
+    {
+      "bloco": 4,
+      "cena": 4,
+      "word": "piratas",
+      "start": 22.853,
+      "end": 23.255,
+      "destaque": true
+    },
+    {
+      "bloco": 4,
+      "cena": 4,
+      "word": "direto",
+      "start": 23.255,
+      "end": 23.624,
+      "destaque": false
+    },
+    {
+      "bloco": 4,
+      "cena": 4,
+      "word": "para",
+      "start": 23.624,
+      "end": 23.766,
+      "destaque": false
+    },
+    {
+      "bloco": 4,
+      "cena": 4,
+      "word": "a",
+      "start": 23.766,
+      "end": 23.845999999999997,
+      "destaque": false
+    },
+    {
+      "bloco": 4,
+      "cena": 4,
+      "word": "pia",
+      "start": 23.809,
+      "end": 24.016,
+      "destaque": false
+    },
+    {
+      "bloco": 4,
+      "cena": 4,
+      "word": "da",
+      "start": 24.016,
+      "end": 24.114,
+      "destaque": false
+    },
+    {
+      "bloco": 4,
+      "cena": 4,
+      "word": "cozinha",
+      "start": 24.114,
+      "end": 25.344,
+      "destaque": true
+    },
+    {
+      "bloco": 5,
+      "cena": 5,
+      "word": "e",
+      "start": 25.437,
+      "end": 25.557,
+      "destaque": false
+    },
+    {
+      "bloco": 5,
+      "cena": 5,
+      "word": "nem",
+      "start": 25.557,
+      "end": 25.785,
+      "destaque": false
+    },
+    {
+      "bloco": 5,
+      "cena": 5,
+      "word": "a",
+      "start": 25.785,
+      "end": 25.865,
+      "destaque": false
+    },
+    {
+      "bloco": 5,
+      "cena": 5,
+      "word": "borracha",
+      "start": 25.851,
+      "end": 26.307,
+      "destaque": true
+    },
+    {
+      "bloco": 5,
+      "cena": 5,
+      "word": "salvou",
+      "start": 26.307,
+      "end": 26.666,
+      "destaque": false
+    },
+    {
+      "bloco": 5,
+      "cena": 5,
+      "word": "ele",
+      "start": 26.666,
+      "end": 26.774,
+      "destaque": false
+    },
+    {
+      "bloco": 5,
+      "cena": 5,
+      "word": "dessa",
+      "start": 26.774,
+      "end": 27.035,
+      "destaque": false
+    },
+    {
+      "bloco": 5,
+      "cena": 5,
+      "word": "vez",
+      "start": 27.035,
+      "end": 27.557,
+      "destaque": false
+    },
+    {
+      "bloco": 5,
+      "cena": 5,
+      "word": "comenta",
+      "start": 27.557,
+      "end": 27.992,
+      "destaque": false
+    },
+    {
+      "bloco": 5,
+      "cena": 5,
+      "word": "LUFFY",
+      "start": 27.992,
+      "end": 28.361,
+      "destaque": true
+    },
+    {
+      "bloco": 5,
+      "cena": 5,
+      "word": "para",
+      "start": 28.361,
+      "end": 28.514,
+      "destaque": false
+    },
+    {
+      "bloco": 5,
+      "cena": 5,
+      "word": "liberar",
+      "start": 28.514,
+      "end": 28.84,
+      "destaque": false
+    },
+    {
+      "bloco": 5,
+      "cena": 5,
+      "word": "a",
+      "start": 28.84,
+      "end": 28.927,
+      "destaque": false
+    },
+    {
+      "bloco": 5,
+      "cena": 5,
+      "word": "parte",
+      "start": 28.927,
+      "end": 29.253,
+      "destaque": false
+    },
+    {
+      "bloco": 5,
+      "cena": 5,
+      "word": "dois",
+      "start": 29.253,
+      "end": 30.408,
+      "destaque": true
+    }
+  ]
+}

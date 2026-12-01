@@ -1,0 +1,4 @@
+AUDITORIA DE RETENCAO (ep02)
+- Duracao: 35.03s (1051 frames @ 30fps)
+- Quadros parados: 0.2% (Meta: <30%) -> APROVADO
+- Trocas visuais (>30% tela) / 10s: 8.0 (Meta: ~12-13)

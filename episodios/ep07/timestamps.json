@@ -1,0 +1,728 @@
+{
+  "duracao_total": 24.206,
+  "blocos_meta": [
+    {
+      "fala": "E se o Luffy tentasse apartar uma briga gigante no meio da rua?",
+      "destaques": [
+        "LUFFY",
+        "BRIGA",
+        "RUA"
+      ],
+      "cenario": "jogo_dia",
+      "camera": "close",
+      "expressao": "choque"
+    },
+    {
+      "fala": "A poeira sobe com tudo voando para o alto enquanto o Zoro e o rival rolam no chão,",
+      "destaques": [
+        "POEIRA",
+        "VOANDO",
+        "ZORO"
+      ],
+      "cenario": "jogo_dia",
+      "camera": "plano_medio",
+      "briga_fumaca": true,
+      "placa": "TRETA!",
+      "expressao": "choque"
+    },
+    {
+      "fala": "portanto o Luffy entra correndo no meio da fumaça gritando para todo mundo parar,",
+      "destaques": [
+        "CORRENDO",
+        "FUMAÇA",
+        "PARAR"
+      ],
+      "cenario": "jogo_dia",
+      "camera": "plano_medio",
+      "briga_fumaca": true,
+      "luffy_entrando": true,
+      "personagem_fala": true,
+      "expressao": "bravo"
+    },
+    {
+      "fala": "mas sem querer ele leva um murro direto no queixo que estica a cabeça dele igual borracha,",
+      "destaques": [
+        "MURRO",
+        "CABEÇA",
+        "BORRACHA"
+      ],
+      "cenario": "jogo_dia",
+      "camera": "plano_medio",
+      "rival": "zoro",
+      "acao": "bofetada",
+      "borracha": true,
+      "placa": "POW!",
+      "expressao": "dor",
+      "expressao_rival": "choque"
+    },
+    {
+      "fala": "e no final os dois param de brigar só para rir da cara do capitão, comenta BORRACHA pra parte dois!",
+      "destaques": [
+        "RIR",
+        "CAPITÃO",
+        "BORRACHA"
+      ],
+      "cenario": "jogo_dia",
+      "camera": "close",
+      "expressao": "chorando"
+    }
+  ],
+  "palavras": [
+    {
+      "bloco": 0,
+      "cena": 0,
+      "word": "E",
+      "start": 0.093,
+      "end": 0.213,
+      "destaque": false
+    },
+    {
+      "bloco": 0,
+      "cena": 0,
+      "word": "se",
+      "start": 0.213,
+      "end": 0.333,
+      "destaque": false
+    },
+    {
+      "bloco": 0,
+      "cena": 0,
+      "word": "o",
+      "start": 0.333,
+      "end": 0.41300000000000003,
+      "destaque": false
+    },
+    {
+      "bloco": 0,
+      "cena": 0,
+      "word": "Luffy",
+      "start": 0.387,
+      "end": 0.713,
+      "destaque": true
+    },
+    {
+      "bloco": 0,
+      "cena": 0,
+      "word": "tentasse",
+      "start": 0.713,
+      "end": 1.115,
+      "destaque": false
+    },
+    {
+      "bloco": 0,
+      "cena": 0,
+      "word": "apartar",
+      "start": 1.115,
+      "end": 1.507,
+      "destaque": false
+    },
+    {
+      "bloco": 0,
+      "cena": 0,
+      "word": "uma",
+      "start": 1.507,
+      "end": 1.659,
+      "destaque": false
+    },
+    {
+      "bloco": 0,
+      "cena": 0,
+      "word": "briga",
+      "start": 1.659,
+      "end": 1.941,
+      "destaque": true
+    },
+    {
+      "bloco": 0,
+      "cena": 0,
+      "word": "gigante",
+      "start": 1.941,
+      "end": 2.398,
+      "destaque": false
+    },
+    {
+      "bloco": 0,
+      "cena": 0,
+      "word": "no",
+      "start": 2.398,
+      "end": 2.485,
+      "destaque": false
+    },
+    {
+      "bloco": 0,
+      "cena": 0,
+      "word": "meio",
+      "start": 2.485,
+      "end": 2.713,
+      "destaque": false
+    },
+    {
+      "bloco": 0,
+      "cena": 0,
+      "word": "da",
+      "start": 2.713,
+      "end": 2.822,
+      "destaque": false
+    },
+    {
+      "bloco": 0,
+      "cena": 0,
+      "word": "rua",
+      "start": 2.822,
+      "end": 3.912,
+      "destaque": true
+    },
+    {
+      "bloco": 1,
+      "cena": 1,
+      "word": "A",
+      "start": 4.005,
+      "end": 4.125,
+      "destaque": false
+    },
+    {
+      "bloco": 1,
+      "cena": 1,
+      "word": "poeira",
+      "start": 4.125,
+      "end": 4.484,
+      "destaque": true
+    },
+    {
+      "bloco": 1,
+      "cena": 1,
+      "word": "sobe",
+      "start": 4.484,
+      "end": 4.821,
+      "destaque": false
+    },
+    {
+      "bloco": 1,
+      "cena": 1,
+      "word": "com",
+      "start": 4.821,
+      "end": 5.016,
+      "destaque": false
+    },
+    {
+      "bloco": 1,
+      "cena": 1,
+      "word": "tudo",
+      "start": 5.016,
+      "end": 5.234,
+      "destaque": false
+    },
+    {
+      "bloco": 1,
+      "cena": 1,
+      "word": "voando",
+      "start": 5.234,
+      "end": 5.592,
+      "destaque": true
+    },
+    {
+      "bloco": 1,
+      "cena": 1,
+      "word": "para",
+      "start": 5.592,
+      "end": 5.755,
+      "destaque": false
+    },
+    {
+      "bloco": 1,
+      "cena": 1,
+      "word": "o",
+      "start": 5.755,
+      "end": 5.835,
+      "destaque": false
+    },
+    {
+      "bloco": 1,
+      "cena": 1,
+      "word": "alto",
+      "start": 5.821,
+      "end": 6.071,
+      "destaque": false
+    },
+    {
+      "bloco": 1,
+      "cena": 1,
+      "word": "enquanto",
+      "start": 6.071,
+      "end": 6.353,
+      "destaque": false
+    },
+    {
+      "bloco": 1,
+      "cena": 1,
+      "word": "o",
+      "start": 6.353,
+      "end": 6.433,
+      "destaque": false
+    },
+    {
+      "bloco": 1,
+      "cena": 1,
+      "word": "Zoro",
+      "start": 6.397,
+      "end": 6.712,
+      "destaque": true
+    },
+    {
+      "bloco": 1,
+      "cena": 1,
+      "word": "e",
+      "start": 6.712,
+      "end": 6.792,
+      "destaque": false
+    },
+    {
+      "bloco": 1,
+      "cena": 1,
+      "word": "o",
+      "start": 6.777,
+      "end": 6.857,
+      "destaque": false
+    },
+    {
+      "bloco": 1,
+      "cena": 1,
+      "word": "rival",
+      "start": 6.832,
+      "end": 7.158,
+      "destaque": false
+    },
+    {
+      "bloco": 1,
+      "cena": 1,
+      "word": "rolam",
+      "start": 7.158,
+      "end": 7.429,
+      "destaque": false
+    },
+    {
+      "bloco": 1,
+      "cena": 1,
+      "word": "no",
+      "start": 7.429,
+      "end": 7.527,
+      "destaque": false
+    },
+    {
+      "bloco": 1,
+      "cena": 1,
+      "word": "chão",
+      "start": 7.527,
+      "end": 8.592,
+      "destaque": false
+    },
+    {
+      "bloco": 2,
+      "cena": 2,
+      "word": "portanto",
+      "start": 8.685,
+      "end": 9.185,
+      "destaque": false
+    },
+    {
+      "bloco": 2,
+      "cena": 2,
+      "word": "o",
+      "start": 9.185,
+      "end": 9.265,
+      "destaque": false
+    },
+    {
+      "bloco": 2,
+      "cena": 2,
+      "word": "Luffy",
+      "start": 9.218,
+      "end": 9.522,
+      "destaque": false
+    },
+    {
+      "bloco": 2,
+      "cena": 2,
+      "word": "entra",
+      "start": 9.522,
+      "end": 9.718,
+      "destaque": false
+    },
+    {
+      "bloco": 2,
+      "cena": 2,
+      "word": "correndo",
+      "start": 9.718,
+      "end": 10.12,
+      "destaque": true
+    },
+    {
+      "bloco": 2,
+      "cena": 2,
+      "word": "no",
+      "start": 10.12,
+      "end": 10.207,
+      "destaque": false
+    },
+    {
+      "bloco": 2,
+      "cena": 2,
+      "word": "meio",
+      "start": 10.207,
+      "end": 10.435,
+      "destaque": false
+    },
+    {
+      "bloco": 2,
+      "cena": 2,
+      "word": "da",
+      "start": 10.435,
+      "end": 10.544,
+      "destaque": false
+    },
+    {
+      "bloco": 2,
+      "cena": 2,
+      "word": "fumaça",
+      "start": 10.544,
+      "end": 10.946,
+      "destaque": true
+    },
+    {
+      "bloco": 2,
+      "cena": 2,
+      "word": "gritando",
+      "start": 10.946,
+      "end": 11.305,
+      "destaque": false
+    },
+    {
+      "bloco": 2,
+      "cena": 2,
+      "word": "para",
+      "start": 11.305,
+      "end": 11.512,
+      "destaque": false
+    },
+    {
+      "bloco": 2,
+      "cena": 2,
+      "word": "todo",
+      "start": 11.512,
+      "end": 11.783,
+      "destaque": false
+    },
+    {
+      "bloco": 2,
+      "cena": 2,
+      "word": "mundo",
+      "start": 11.783,
+      "end": 12.033,
+      "destaque": false
+    },
+    {
+      "bloco": 2,
+      "cena": 2,
+      "word": "parar",
+      "start": 12.033,
+      "end": 13.08,
+      "destaque": true
+    },
+    {
+      "bloco": 3,
+      "cena": 3,
+      "word": "mas",
+      "start": 13.173,
+      "end": 13.456,
+      "destaque": false
+    },
+    {
+      "bloco": 3,
+      "cena": 3,
+      "word": "sem",
+      "start": 13.456,
+      "end": 13.597,
+      "destaque": false
+    },
+    {
+      "bloco": 3,
+      "cena": 3,
+      "word": "querer",
+      "start": 13.597,
+      "end": 13.869,
+      "destaque": false
+    },
+    {
+      "bloco": 3,
+      "cena": 3,
+      "word": "ele",
+      "start": 13.869,
+      "end": 14.0,
+      "destaque": false
+    },
+    {
+      "bloco": 3,
+      "cena": 3,
+      "word": "leva",
+      "start": 14.0,
+      "end": 14.228,
+      "destaque": false
+    },
+    {
+      "bloco": 3,
+      "cena": 3,
+      "word": "um",
+      "start": 14.228,
+      "end": 14.308,
+      "destaque": false
+    },
+    {
+      "bloco": 3,
+      "cena": 3,
+      "word": "murro",
+      "start": 14.293,
+      "end": 14.521,
+      "destaque": true
+    },
+    {
+      "bloco": 3,
+      "cena": 3,
+      "word": "direto",
+      "start": 14.521,
+      "end": 14.891,
+      "destaque": false
+    },
+    {
+      "bloco": 3,
+      "cena": 3,
+      "word": "no",
+      "start": 14.891,
+      "end": 14.989,
+      "destaque": false
+    },
+    {
+      "bloco": 3,
+      "cena": 3,
+      "word": "queixo",
+      "start": 14.989,
+      "end": 15.304,
+      "destaque": false
+    },
+    {
+      "bloco": 3,
+      "cena": 3,
+      "word": "que",
+      "start": 15.304,
+      "end": 15.384,
+      "destaque": false
+    },
+    {
+      "bloco": 3,
+      "cena": 3,
+      "word": "estica",
+      "start": 15.369,
+      "end": 15.673,
+      "destaque": false
+    },
+    {
+      "bloco": 3,
+      "cena": 3,
+      "word": "a",
+      "start": 15.673,
+      "end": 15.753,
+      "destaque": false
+    },
+    {
+      "bloco": 3,
+      "cena": 3,
+      "word": "cabeça",
+      "start": 15.706,
+      "end": 16.141,
+      "destaque": true
+    },
+    {
+      "bloco": 3,
+      "cena": 3,
+      "word": "dele",
+      "start": 16.141,
+      "end": 16.369,
+      "destaque": false
+    },
+    {
+      "bloco": 3,
+      "cena": 3,
+      "word": "igual",
+      "start": 16.369,
+      "end": 16.576,
+      "destaque": false
+    },
+    {
+      "bloco": 3,
+      "cena": 3,
+      "word": "borracha",
+      "start": 16.576,
+      "end": 17.856,
+      "destaque": true
+    },
+    {
+      "bloco": 4,
+      "cena": 4,
+      "word": "e",
+      "start": 17.949,
+      "end": 18.047,
+      "destaque": false
+    },
+    {
+      "bloco": 4,
+      "cena": 4,
+      "word": "no",
+      "start": 18.047,
+      "end": 18.156,
+      "destaque": false
+    },
+    {
+      "bloco": 4,
+      "cena": 4,
+      "word": "final",
+      "start": 18.156,
+      "end": 18.493,
+      "destaque": false
+    },
+    {
+      "bloco": 4,
+      "cena": 4,
+      "word": "os",
+      "start": 18.493,
+      "end": 18.634,
+      "destaque": false
+    },
+    {
+      "bloco": 4,
+      "cena": 4,
+      "word": "dois",
+      "start": 18.634,
+      "end": 18.895,
+      "destaque": false
+    },
+    {
+      "bloco": 4,
+      "cena": 4,
+      "word": "param",
+      "start": 18.895,
+      "end": 19.091,
+      "destaque": false
+    },
+    {
+      "bloco": 4,
+      "cena": 4,
+      "word": "de",
+      "start": 19.091,
+      "end": 19.171,
+      "destaque": false
+    },
+    {
+      "bloco": 4,
+      "cena": 4,
+      "word": "brigar",
+      "start": 19.167,
+      "end": 19.515,
+      "destaque": false
+    },
+    {
+      "bloco": 4,
+      "cena": 4,
+      "word": "só",
+      "start": 19.515,
+      "end": 19.678,
+      "destaque": false
+    },
+    {
+      "bloco": 4,
+      "cena": 4,
+      "word": "para",
+      "start": 19.678,
+      "end": 19.884,
+      "destaque": false
+    },
+    {
+      "bloco": 4,
+      "cena": 4,
+      "word": "rir",
+      "start": 19.884,
+      "end": 20.08,
+      "destaque": true
+    },
+    {
+      "bloco": 4,
+      "cena": 4,
+      "word": "da",
+      "start": 20.08,
+      "end": 20.21,
+      "destaque": false
+    },
+    {
+      "bloco": 4,
+      "cena": 4,
+      "word": "cara",
+      "start": 20.21,
+      "end": 20.417,
+      "destaque": false
+    },
+    {
+      "bloco": 4,
+      "cena": 4,
+      "word": "do",
+      "start": 20.417,
+      "end": 20.526,
+      "destaque": false
+    },
+    {
+      "bloco": 4,
+      "cena": 4,
+      "word": "capitão",
+      "start": 20.526,
+      "end": 21.243,
+      "destaque": true
+    },
+    {
+      "bloco": 4,
+      "cena": 4,
+      "word": "comenta",
+      "start": 21.243,
+      "end": 21.678,
+      "destaque": false
+    },
+    {
+      "bloco": 4,
+      "cena": 4,
+      "word": "BORRACHA",
+      "start": 21.678,
+      "end": 22.178,
+      "destaque": true
+    },
+    {
+      "bloco": 4,
+      "cena": 4,
+      "word": "pra",
+      "start": 22.178,
+      "end": 22.363,
+      "destaque": false
+    },
+    {
+      "bloco": 4,
+      "cena": 4,
+      "word": "parte",
+      "start": 22.363,
+      "end": 22.678,
+      "destaque": false
+    },
+    {
+      "bloco": 4,
+      "cena": 4,
+      "word": "dois",
+      "start": 22.678,
+      "end": 23.856,
+      "destaque": false
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+AUDITORIA DE RETENCAO (ep04)
+- Duracao: 20.47s (614 frames @ 30fps)
+- Quadros parados: 39.3% (Meta: <30%) -> REPROVADO
+- Trocas visuais (>30% tela) / 10s: 2.9 (Meta: ~12-13)

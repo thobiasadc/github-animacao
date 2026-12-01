@@ -2,6 +2,84 @@
   const canvas = document.getElementById('c');
   const ctx = canvas.getContext('2d');
   const cacheImagens = {};
+  const cacheRive = {};
+
+  // Gerenciador de personagens com esqueleto Rive (.riv) sincronizado quadro a quadro
+  function obterRiveAtor(nomeArquivo) {
+    if (!nomeArquivo || typeof window.rive === 'undefined') return null;
+    if (cacheRive[nomeArquivo]) return cacheRive[nomeArquivo];
+
+    const off = document.createElement('canvas');
+    off.width = 512;
+    off.height = 512;
+
+    const registro = {
+      canvas: off,
+      pronto: false,
+      falhou: false,
+      instancia: null,
+      inputs: {},
+      ultimoT: 0
+    };
+    cacheRive[nomeArquivo] = registro;
+
+    try {
+      const r = new window.rive.Rive({
+        src: `../../assets/${nomeArquivo}`,
+        canvas: off,
+        autoplay: false,
+        stateMachines: 'State Machine 1',
+        onLoad: () => {
+          r.resizeDrawingSurfaceToCanvas();
+          const listaInputs = r.stateMachineInputs('State Machine 1') || [];
+          listaInputs.forEach(inp => { registro.inputs[inp.name] = inp; });
+          registro.pronto = true;
+          r.advance(0.001);
+          r.drawFrame();
+        },
+        onLoadError: () => {
+          registro.falhou = true;
+        }
+      });
+      registro.instancia = r;
+    } catch (e) {
+      registro.falhou = true;
+    }
+    return registro;
+  }
+
+  function atualizarEDesenharRive(reg, opts) {
+    const { x, y, esc, dir, sx, sy, acao, personagemFalando, borracha, t } = opts;
+    const r = reg.instancia;
+    const inp = reg.inputs;
+
+    // Sincroniza parametros da State Machine com o roteiro.json
+    if (inp.correndo) inp.correndo.value = (acao === 'correndo' || acao === 'andando');
+    if (inp.pulando)  inp.pulando.value  = acao.includes('pulando');
+    if (inp.falando)  inp.falando.value  = Boolean(personagemFalando);
+    if (inp.borracha && (borracha || acao === 'bofetada' || acao === 'queda')) {
+      if (typeof inp.borracha.fire === 'function') inp.borracha.fire();
+      else inp.borracha.value = true;
+    }
+
+    // Avanca o esqueleto de forma deterministica (funciona tanto no play quanto arrastando a barra)
+    let dt = t - reg.ultimoT;
+    if (dt < 0 || dt > 0.5) {
+      r.reset({ stateMachines: 'State Machine 1', autoplay: false });
+      dt = Math.min(t, 0.016);
+    }
+    if (dt > 0) {
+      r.advance(dt);
+      reg.ultimoT = t;
+    }
+    r.drawFrame();
+
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(esc * dir * sx, esc * sy);
+    ctx.drawImage(reg.canvas, -190, -220, 380, 410);
+    ctx.restore();
+  }
 
   const ELENCO_PADRAO = {
   "luffy":   { "nome": "Luffy",   "escalaBase": 1.00, "pele": "#f6c28b", "cabeca": "#f6c28b", "camisa": "#dc2626", "calca": "#2563eb", "cabelo": "#111827", "acessorio": "chapeu_palha", "estiloRoupa": "regata_botoes", "detalheRosto": "cicatriz_luffy", "cicatrizPeito": true },
@@ -914,7 +992,7 @@
       slider.type = 'range'; slider.min = 0; slider.max = 1000; slider.value = 0;
       slider.style.cssText = 'width:130px;accent-color:#facc15;cursor:pointer;';
       const btnReload = document.createElement('button');
-      btnReload.textContent = 'â†»';
+      btnReload.textContent = 'Ã¢â€ Â»';
       btnReload.title = 'Recarregar roteiro';
       btnReload.style.cssText = 'background:#334155;color:#fff;padding:4px 9px;';
       btnReload.onclick = () => location.reload();
