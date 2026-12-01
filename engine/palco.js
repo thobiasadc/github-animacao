@@ -30,7 +30,24 @@
       return;
     }
 
-    if (tipo === 'sala' || tipo === 'cozinha') {
+    if (tipo === 'floresta') {
+      const g = ctx.createLinearGradient(0, 0, 0, H);
+      g.addColorStop(0, '#020617'); g.addColorStop(0.65, '#0f172a'); g.addColorStop(1, '#064e3b');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+      // Lua cheia ao fundo
+      ctx.fillStyle = '#fef08a';
+      ctx.beginPath(); ctx.arc(W * 0.78, H * 0.16, 42, 0, Math.PI * 2); ctx.fill();
+      // Pinheiros em parallax
+      for (let i = 0; i < 6; i++) {
+        const tx = ((i * 155 - scrollX * 0.45) % (W + 160) + (W + 160)) % (W + 160) - 80;
+        ctx.fillStyle = '#3f2e21'; ctx.fillRect(tx - 12, H * 0.48, 24, H * 0.26);
+        ctx.fillStyle = i % 2 === 0 ? '#065f46' : '#047857';
+        ctx.beginPath(); ctx.moveTo(tx, H * 0.24); ctx.lineTo(tx - 65, H * 0.52); ctx.lineTo(tx + 65, H * 0.52); ctx.closePath(); ctx.fill();
+        ctx.beginPath(); ctx.moveTo(tx, H * 0.34); ctx.lineTo(tx - 78, H * 0.62); ctx.lineTo(tx + 78, H * 0.62); ctx.closePath(); ctx.fill();
+      }
+      ctx.fillStyle = '#064e3b'; ctx.fillRect(0, H * 0.72, W, H * 0.05);
+      ctx.fillStyle = '#1e293b'; ctx.fillRect(0, H * 0.77, W, H * 0.23);
+    } else if (tipo === 'sala' || tipo === 'cozinha') {
       const g = ctx.createLinearGradient(0, 0, 0, H);
       g.addColorStop(0, tipo === 'sala' ? '#1e293b' : '#fef3c7');
       g.addColorStop(1, tipo === 'sala' ? '#0f172a' : '#fde68a');
@@ -106,7 +123,10 @@
     const andando = acao === 'correndo' ? 1.4 : (acao === 'andando' ? 0.9 : 0);
     const passo = acao === 'pulando' ? 0.6 : Math.sin(t * 15) * andando * 0.55;
     const paleta = {
-      bento: { camisa: '#facc15', calca: '#1d4ed8', cabelo: '#2563eb' },
+      bento:   { camisa: '#facc15', calca: '#1d4ed8', cabelo: '#2563eb' },
+      crianca: { camisa: '#38bdf8', calca: '#1e3a8a', cabelo: '#78350f' },
+      lobo:    { camisa: '#475569', calca: '#334155', cabelo: '#64748b', pele: '#94a3b8' },
+      cacador: { camisa: '#991b1b', calca: '#1c1917', cabelo: '#451a03' },
       mae:   { camisa: '#ec4899', calca: '#1e3a8a', cabelo: '#451a03' },
       avo:   { camisa: '#c084fc', calca: '#581c87', cabelo: '#e2e8f0' },
       rival: { camisa: '#ef4444', calca: '#7f1d1d', cabelo: '#dc2626' }
@@ -123,12 +143,16 @@
     // Tronco e Cabeca
     ctx.fillStyle = paleta.camisa;
     ctx.beginPath(); ctx.roundRect(-54, 28, 108, 102, 14); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = '#fde047';
+    ctx.fillStyle = paleta.pele || '#fde047';
     ctx.beginPath(); ctx.roundRect(-66, -106, 132, 130, 18); ctx.fill(); ctx.stroke();
 
     // Acessorio de cabeca
     ctx.fillStyle = paleta.cabelo;
-    if (tipo === 'mae' || tipo === 'avo') {
+    if (tipo === 'lobo') {
+      // Orelhas pontudas de lobo
+      ctx.beginPath(); ctx.moveTo(-58, -102); ctx.lineTo(-42, -148); ctx.lineTo(-16, -106); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(16, -106); ctx.lineTo(42, -148); ctx.lineTo(58, -102); ctx.closePath(); ctx.fill(); ctx.stroke();
+    } else if (tipo === 'mae' || tipo === 'avo') {
       ctx.beginPath(); ctx.arc(-14, -124, 34, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       ctx.beginPath(); ctx.roundRect(-70, -112, 140, 34, 14); ctx.fill(); ctx.stroke();
     } else if (tipo === 'bento') {
@@ -197,7 +221,7 @@
     ctx.fillStyle = '#facc15';
     ctx.font = `900 ${Math.round(W * 0.035)}px system-ui, sans-serif`;
     ctx.textAlign = 'right';
-    ctx.fillText(`FASE ${hud.fase || 1}  â€¢  $${moedas}`, W * 0.90, H * 0.090);
+    ctx.fillText(`FASE ${hud.fase || 1}  Ã¢â‚¬Â¢  $${moedas}`, W * 0.90, H * 0.090);
 
     if (hud.botao) {
       ctx.translate(W * 0.80, H * 0.63);

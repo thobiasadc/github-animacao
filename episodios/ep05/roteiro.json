@@ -1,0 +1,64 @@
+{
+  "voz": "pt-BR-AntonioNeural",
+  "rate": "+15%",
+  "blocos": [
+    {
+      "fala": "E se uma criança perdida na floresta fosse encontrada por uma alcateia de lobos?",
+      "destaques": ["CRIANÇA", "FLORESTA", "LOBOS"],
+      "cenario": "floresta",
+      "camera": "close_depois_acao",
+      "ator": "crianca",
+      "acao": "parado",
+      "expressao": "choque"
+    },
+    {
+      "fala": "Na primeira noite ele treme de frio no escuro, mas o lobo alfa se aproxima devagar sem atacar,",
+      "destaques": ["NOITE", "ALFA", "ATACAR"],
+      "cenario": "floresta",
+      "camera": "acao_depois_close",
+      "ator": "crianca",
+      "rival": "lobo",
+      "acao": "parado",
+      "expressao": "choque"
+    },
+    {
+      "fala": "portanto a alcateia inteira decide proteger o garoto e ensinar ele a correr pelos troncos,",
+      "destaques": ["PROTEGER", "CORRER"],
+      "cenario": "floresta",
+      "camera": "acao_depois_close",
+      "ator": "crianca",
+      "rival": "lobo",
+      "acao": "correndo",
+      "expressao": "normal"
+    },
+    {
+      "fala": "mas meses depois um caçador invade a mata e tenta capturar o lobo líder na armadilha,",
+      "destaques": ["CAÇADOR", "CAPTURAR", "ARMADILHA"],
+      "cenario": "floresta",
+      "camera": "close_depois_acao",
+      "ator": "cacador",
+      "rival": "lobo",
+      "acao": "andando",
+      "expressao": "bravo"
+    },
+    {
+      "fala": "portanto o garoto salta na frente com os lobos ao seu lado e espanta o invasor para longe,",
+      "destaques": ["SALTA", "ESPANTA"],
+      "cenario": "floresta",
+      "camera": "acao_depois_close",
+      "ator": "crianca",
+      "rival": "lobo",
+      "acao": "pulando",
+      "expressao": "bravo"
+    },
+    {
+      "fala": "e hoje ele virou o guardião daquela floresta inteira, comenta LOBO para liberar a parte dois!",
+      "destaques": ["GUARDIÃO", "LOBO", "DOIS"],
+      "cenario": "floresta",
+      "camera": "close",
+      "ator": "crianca",
+      "acao": "parado",
+      "expressao": "normal"
+    }
+  ]
+}
