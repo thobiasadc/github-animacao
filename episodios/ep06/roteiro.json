@@ -1,0 +1,71 @@
+{
+  "voz": "pt-BR-AntonioNeural",
+  "rate": "+15%",
+  "blocos": [
+    {
+      "fala": "E se o Luffy estivesse na última fase do videogame quando a mãe dele chegasse em casa?",
+      "destaques": ["LUFFY", "VIDEOGAME", "MÃE"],
+      "cenario": "sala",
+      "camera": "close_depois_acao",
+      "ator": "luffy",
+      "acao": "parado",
+      "expressao": "bravo"
+    },
+    {
+      "fala": "Ele estica os dedos no controle tentando acertar o salto impossível antes do tempo acabar,",
+      "destaques": ["CONTROLE", "IMPOSSÍVEL"],
+      "cenario": "jogo_dia",
+      "camera": "acao_depois_close",
+      "ator": "luffy",
+      "acao": "parado_depois_pulando",
+      "expressao": "bravo",
+      "hud": { "fase": 98, "vida": 0.35 }
+    },
+    {
+      "fala": "portanto o boneco dele dispara pela ponte de lava desviando do chefe final com um fio de vida,",
+      "destaques": ["DISPARA", "LAVA", "CHEFE"],
+      "cenario": "lava",
+      "camera": "acao_depois_close",
+      "ator": "luffy",
+      "rival": "rival",
+      "acao": "correndo",
+      "acao_rival": "correndo",
+      "expressao_rival": "bravo",
+      "expressao": "normal",
+      "hud": { "fase": 99, "vida": 0.12 }
+    },
+    {
+      "fala": "mas bem na hora do golpe final a porta abre e a mãe entra dando o maior carão nele,",
+      "destaques": ["PORTA", "MÃE", "CARÃO"],
+      "cenario": "sala",
+      "camera": "close_depois_acao",
+      "ator": "mae",
+      "rival": "luffy",
+      "acao": "parado",
+      "acao_rival": "parado",
+      "expressao": "bravo",
+      "expressao_rival": "choque"
+    },
+    {
+      "fala": "portanto ela desliga a televisão na tomada e manda o rei dos piratas direto para a pia da cozinha,",
+      "destaques": ["TOMADA", "PIRATAS", "COZINHA"],
+      "cenario": "cozinha",
+      "camera": "acao_depois_close",
+      "ator": "mae",
+      "rival": "luffy",
+      "acao": "parado",
+      "acao_rival": "parado",
+      "expressao": "bravo",
+      "expressao_rival": "choque"
+    },
+    {
+      "fala": "e nem a borracha salvou ele dessa vez, comenta LUFFY para liberar a parte dois!",
+      "destaques": ["BORRACHA", "LUFFY", "DOIS"],
+      "cenario": "cozinha",
+      "camera": "close",
+      "ator": "luffy",
+      "acao": "parado",
+      "expressao": "choque"
+    }
+  ]
+}
