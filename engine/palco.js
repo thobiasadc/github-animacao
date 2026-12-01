@@ -4,24 +4,24 @@
   const cacheImagens = {};
 
   const ELENCO_PADRAO = {
-  "luffy":   { "nome": "Luffy",   "escalaBase": 1.00, "pele": "#f6c28b", "cabeca": "#f6c28b", "camisa": "#dc2626", "calca": "#2563eb", "cabelo": "#111827", "acessorio": "chapeu_palha", "estiloRoupa": "regata_botoes", "detalheRosto": "cicatriz_luffy" },
-  "zoro":    { "nome": "Zoro",    "escalaBase": 1.04, "pele": "#f6c28b", "cabeca": "#f6c28b", "camisa": "#15803d", "calca": "#14532d", "cabelo": "#22c55e", "acessorio": "cabelo_espetado", "detalheRosto": "cicatriz_zoro" },
-  "chopper": { "nome": "Chopper", "escalaBase": 0.76, "pele": "#d97706", "cabeca": "#d97706", "camisa": "#f472b6", "calca": "#92400e", "cabelo": "#ec4899", "acessorio": "cartola_rena", "detalheRosto": "nariz_azul" },
-  "naruto":  { "nome": "Naruto",  "escalaBase": 1.00, "pele": "#f6c28b", "cabeca": "#f6c28b", "camisa": "#f97316", "calca": "#ea580c", "cabelo": "#facc15", "acessorio": "bandana_loira", "detalheRosto": "bigodes_raposa" },
-  "sasuke":  { "nome": "Sasuke",  "escalaBase": 1.00, "pele": "#fde6d8", "cabeca": "#fde6d8", "camisa": "#1e3a8a", "calca": "#e2e8f0", "cabelo": "#0f172a", "acessorio": "cabelo_sasuke" },
-  "goku":    { "nome": "Goku",    "escalaBase": 1.05, "pele": "#f6c28b", "cabeca": "#f6c28b", "camisa": "#ea580c", "calca": "#ea580c", "cabelo": "#0f172a", "acessorio": "cabelo_goku" },
-  "vegeta":  { "nome": "Vegeta",  "escalaBase": 0.97, "pele": "#f6c28b", "cabeca": "#f6c28b", "camisa": "#1d4ed8", "calca": "#1e3a8a", "cabelo": "#0f172a", "acessorio": "cabelo_vegeta" },
+  "luffy":   { "nome": "Luffy",   "escalaBase": 1.00, "pele": "#f6c28b", "cabeca": "#f6c28b", "camisa": "#dc2626", "calca": "#2563eb", "cabelo": "#111827", "acessorio": "chapeu_palha", "estiloRoupa": "regata_botoes", "detalheRosto": "cicatriz_luffy", "cicatrizPeito": true },
+  "zoro":    { "nome": "Zoro",    "escalaBase": 1.04, "pele": "#f6c28b", "cabeca": "#f6c28b", "camisa": "#15803d", "calca": "#14532d", "cabelo": "#22c55e", "acessorio": "cabelo_espetado", "estiloRoupa": "zoro_haramaki", "detalheRosto": "cicatriz_zoro" },
+  "chopper": { "nome": "Chopper", "escalaBase": 0.78, "pele": "#d97706", "cabeca": "#d97706", "camisa": "#f472b6", "calca": "#92400e", "cabelo": "#ec4899", "acessorio": "cartola_rena", "estiloRoupa": "mochila_azul", "detalheRosto": "nariz_azul" },
+  "naruto":  { "nome": "Naruto",  "escalaBase": 1.00, "pele": "#f6c28b", "cabeca": "#f6c28b", "camisa": "#f97316", "calca": "#ea580c", "cabelo": "#facc15", "acessorio": "bandana_loira", "estiloRoupa": "jaqueta_ninja", "detalheRosto": "bigodes_raposa" },
+  "sasuke":  { "nome": "Sasuke",  "escalaBase": 1.00, "pele": "#fde6d8", "cabeca": "#fde6d8", "camisa": "#1e3a8a", "calca": "#e2e8f0", "cabelo": "#0f172a", "acessorio": "cabelo_sasuke", "estiloRoupa": "faixa_roxa" },
+  "goku":    { "nome": "Goku",    "escalaBase": 1.05, "pele": "#f6c28b", "cabeca": "#f6c28b", "camisa": "#ea580c", "calca": "#ea580c", "cabelo": "#0f172a", "acessorio": "cabelo_goku", "estiloRoupa": "kimono_azul" },
+  "vegeta":  { "nome": "Vegeta",  "escalaBase": 0.97, "pele": "#f6c28b", "cabeca": "#f6c28b", "camisa": "#1d4ed8", "calca": "#1e3a8a", "cabelo": "#0f172a", "acessorio": "cabelo_vegeta", "estiloRoupa": "armadura_saiyajin" },
   "tanjiro": { "nome": "Tanjiro", "escalaBase": 0.98, "pele": "#f6c28b", "cabeca": "#f6c28b", "camisa": "#10b981", "calca": "#0f172a", "cabelo": "#7f1d1d", "acessorio": "cabelo_espetado", "detalheRosto": "marca_testa", "padraoRoupa": "quadriculado" },
   "nezuko":  { "nome": "Nezuko",  "escalaBase": 0.88, "pele": "#fde6d8", "cabeca": "#fde6d8", "camisa": "#f472b6", "calca": "#3f2e21", "cabelo": "#0f172a", "acessorio": "cabelo_longo", "detalheRosto": "bambu" },
   "gojo":    { "nome": "Gojo",    "escalaBase": 1.08, "pele": "#fde6d8", "cabeca": "#fde6d8", "camisa": "#1e293b", "calca": "#0f172a", "cabelo": "#f8fafc", "acessorio": "cabelo_gojo", "detalheRosto": "venda_preta" },
-  "saitama": { "nome": "Saitama", "escalaBase": 1.03, "pele": "#f6c28b", "cabeca": "#f6c28b", "camisa": "#facc15", "calca": "#facc15", "cabelo": "#f8fafc", "acessorio": "careca_capa" },
-  "deku":    { "nome": "Deku",    "escalaBase": 0.96, "pele": "#f6c28b", "cabeca": "#f6c28b", "camisa": "#065f46", "calca": "#064e3b", "cabelo": "#15803d", "acessorio": "cabelo_espetado", "detalheRosto": "sardas" },
+  "saitama": { "nome": "Saitama", "escalaBase": 1.03, "pele": "#f6c28b", "cabeca": "#f6c28b", "camisa": "#facc15", "calca": "#facc15", "cabelo": "#f8fafc", "acessorio": "careca_capa", "estiloRoupa": "cinto_heroi" },
+  "deku":    { "nome": "Deku",    "escalaBase": 0.96, "pele": "#f6c28b", "cabeca": "#f6c28b", "camisa": "#065f46", "calca": "#064e3b", "cabelo": "#15803d", "acessorio": "cabelo_espetado", "estiloRoupa": "cinto_heroi", "detalheRosto": "sardas" },
   "mae":     { "nome": "Mae",     "escalaBase": 1.04, "pele": "#f6c28b", "cabeca": "#f6c28b", "camisa": "#14b8a6", "calca": "#4c1d95", "cabelo": "#78350f", "acessorio": "coque_oculos" },
   "avo":     { "nome": "Avo",     "escalaBase": 0.98, "pele": "#f6c28b", "cabeca": "#f6c28b", "camisa": "#c084fc", "calca": "#581c87", "cabelo": "#e2e8f0", "acessorio": "coque_oculos" },
   "lobo":    { "nome": "Lobo",    "escalaBase": 1.05, "pele": "#94a3b8", "cabeca": "#94a3b8", "camisa": "#475569", "calca": "#334155", "cabelo": "#64748b", "acessorio": "orelhas_lobo", "olhoBrilho": "#facc15" },
   "cacador": { "nome": "Cacador", "escalaBase": 1.12, "pele": "#fdba74", "cabeca": "#fdba74", "camisa": "#991b1b", "calca": "#1c1917", "cabelo": "#451a03", "acessorio": "chapeu" },
-  "rival":   { "nome": "Zoro",    "escalaBase": 1.04, "pele": "#f6c28b", "cabeca": "#f6c28b", "camisa": "#15803d", "calca": "#14532d", "cabelo": "#22c55e", "acessorio": "cabelo_espetado", "detalheRosto": "cicatriz_zoro" },
-  "bento":   { "nome": "Luffy",   "escalaBase": 1.00, "pele": "#f6c28b", "cabeca": "#f6c28b", "camisa": "#dc2626", "calca": "#2563eb", "cabelo": "#111827", "acessorio": "chapeu_palha", "estiloRoupa": "regata_botoes", "detalheRosto": "cicatriz_luffy" }
+  "rival":   { "nome": "Zoro",    "escalaBase": 1.04, "pele": "#f6c28b", "cabeca": "#f6c28b", "camisa": "#15803d", "calca": "#14532d", "cabelo": "#22c55e", "acessorio": "cabelo_espetado", "estiloRoupa": "zoro_haramaki", "detalheRosto": "cicatriz_zoro" },
+  "bento":   { "nome": "Luffy",   "escalaBase": 1.00, "pele": "#f6c28b", "cabeca": "#f6c28b", "camisa": "#dc2626", "calca": "#2563eb", "cabelo": "#111827", "acessorio": "chapeu_palha", "estiloRoupa": "regata_botoes", "detalheRosto": "cicatriz_luffy", "cicatrizPeito": true }
 };
   window.ELENCO = ELENCO_PADRAO;
 
@@ -37,27 +37,172 @@
 
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
 
+  function desenharNuvemFofa(x, y, s) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(s, s);
+    ctx.fillStyle = '#ffffff';
+    ctx.strokeStyle = '#1e293b';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.arc(-28, 8, 22, 0, Math.PI * 2);
+    ctx.arc(0, 0, 28, 0, Math.PI * 2);
+    ctx.arc(30, 8, 22, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath(); ctx.roundRect(-42, 4, 86, 24, 12); ctx.fill();
+    ctx.restore();
+  }
+
   function desenharCenario(W, H, tipo, scrollX, t) {
     const imgBg = carregarImagem(`${tipo}.png`);
     if (imgBg) { ctx.drawImage(imgBg, 0, 0, W, H); return; }
 
-    ctx.lineWidth = 3;
+    ctx.lineWidth = 3.2;
     ctx.strokeStyle = '#1e293b';
 
-    if (tipo === 'sala' || tipo === 'cozinha') {
+    if (tipo === 'porto' || tipo === 'jogo_dia') {
+      // Ceu vibrante com gradiente + sol suave + nuvens
+      const g = ctx.createLinearGradient(0, 0, 0, H * 0.65);
+      g.addColorStop(0, '#0ea5e9');
+      g.addColorStop(1, '#bae6fd');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, W, H);
+
+      // Sol com halo
+      ctx.fillStyle = 'rgba(254, 240, 138, 0.35)';
+      ctx.beginPath(); ctx.arc(W * 0.82, H * 0.14, 54, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#fef08a';
+      ctx.beginPath(); ctx.arc(W * 0.82, H * 0.14, 32, 0, Math.PI * 2); ctx.fill();
+
+      for (let c = 0; c < 3; c++) {
+        const cx = ((c * 240 - scrollX * 0.2) % (W + 220) + (W + 220)) % (W + 220) - 110;
+        desenharNuvemFofa(cx, H * (0.14 + (c % 2) * 0.08), 1.05);
+      }
+
+      // Ilha distante no horizonte
+      ctx.fillStyle = '#38bdf8';
+      ctx.beginPath();
+      ctx.moveTo(W * 0.05, H * 0.52);
+      ctx.quadraticCurveTo(W * 0.24, H * 0.38, W * 0.42, H * 0.52);
+      ctx.fill();
+
+      // Mar azul com ondas animadas
+      const mar = ctx.createLinearGradient(0, H * 0.50, 0, H * 0.72);
+      mar.addColorStop(0, '#0284c7');
+      mar.addColorStop(1, '#0369a1');
+      ctx.fillStyle = mar;
+      ctx.fillRect(0, H * 0.50, W, H * 0.22);
+
+      ctx.strokeStyle = 'rgba(255,255,255,0.45)';
+      ctx.lineWidth = 2.5;
+      for (let w = 0; w < 6; w++) {
+        const wx = ((w * 140 - scrollX * 0.6 + Math.sin(t * 2 + w) * 18) % (W + 120) + (W + 120)) % (W + 120) - 60;
+        const wy = H * (0.54 + (w % 3) * 0.05);
+        ctx.beginPath(); ctx.moveTo(wx, wy); ctx.lineTo(wx + 48, wy); ctx.stroke();
+      }
+
+      // Mastro e bandeira pirata ao fundo a direita
+      ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 3.2;
+      ctx.fillStyle = '#78350f';
+      ctx.fillRect(W * 0.84, H * 0.22, 14, H * 0.50); ctx.strokeRect(W * 0.84, H * 0.22, 14, H * 0.50);
+      // Vela branca enrolada + bandeira preta no topo
+      ctx.fillStyle = '#f8fafc';
+      ctx.beginPath(); ctx.roundRect(W * 0.74, H * 0.30, W * 0.22, 26, 10); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#0f172a';
+      ctx.beginPath(); ctx.roundRect(W * 0.85, H * 0.22, 46, 28, 4); ctx.fill();
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath(); ctx.arc(W * 0.85 + 23, H * 0.22 + 13, 6, 0, Math.PI * 2); ctx.fill();
+
+      // Pier de madeira detalhado (tabuas, estacas e corda)
+      ctx.fillStyle = '#b45309';
+      ctx.fillRect(0, H * 0.70, W, H * 0.30);
+      ctx.beginPath(); ctx.moveTo(0, H * 0.70); ctx.lineTo(W, H * 0.70); ctx.stroke();
+
+      // Tabuas do pier
+      ctx.fillStyle = '#d97706';
+      const stepT = 76;
+      for (let tx = -(scrollX % stepT); tx < W; tx += stepT) {
+        ctx.fillRect(tx + 3, H * 0.70, stepT - 6, 26);
+        ctx.strokeRect(tx + 3, H * 0.70, stepT - 6, 26);
+      }
+
+      // Estacas de amarracao + barril de madeira
+      [W * 0.10, W * 0.90].forEach(px => {
+        ctx.fillStyle = '#78350f';
+        ctx.beginPath(); ctx.roundRect(px - 14, H * 0.62, 28, 56, 6); ctx.fill(); ctx.stroke();
+      });
+      ctx.fillStyle = '#92400e';
+      ctx.beginPath(); ctx.roundRect(W * 0.08, H * 0.61, 46, 56, 10); ctx.fill(); ctx.stroke();
+      ctx.strokeStyle = '#334155'; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(W * 0.08, H * 0.64); ctx.lineTo(W * 0.08 + 46, H * 0.64); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(W * 0.08, H * 0.69); ctx.lineTo(W * 0.08 + 46, H * 0.69); ctx.stroke();
+
+    } else if (tipo === 'vila') {
+      // Praca de cidade anime colorida
+      const g = ctx.createLinearGradient(0, 0, 0, H * 0.72);
+      g.addColorStop(0, '#38bdf8'); g.addColorStop(1, '#e0f2fe');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+      desenharNuvemFofa(W * 0.25, H * 0.14, 1.0);
+      desenharNuvemFofa(W * 0.76, H * 0.19, 0.9);
+
+      // Casinhas coloridas ao fundo
+      const casas = [
+        { x: W * 0.04, w: W * 0.28, h: H * 0.30, parede: '#fef3c7', telhado: '#ef4444' },
+        { x: W * 0.36, w: W * 0.30, h: H * 0.36, parede: '#e0e7ff', telhado: '#2563eb' },
+        { x: W * 0.70, w: W * 0.26, h: H * 0.28, parede: '#dcfce7', telhado: '#d97706' }
+      ];
+      casas.forEach(cs => {
+        const yBase = H * 0.72;
+        ctx.fillStyle = cs.parede;
+        ctx.fillRect(cs.x, yBase - cs.h, cs.w, cs.h); ctx.strokeRect(cs.x, yBase - cs.h, cs.w, cs.h);
+        // Telhado triangular
+        ctx.fillStyle = cs.telhado;
+        ctx.beginPath();
+        ctx.moveTo(cs.x - 10, yBase - cs.h);
+        ctx.lineTo(cs.x + cs.w * 0.5, yBase - cs.h - 46);
+        ctx.lineTo(cs.x + cs.w + 10, yBase - cs.h);
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+        // Janela
+        ctx.fillStyle = '#bae6fd';
+        ctx.fillRect(cs.x + cs.w * 0.32, yBase - cs.h * 0.65, cs.w * 0.36, 36);
+        ctx.strokeRect(cs.x + cs.w * 0.32, yBase - cs.h * 0.65, cs.w * 0.36, 36);
+      });
+
+      // Calcada de pedra limpa
+      ctx.fillStyle = '#cbd5e1'; ctx.fillRect(0, H * 0.72, W, H * 0.28);
+      ctx.beginPath(); ctx.moveTo(0, H * 0.72); ctx.lineTo(W, H * 0.72); ctx.stroke();
+      ctx.fillStyle = '#94a3b8'; ctx.fillRect(0, H * 0.72, W, 18); ctx.strokeRect(0, H * 0.72, W, 18);
+
+    } else if (tipo === 'dojo') {
+      // Dojo japones tradicional
+      ctx.fillStyle = '#fef3c7'; ctx.fillRect(0, 0, W, H);
+      // Pilares de madeira
+      ctx.fillStyle = '#78350f';
+      ctx.fillRect(W * 0.04, 0, 32, H * 0.72); ctx.strokeRect(W * 0.04, 0, 32, H * 0.72);
+      ctx.fillRect(W * 0.90, 0, 32, H * 0.72); ctx.strokeRect(W * 0.90, 0, 32, H * 0.72);
+      // Portas shoji ao centro
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(W * 0.22, H * 0.18, W * 0.56, H * 0.54); ctx.strokeRect(W * 0.22, H * 0.18, W * 0.56, H * 0.54);
+      ctx.beginPath(); ctx.moveTo(W * 0.50, H * 0.18); ctx.lineTo(W * 0.50, H * 0.72); ctx.stroke();
+      // Piso tatame verde
+      ctx.fillStyle = '#84cc16'; ctx.fillRect(0, H * 0.72, W, H * 0.28);
+      ctx.beginPath(); ctx.moveTo(0, H * 0.72); ctx.lineTo(W, H * 0.72); ctx.stroke();
+
+    } else if (tipo === 'sala' || tipo === 'cozinha') {
       ctx.fillStyle = tipo === 'sala' ? '#6d5dfc' : '#fef3c7';
       ctx.fillRect(0, 0, W, H);
       ctx.fillStyle = tipo === 'sala' ? 'rgba(255,255,255,0.06)' : 'rgba(245,158,11,0.07)';
       const wListra = W / 8;
       for (let i = 0; i < 8; i += 2) ctx.fillRect(i * wListra, 0, wListra, H * 0.72);
 
-      // Prateleira minimalista
+      // Prateleira com trofeu
       ctx.fillStyle = '#92400e';
       ctx.beginPath(); ctx.roundRect(W * 0.08, H * 0.25, W * 0.30, 14, 5); ctx.fill(); ctx.stroke();
       ctx.fillStyle = '#facc15';
       ctx.beginPath(); ctx.roundRect(W * 0.22, H * 0.19, 30, 36, 5); ctx.fill(); ctx.stroke();
 
-      // Janela limpa
+      // Janela com nuvem
       ctx.fillStyle = '#bae6fd';
       ctx.beginPath(); ctx.roundRect(W * 0.58, H * 0.14, W * 0.32, H * 0.22, 8); ctx.fill(); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(W * 0.74, H * 0.14); ctx.lineTo(W * 0.74, H * 0.36); ctx.stroke();
@@ -66,9 +211,9 @@
       ctx.fillStyle = tipo === 'sala' ? '#a855f7' : '#cbd5e1';
       ctx.fillRect(0, H * 0.72, W, H * 0.28);
       ctx.beginPath(); ctx.moveTo(0, H * 0.72); ctx.lineTo(W, H * 0.72); ctx.stroke();
-
       ctx.fillStyle = tipo === 'sala' ? '#34d399' : '#38bdf8';
       ctx.beginPath(); ctx.ellipse(W * 0.5, H * 0.82, W * 0.40, H * 0.07, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
     } else if (tipo === 'lava' || tipo === 'torre') {
       const g = ctx.createLinearGradient(0, 0, 0, H);
       g.addColorStop(0, '#312e81'); g.addColorStop(0.65, '#991b1b'); g.addColorStop(1, '#f97316');
@@ -79,7 +224,9 @@
       ctx.fillRect(W * 0.58, H * 0.72, W * 0.42, H * 0.28);
       ctx.fillStyle = '#facc15';
       ctx.fillRect(W * 0.58, H * 0.72, W * 0.42, 12);
-    } else if (tipo === 'floresta') {
+
+    } else {
+      // Floresta noturna
       const g = ctx.createLinearGradient(0, 0, 0, H);
       g.addColorStop(0, '#090d16'); g.addColorStop(0.65, '#1e1b4b'); g.addColorStop(1, '#065f46');
       ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
@@ -92,39 +239,6 @@
       }
       ctx.fillStyle = '#10b981'; ctx.fillRect(0, H * 0.72, W, H * 0.05);
       ctx.fillStyle = '#064e3b'; ctx.fillRect(0, H * 0.77, W, H * 0.23);
-    } else {
-      // Cenario dia limpo (estilo Vida de Bloco)
-      const g = ctx.createLinearGradient(0, 0, 0, H);
-      g.addColorStop(0, '#38bdf8'); g.addColorStop(1, '#e0f2fe');
-      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-
-      // Nuvens fofas com contorno fino
-      ctx.fillStyle = '#ffffff';
-      for (let c = 0; c < 3; c++) {
-        const cx = ((c * 240 - scrollX * 0.22) % (W + 200) + (W + 200)) % (W + 200) - 100;
-        ctx.beginPath(); ctx.roundRect(cx, H * (0.14 + c * 0.07), 115, 36, 18); ctx.fill(); ctx.stroke();
-      }
-
-      // Blocos 3D suaves ao fundo
-      const coresBlocos = ['#facc15', '#4ade80', '#f472b6', '#60a5fa'];
-      for (let b = 0; b < 4; b++) {
-        const bx = ((b * 190 - scrollX * 0.80) % (W + 180) + (W + 180)) % (W + 180) - 90;
-        const by = H * (0.58 - (b % 2) * 0.06);
-        ctx.fillStyle = coresBlocos[b];
-        ctx.beginPath(); ctx.roundRect(bx, by, 100, 80, 14); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = 'rgba(255,255,255,0.40)';
-        ctx.beginPath(); ctx.roundRect(bx + 8, by + 6, 84, 10, 5); ctx.fill();
-      }
-
-      // Chao verde com grade sutil
-      ctx.fillStyle = '#22c55e'; ctx.fillRect(0, H * 0.72, W, H * 0.28);
-      ctx.beginPath(); ctx.moveTo(0, H * 0.72); ctx.lineTo(W, H * 0.72); ctx.stroke();
-      ctx.strokeStyle = 'rgba(21, 128, 61, 0.35)'; ctx.lineWidth = 2;
-      const step = 68;
-      for (let gx = -(scrollX % step); gx < W; gx += step) {
-        ctx.strokeRect(gx, H * 0.72, step, step);
-        ctx.strokeRect(gx, H * 0.72 + step, step, step);
-      }
     }
   }
 
@@ -139,11 +253,11 @@
     const esc = escala * (ficha.escalaBase || 1);
     const corPele = ficha.pele || ficha.cabeca || '#f6c28b';
 
-    // Sombra suave no chao
+    // Sombra oval no chao
     const alturaDoChao = Math.max(0, chaoY - y);
     const fatorSombra = clamp(1 - alturaDoChao / 320, 0.35, 1);
     ctx.save();
-    ctx.fillStyle = 'rgba(15, 23, 42, 0.22)';
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.24)';
     ctx.beginPath();
     ctx.ellipse(x, chaoY + 186 * esc, 68 * esc * fatorSombra, 15 * esc * fatorSombra, 0, 0, Math.PI * 2);
     ctx.fill();
@@ -179,9 +293,8 @@
     ctx.save();
     ctx.translate(x, y + bobY);
     ctx.scale(esc * dir * sx, esc * sy);
-    // Traco fino, limpo e elegante igual referencia
     ctx.strokeStyle = '#1e293b';
-    ctx.lineWidth = 3.4;
+    ctx.lineWidth = 3.2;
     ctx.lineJoin = 'round';
     ctx.lineCap = 'round';
 
@@ -189,14 +302,13 @@
     const ampPasso = acao === 'correndo' ? 0.58 : (acao === 'andando' ? 0.35 : 0);
     const passo = (acao === 'pulando' && alturaDoChao > 8) ? 0.52 : Math.sin(t * velPasso) * ampPasso;
 
-    // 1. PERNAS LIMPAS (sem dobras no meio)
+    // 1. PERNAS E CALCADOS
     [-1, 1].forEach((lado, idx) => {
       const ang = idx === 0 ? -passo : passo;
       ctx.save();
       ctx.translate(lado * 20, 118);
       ctx.rotate(ang);
       if (tipo === 'luffy') {
-        // Canela de pele + bermuda azul inteirica + sandalia simples
         ctx.fillStyle = corPele;
         ctx.beginPath(); ctx.roundRect(-13, 32, 26, 36, 8); ctx.fill(); ctx.stroke();
         ctx.fillStyle = ficha.calca;
@@ -208,13 +320,35 @@
       } else {
         ctx.fillStyle = ficha.calca;
         ctx.beginPath(); ctx.roundRect(-16, 0, 32, 66, 10); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = '#334155';
+        ctx.fillStyle = tipo === 'deku' ? '#dc2626' : '#334155';
         ctx.beginPath(); ctx.roundRect(-18, 60, 38, 13, 6); ctx.fill(); ctx.stroke();
       }
       ctx.restore();
     });
 
-    // 2. BRACOS INTEIRICOS (sem bolinha cortando o ombro!)
+    // 2. ESPADAS DO ZORO (Cabos na lateral da cintura)
+    if (ficha.estiloRoupa === 'zoro_haramaki') {
+      ctx.save();
+      ctx.translate(-44, 106);
+      ctx.rotate(-0.35);
+      [-8, 0, 8].forEach(dy => {
+        ctx.fillStyle = '#1e293b';
+        ctx.fillRect(-38, dy - 3, 56, 6);
+        ctx.fillStyle = '#facc15';
+        ctx.fillRect(14, dy - 5, 6, 10);
+      });
+      ctx.restore();
+    }
+
+    // 3. CAPA DO SAITAMA
+    if (ficha.acessorio === 'careca_capa') {
+      ctx.fillStyle = '#f8fafc';
+      ctx.beginPath();
+      ctx.moveTo(-44, 30); ctx.lineTo(-76, 162); ctx.lineTo(26, 162); ctx.lineTo(36, 30);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+    }
+
+    // 4. BRACOS INTEIRICOS
     const corBraco = ficha.estiloRoupa === 'regata_botoes' ? corPele : ficha.camisa;
     [-1, 1].forEach((lado, idx) => {
       const angBraco = idx === 0 ? passo * 0.80 : -passo * 0.80;
@@ -224,31 +358,75 @@
       ctx.fillStyle = corBraco;
       ctx.beginPath(); ctx.roundRect(-14, 0, 28, 76, 14); ctx.fill(); ctx.stroke();
       if (ficha.estiloRoupa !== 'regata_botoes') {
-        // Mao na ponta da manga
-        ctx.fillStyle = corPele;
+        ctx.fillStyle = ficha.acessorio === 'careca_capa' ? '#dc2626' : corPele;
         ctx.beginPath(); ctx.arc(0, 72, 13, 0, Math.PI); ctx.fill(); ctx.stroke();
       }
       ctx.restore();
     });
 
-    // 3. TRONCO LIMPO (sem linha dividindo ao meio!)
+    // 5. TRONCO E DETALHES DE ROUPA POR PERSONAGEM
     ctx.fillStyle = ficha.camisa;
     ctx.beginPath(); ctx.roundRect(-52, 26, 104, 100, 18); ctx.fill(); ctx.stroke();
 
     if (ficha.estiloRoupa === 'regata_botoes') {
-      // Abertura limpa da regata vermelha + 3 bolinhas amarelas puras (sem borda grossa)
+      // Peito descoberto do Luffy
       ctx.fillStyle = corPele;
-      ctx.beginPath(); ctx.roundRect(-14, 28, 28, 96, 6); ctx.fill();
-      ctx.strokeStyle = 'rgba(30, 41, 59, 0.35)';
-      ctx.lineWidth = 2;
-      ctx.stroke();
+      ctx.beginPath(); ctx.roundRect(-18, 28, 36, 96, 6); ctx.fill();
+      ctx.strokeStyle = 'rgba(30, 41, 59, 0.30)'; ctx.lineWidth = 2; ctx.stroke();
 
+      // CICATRIZ EM "X" NO PEITO DO LUFFY!
+      if (ficha.cicatrizPeito) {
+        ctx.strokeStyle = '#991b1b';
+        ctx.lineWidth = 3.2;
+        ctx.beginPath();
+        ctx.moveTo(-10, 44); ctx.lineTo(10, 66);
+        ctx.moveTo(10, 44); ctx.lineTo(-10, 66);
+        ctx.stroke();
+      }
+
+      // 3 bolinhas amarelas limpas (botoes da regata)
       ctx.fillStyle = '#facc15';
-      [48, 75, 102].forEach(by => {
-        ctx.beginPath(); ctx.arc(0, by, 5.2, 0, Math.PI * 2); ctx.fill();
+      [78, 94, 110].forEach(by => {
+        ctx.beginPath(); ctx.arc(0, by, 4.8, 0, Math.PI * 2); ctx.fill();
       });
-      ctx.strokeStyle = '#1e293b';
-      ctx.lineWidth = 3.4;
+      ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 3.2;
+
+    } else if (ficha.estiloRoupa === 'zoro_haramaki') {
+      // Faixa verde clara (haramaki) na cintura do Zoro
+      ctx.fillStyle = '#4ade80';
+      ctx.fillRect(-52, 92, 104, 30); ctx.strokeRect(-52, 92, 104, 30);
+    } else if (ficha.estiloRoupa === 'mochila_azul') {
+      // Alcas da mochila azul do Chopper + X
+      ctx.strokeStyle = '#2563eb'; ctx.lineWidth = 7;
+      ctx.beginPath(); ctx.moveTo(-28, 28); ctx.lineTo(-28, 124); ctx.moveTo(28, 28); ctx.lineTo(28, 124); ctx.stroke();
+      ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 3.2;
+    } else if (ficha.estiloRoupa === 'jaqueta_ninja') {
+      // Ziper branco + gola + faixa azul na cintura (Naruto)
+      ctx.strokeStyle = '#f8fafc'; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(0, 28); ctx.lineTo(0, 124); ctx.stroke();
+      ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 3.2;
+      ctx.fillStyle = '#1d4ed8';
+      ctx.fillRect(-52, 106, 104, 14); ctx.strokeRect(-52, 106, 104, 14);
+    } else if (ficha.estiloRoupa === 'faixa_roxa') {
+      // Corda roxa na cintura (Sasuke)
+      ctx.fillStyle = '#7e22ce';
+      ctx.beginPath(); ctx.roundRect(-54, 100, 108, 18, 8); ctx.fill(); ctx.stroke();
+    } else if (ficha.estiloRoupa === 'kimono_azul') {
+      // Camiseta azul por baixo do kimono + faixa azul (Goku)
+      ctx.fillStyle = '#1d4ed8';
+      ctx.beginPath(); ctx.moveTo(-20, 26); ctx.lineTo(0, 52); ctx.lineTo(20, 26); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.fillRect(-52, 104, 104, 16); ctx.strokeRect(-52, 104, 104, 16);
+    } else if (ficha.estiloRoupa === 'armadura_saiyajin') {
+      // Peitoral branco e dourado (Vegeta)
+      ctx.fillStyle = '#f8fafc';
+      ctx.beginPath(); ctx.roundRect(-44, 30, 88, 64, 10); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#facc15';
+      ctx.fillRect(-44, 44, 88, 12); ctx.strokeRect(-44, 44, 88, 12);
+    } else if (ficha.estiloRoupa === 'cinto_heroi') {
+      ctx.fillStyle = '#1e293b';
+      ctx.fillRect(-52, 106, 104, 14);
+      ctx.fillStyle = '#facc15';
+      ctx.beginPath(); ctx.arc(0, 113, 9, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
     } else if (ficha.padraoRoupa === 'quadriculado') {
       ctx.save(); ctx.clip(); ctx.fillStyle = '#0f172a';
       for (let qx = -52; qx < 52; qx += 26) {
@@ -259,13 +437,13 @@
       ctx.restore();
     }
 
-    // 4. PESCOCO DE BORRACHA (quando estica)
+    // 6. PESCOCO DE BORRACHA
     if (esticaPescoco > 2) {
       ctx.fillStyle = corPele;
       ctx.beginPath(); ctx.roundRect(-16, 26 - esticaPescoco, 32, esticaPescoco + 10, 8); ctx.fill(); ctx.stroke();
     }
 
-    // 5. CABECA LISA E LIMPA (sem divisao vertical no meio!)
+    // 7. CABECA LIMPA
     ctx.save();
     ctx.translate(0, -esticaPescoco);
     ctx.rotate(inclinacaoBorracha);
@@ -273,22 +451,20 @@
     ctx.fillStyle = corPele;
     ctx.beginPath(); ctx.roundRect(-68, -108, 136, 132, 26); ctx.fill(); ctx.stroke();
 
-    // Bochechas rosadas suaves
+    // Bochechas rosadas
     ctx.fillStyle = 'rgba(244, 63, 94, 0.22)';
     ctx.beginPath(); ctx.ellipse(-42, -22, 12, 7, 0, 0, Math.PI * 2); ctx.fill();
     ctx.beginPath(); ctx.ellipse(42, -22, 12, 7, 0, 0, Math.PI * 2); ctx.fill();
 
-    // 6. CABELO E CHAPEU DE PALHA SIMPLIFICADOS (sem excesso de pontas)
+    // 8. CABELOS E CHAPEU POR PERSONAGEM
     ctx.fillStyle = ficha.cabelo;
     if (ficha.acessorio === 'chapeu_palha') {
-      // Franja limpa saindo do chapeu
       ctx.beginPath();
       ctx.moveTo(-68, -76); ctx.lineTo(-72, -58); ctx.lineTo(-44, -68);
       ctx.lineTo(-18, -58); ctx.lineTo(0, -68); ctx.lineTo(22, -58);
       ctx.lineTo(48, -68); ctx.lineTo(72, -58); ctx.lineTo(68, -76);
       ctx.closePath(); ctx.fill(); ctx.stroke();
 
-      // Copa + Faixa vermelha + Aba limpa
       ctx.fillStyle = '#facc15';
       ctx.beginPath(); ctx.arc(0, -94, 58, Math.PI, 0); ctx.fill(); ctx.stroke();
       ctx.fillStyle = '#dc2626';
@@ -296,9 +472,43 @@
       ctx.fillStyle = '#fde047';
       ctx.beginPath(); ctx.roundRect(-92, -96, 184, 14, 7); ctx.fill(); ctx.stroke();
     } else if (ficha.acessorio === 'cartola_rena') {
+      // Galhadas de rena + cartola rosa com X branco
+      ctx.strokeStyle = '#78350f'; ctx.lineWidth = 6;
+      ctx.beginPath();
+      ctx.moveTo(-44, -102); ctx.lineTo(-68, -142); ctx.moveTo(-58, -126); ctx.lineTo(-72, -124);
+      ctx.moveTo(44, -102); ctx.lineTo(68, -142); ctx.moveTo(58, -126); ctx.lineTo(72, -124);
+      ctx.stroke();
+      ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 3.2;
       ctx.fillStyle = '#ec4899';
       ctx.beginPath(); ctx.roundRect(-44, -154, 88, 52, 10); ctx.fill(); ctx.stroke();
       ctx.beginPath(); ctx.roundRect(-68, -110, 136, 16, 8); ctx.fill(); ctx.stroke();
+      ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(-10, -138); ctx.lineTo(10, -120); ctx.moveTo(10, -138); ctx.lineTo(-10, -120); ctx.stroke();
+      ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 3.2;
+    } else if (ficha.acessorio === 'cabelo_goku') {
+      ctx.beginPath();
+      ctx.moveTo(-68, -82); ctx.lineTo(-92, -116); ctx.lineTo(-54, -112);
+      ctx.lineTo(-68, -152); ctx.lineTo(-22, -124);
+      ctx.lineTo(12, -158); ctx.lineTo(28, -120);
+      ctx.lineTo(86, -128); ctx.lineTo(68, -82);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+    } else if (ficha.acessorio === 'cabelo_vegeta' || ficha.acessorio === 'cabelo_gojo') {
+      ctx.beginPath();
+      ctx.moveTo(-68, -84); ctx.lineTo(-56, -144); ctx.lineTo(-24, -124);
+      ctx.lineTo(0, -162); ctx.lineTo(24, -124);
+      ctx.lineTo(56, -144); ctx.lineTo(68, -84);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+    } else if (ficha.acessorio === 'cabelo_sasuke') {
+      ctx.beginPath();
+      ctx.moveTo(-68, -80); ctx.lineTo(-92, -110); ctx.lineTo(-52, -126);
+      ctx.lineTo(0, -118); ctx.lineTo(68, -94); ctx.lineTo(48, -64); ctx.lineTo(18, -88);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+    } else if (ficha.acessorio === 'cabelo_longo') {
+      ctx.fillRect(-70, -90, 32, 148); ctx.strokeRect(-70, -90, 32, 148);
+      ctx.beginPath(); ctx.roundRect(-70, -112, 140, 34, 16); ctx.fill(); ctx.stroke();
+    } else if (ficha.acessorio === 'careca_capa') {
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.75)';
+      ctx.beginPath(); ctx.ellipse(-28, -82, 14, 7, -0.4, 0, Math.PI * 2); ctx.fill();
     } else if (ficha.acessorio === 'coque_oculos') {
       ctx.beginPath(); ctx.arc(-44, -120, 26, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       ctx.beginPath(); ctx.roundRect(-70, -112, 140, 34, 16); ctx.fill(); ctx.stroke();
@@ -320,11 +530,14 @@
       ctx.beginPath(); ctx.roundRect(-70, -112, 140, 34, 16); ctx.fill(); ctx.stroke();
     }
 
-    // 7. OLHOS GRANDES E DELICADOS
+    // 9. OLHOS E DETALHES FACIAIS
     const piscando = (frame % 90) < 3;
     const ox1 = -26, ox2 = 26, oy = -40;
 
-    if (expressao === 'dor' || modoBorracha) {
+    if (ficha.detalheRosto === 'venda_preta') {
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(-68, -58, 136, 32);
+    } else if (expressao === 'dor' || modoBorracha) {
       ctx.beginPath();
       ctx.moveTo(ox1 - 12, oy - 10); ctx.lineTo(ox1 + 8, oy); ctx.lineTo(ox1 - 12, oy + 10);
       ctx.moveTo(ox2 + 12, oy - 10); ctx.lineTo(ox2 - 8, oy); ctx.lineTo(ox2 + 12, oy + 10);
@@ -358,14 +571,32 @@
       ctx.fillRect(ox2 - 10, oy + 12, 20, 48);
     }
 
-    // Cicatriz sutil do Luffy
+    // Detalhes faciais especificos
     if (ficha.detalheRosto === 'cicatriz_luffy') {
       ctx.strokeStyle = '#991b1b'; ctx.lineWidth = 2.5;
       ctx.beginPath(); ctx.moveTo(ox2 - 8, oy + 20); ctx.lineTo(ox2 + 10, oy + 22); ctx.stroke();
-      ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 3.4;
+      ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 3.2;
+    } else if (ficha.detalheRosto === 'cicatriz_zoro') {
+      ctx.strokeStyle = '#991b1b'; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.moveTo(ox1 - 6, oy - 16); ctx.lineTo(ox1 + 6, oy + 16); ctx.stroke();
+      ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 3.2;
+    } else if (ficha.detalheRosto === 'nariz_azul') {
+      ctx.fillStyle = '#0284c7';
+      ctx.beginPath(); ctx.arc(0, -24, 9, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    } else if (ficha.detalheRosto === 'bigodes_raposa') {
+      ctx.lineWidth = 2.2;
+      for (let m = 0; m < 3; m++) {
+        const my = -22 + m * 6;
+        ctx.beginPath(); ctx.moveTo(-56, my); ctx.lineTo(-34, my + 2); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(34, my + 2); ctx.lineTo(56, my); ctx.stroke();
+      }
+      ctx.lineWidth = 3.2;
+    } else if (ficha.detalheRosto === 'bambu') {
+      ctx.fillStyle = '#16a34a';
+      ctx.beginPath(); ctx.roundRect(-34, -14, 68, 15, 6); ctx.fill(); ctx.stroke();
     }
 
-    // Sobrancelhas finas
+    // Sobrancelhas
     ctx.beginPath();
     if (expressao === 'bravo') {
       ctx.moveTo(ox1 - 14, oy - 26); ctx.lineTo(ox1 + 12, oy - 17);
@@ -376,18 +607,20 @@
     }
     ctx.stroke();
 
-    // 8. BOCA COM LINGUA ROSA
-    if (personagemFalando || expressao === 'choque' || expressao === 'estrelas' || modoBorracha) {
-      ctx.fillStyle = '#450a0a';
-      ctx.beginPath(); ctx.roundRect(-20, -10, 40, 26, 12); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = '#fb7185';
-      ctx.beginPath(); ctx.ellipse(0, 9, 13, 6, 0, 0, Math.PI * 2); ctx.fill();
-    } else if (expressao === 'bravo') {
-      ctx.fillStyle = '#ffffff';
-      ctx.beginPath(); ctx.roundRect(-22, -8, 44, 18, 7); ctx.fill(); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(-22, 1); ctx.lineTo(22, 1); ctx.stroke();
-    } else {
-      ctx.beginPath(); ctx.arc(0, -6, 18, 0.12 * Math.PI, 0.88 * Math.PI); ctx.stroke();
+    // Boca com lingua rosa
+    if (ficha.detalheRosto !== 'bambu') {
+      if (personagemFalando || expressao === 'choque' || expressao === 'estrelas' || modoBorracha) {
+        ctx.fillStyle = '#450a0a';
+        ctx.beginPath(); ctx.roundRect(-20, -10, 40, 26, 12); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#fb7185';
+        ctx.beginPath(); ctx.ellipse(0, 9, 13, 6, 0, 0, Math.PI * 2); ctx.fill();
+      } else if (expressao === 'bravo') {
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath(); ctx.roundRect(-22, -8, 44, 18, 7); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(-22, 1); ctx.lineTo(22, 1); ctx.stroke();
+      } else {
+        ctx.beginPath(); ctx.arc(0, -6, 18, 0.12 * Math.PI, 0.88 * Math.PI); ctx.stroke();
+      }
     }
 
     if (expressao === 'choque') {
@@ -401,14 +634,12 @@
     ctx.restore();
   }
 
-  // Nuvem de briga limpa (sem dezenas de circulos com contorno preto cruzando por dentro)
   function desenharNuvemBriga(W, H, cx, cy, t) {
     ctx.save();
     ctx.translate(cx, cy);
     ctx.lineWidth = 3.2;
     ctx.strokeStyle = '#1e293b';
 
-    // Objetos voando para o alto
     const itens = [
       { cor: '#facc15', w: 28, h: 10, vel: 1.8, fase: 0.0, rot: 8 },
       { cor: '#38bdf8', w: 24, h: 14, vel: 2.2, fase: 0.35, rot: -10 },
@@ -426,7 +657,6 @@
       ctx.restore();
     });
 
-    // Primeiro desenha o contorno externo unico da nuvem, depois preenche de branco liso por dentro
     const bolhas = [
       { dx: -64, dy: 10, r: 54, fase: 0 },
       { dx: 64,  dy: 14, r: 58, fase: 1.5 },
@@ -440,16 +670,9 @@
       y: b.dy + Math.sin(t * 9 + b.fase) * 8,
       r: b.r * (1 + Math.sin(t * 12 + b.fase) * 0.10)
     }));
-
-    // Borda externa
-    coords.forEach(c => {
-      ctx.beginPath(); ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2); ctx.stroke();
-    });
-    // Preenchimento branco continuo sem riscar por dentro
+    coords.forEach(c => { ctx.beginPath(); ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2); ctx.stroke(); });
     ctx.fillStyle = '#f8fafc';
-    coords.forEach(c => {
-      ctx.beginPath(); ctx.arc(c.x, c.y, c.r - 1.5, 0, Math.PI * 2); ctx.fill();
-    });
+    coords.forEach(c => { ctx.beginPath(); ctx.arc(c.x, c.y, c.r - 1.5, 0, Math.PI * 2); ctx.fill(); });
     ctx.restore();
   }
 
@@ -512,7 +735,6 @@
     const fimB = palsBloco.length ? palsBloco[palsBloco.length - 1].end : ts.duracao_total;
     const progB = clamp((t - iniB) / Math.max(0.2, fimB - iniB), 0, 1);
 
-    // 1 enquadramento estavel por cena (sem ficar pulando close/longe a cada 1s!)
     const modoCam = meta.camera || 'plano_medio';
     let camZoom = 1.0, camX = W * 0.5, camY = H * 0.5;
     if (modoCam === 'close') {
@@ -527,7 +749,7 @@
     }
 
     const emClose = camZoom > 1.4;
-    const cenarioAtual = meta.cenario || 'sala';
+    const cenarioAtual = meta.cenario || 'porto';
     const atorPrincipal = meta.ator || 'luffy';
 
     ctx.save();
@@ -567,7 +789,7 @@
       if (meta.rival) {
         desenharAtor({
           tipo: meta.rival,
-          x: W * 0.28,
+          x: W * 0.26,
           y: chaoY,
           chaoY,
           escala: s * 0.96,
@@ -578,10 +800,24 @@
         });
       }
 
+      if (meta.aliado && !emClose) {
+        desenharAtor({
+          tipo: meta.aliado,
+          x: W * 0.80,
+          y: chaoY + 12,
+          chaoY,
+          dir: -1,
+          escala: s * 0.96,
+          acao: meta.acao_aliado || 'parado',
+          expressao: meta.expressao_aliado || 'choque',
+          frame, t
+        });
+      }
+
       desenharAtor({
         tipo: atorPrincipal,
         sprite: meta.sprite || null,
-        x: meta.rival ? W * 0.66 : W * 0.50,
+        x: meta.rival ? W * 0.56 : W * 0.50,
         y: chaoY - saltoY,
         chaoY,
         escala: s * 1.0,
@@ -660,7 +896,6 @@
       const btn = document.getElementById('btnPlay');
       const lbl = document.getElementById('lblTempo');
 
-      // Adiciona barra de tempo arrastavel e botao de atualizar roteiro
       const slider = document.createElement('input');
       slider.type = 'range'; slider.min = 0; slider.max = 1000; slider.value = 0;
       slider.style.cssText = 'width:130px;accent-color:#facc15;cursor:pointer;';

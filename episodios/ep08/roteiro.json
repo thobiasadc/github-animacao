@@ -1,0 +1,58 @@
+{
+  "voz": "pt-BR-AntonioNeural",
+  "rate": "+15%",
+  "blocos": [
+    {
+      "fala": "E se o Luffy deixasse o Zoro e o Chopper tomando conta do jantar no porto?",
+      "destaques": ["LUFFY", "ZORO", "CHOPPER"],
+      "cenario": "porto",
+      "camera": "plano_medio",
+      "rival": "zoro",
+      "aliado": "chopper",
+      "expressao": "estrelas",
+      "expressao_rival": "normal",
+      "expressao_aliado": "normal"
+    },
+    {
+      "fala": "Quando ele volta correndo da vila com mais comida, o banquete inteiro desapareceu,",
+      "destaques": ["VILA", "COMIDA", "DESAPARECEU"],
+      "cenario": "vila",
+      "camera": "plano_medio",
+      "acao": "correndo",
+      "expressao": "choque"
+    },
+    {
+      "fala": "portanto o Luffy fica furioso e parte para cima do Zoro no meio da praça,",
+      "destaques": ["FURIOSO", "ZORO", "PRAÇA"],
+      "cenario": "vila",
+      "camera": "plano_medio",
+      "briga_fumaca": true,
+      "luffy_entrando": true,
+      "placa": "TRETA!",
+      "expressao": "bravo"
+    },
+    {
+      "fala": "mas o Zoro desvia e dá um cascudo que estica o pescoço do capitão igual borracha,",
+      "destaques": ["CASCUDO", "PESCOÇO", "BORRACHA"],
+      "cenario": "porto",
+      "camera": "plano_medio",
+      "rival": "zoro",
+      "aliado": "chopper",
+      "acao": "bofetada",
+      "borracha": true,
+      "placa": "BOING!",
+      "expressao": "dor",
+      "expressao_rival": "bravo",
+      "expressao_aliado": "choque"
+    },
+    {
+      "fala": "e no final o Chopper confessa que comeu tudo escondido, comenta CARNE pra parte dois!",
+      "destaques": ["CHOPPER", "ESCONDIDO", "CARNE"],
+      "cenario": "porto",
+      "camera": "close",
+      "ator": "chopper",
+      "personagem_fala": true,
+      "expressao": "chorando"
+    }
+  ]
+}
