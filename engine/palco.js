@@ -635,11 +635,11 @@
     (async function iniciarPreviewLocal() {
       try { const rEl = await fetch('../../assets/elenco.json'); if (rEl.ok) window.ELENCO = await rEl.json(); } catch (e) {}
       try {
-        const rTs = await fetch('timestamps.json');
+        const rTs = await fetch('timestamps.json?v=' + Date.now());
         if (rTs.ok) window.TIMESTAMPS = await rTs.json(); else throw new Error();
       } catch (e) {
         try {
-          const rRot = await fetch('roteiro.json');
+          const rRot = await fetch('roteiro.json?v=' + Date.now());
           if (rRot.ok) {
             const rot = await rRot.json();
             const palavras = []; let cursor = 0;
@@ -654,27 +654,70 @@
           }
         } catch (err) {}
       }
+
       const audio = new Audio('voz.mp3');
       const hud = document.getElementById('hud-local');
       const btn = document.getElementById('btnPlay');
       const lbl = document.getElementById('lblTempo');
-      if (hud) hud.style.display = 'flex';
-      let tocando = false, f = 0;
-      if (btn) {
-        btn.textContent = 'Play (com som)';
-        btn.onclick = () => {
-          tocando = !tocando; btn.textContent = tocando ? 'Pausar' : 'Play';
-          if (tocando) { audio.currentTime = f / 60; audio.play().catch(() => {}); } else { audio.pause(); }
-        };
+
+      // Adiciona barra de tempo arrastavel e botao de atualizar roteiro
+      const slider = document.createElement('input');
+      slider.type = 'range'; slider.min = 0; slider.max = 1000; slider.value = 0;
+      slider.style.cssText = 'width:130px;accent-color:#facc15;cursor:pointer;';
+      const btnReload = document.createElement('button');
+      btnReload.textContent = '↻';
+      btnReload.title = 'Recarregar roteiro';
+      btnReload.style.cssText = 'background:#334155;color:#fff;padding:4px 9px;';
+      btnReload.onclick = () => location.reload();
+
+      if (hud) {
+        hud.style.display = 'flex';
+        hud.insertBefore(slider, lbl);
+        hud.appendChild(btnReload);
       }
+
+      let tocando = true, f = 0;
+      const getDur = () => (window.TIMESTAMPS && window.TIMESTAMPS.duracao_total) || 25;
+
+      function alternarPlay() {
+        tocando = !tocando;
+        if (btn) btn.textContent = tocando ? 'Pausar' : 'Play';
+        if (tocando) {
+          audio.currentTime = f / 60;
+          audio.play().catch(() => {});
+        } else {
+          audio.pause();
+        }
+      }
+
+      if (btn) {
+        btn.textContent = 'Pausar';
+        btn.onclick = alternarPlay;
+      }
+
+      slider.oninput = () => {
+        const dur = getDur();
+        f = Math.floor((slider.value / 1000) * dur * 60);
+        if (!isNaN(audio.duration)) audio.currentTime = f / 60;
+        window.renderFrame(f, 60);
+        if (lbl) lbl.textContent = (f / 60).toFixed(1) + 's';
+      };
+
+      window.addEventListener('keydown', (e) => {
+        if (e.code === 'Space') { e.preventDefault(); alternarPlay(); }
+      });
+
+      audio.play().catch(() => {});
       window.renderFrame(0, 60);
+
       setInterval(() => {
         if (tocando) {
-          const dur = (window.TIMESTAMPS && window.TIMESTAMPS.duracao_total) || 35;
+          const dur = getDur();
           if (!audio.paused && !isNaN(audio.currentTime)) f = Math.floor(audio.currentTime * 60);
           else f = (f + 1) % Math.round(dur * 60);
           window.renderFrame(f, 60);
           if (lbl) lbl.textContent = (f / 60).toFixed(1) + 's';
+          slider.value = Math.min(1000, Math.round((f / (dur * 60)) * 1000));
           if (f >= Math.round(dur * 60) - 2) { f = 0; audio.currentTime = 0; }
         }
       }, 1000 / 60);
