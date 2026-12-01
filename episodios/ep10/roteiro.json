@@ -1,0 +1,58 @@
+{
+  "voz": "pt-BR-AntonioNeural",
+  "rate": "+15%",
+  "blocos": [
+    {
+      "fala": "E se o Luffy desafiasse o Goku e o Zoro para um treino pesado dentro do dojo?",
+      "destaques": ["LUFFY", "GOKU", "ZORO"],
+      "cenario": "dojo",
+      "camera": "plano_medio",
+      "rival": "goku",
+      "aliado": "chopper",
+      "expressao": "estrelas",
+      "expressao_rival": "bravo",
+      "expressao_aliado": "normal"
+    },
+    {
+      "fala": "O Luffy dispara correndo pelo tatame dobrando os joelhos e balançando os braços,",
+      "destaques": ["CORRENDO", "TATAME", "BRAÇOS"],
+      "cenario": "dojo",
+      "camera": "plano_medio",
+      "acao": "correndo",
+      "expressao": "bravo"
+    },
+    {
+      "fala": "portanto ele estica o braço de borracha para acertar um soco direto no Goku,",
+      "destaques": ["BORRACHA", "SOCO", "GOKU"],
+      "cenario": "dojo",
+      "camera": "plano_medio",
+      "rival": "goku",
+      "acao": "soco",
+      "placa": "GOMU!",
+      "expressao": "bravo",
+      "expressao_rival": "choque"
+    },
+    {
+      "fala": "mas o Zoro contra-ataca e o pescoço do capitão estica até o teto do dojo,",
+      "destaques": ["ZORO", "PESCOÇO", "TETO"],
+      "cenario": "dojo",
+      "camera": "plano_medio",
+      "rival": "zoro",
+      "aliado": "chopper",
+      "acao": "bofetada",
+      "borracha": true,
+      "placa": "BOING!",
+      "expressao": "dor",
+      "expressao_rival": "bravo",
+      "expressao_aliado": "choque"
+    },
+    {
+      "fala": "e no final ele salta comemorando mesmo todo torto, comenta TREINO pra parte dois!",
+      "destaques": ["SALTA", "TREINO", "DOIS"],
+      "cenario": "porto",
+      "camera": "plano_medio",
+      "acao": "pulando",
+      "expressao": "estrelas"
+    }
+  ]
+}

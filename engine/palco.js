@@ -2,84 +2,6 @@
   const canvas = document.getElementById('c');
   const ctx = canvas.getContext('2d');
   const cacheImagens = {};
-  const cacheRive = {};
-
-  // Gerenciador de personagens com esqueleto Rive (.riv) sincronizado quadro a quadro
-  function obterRiveAtor(nomeArquivo) {
-    if (!nomeArquivo || typeof window.rive === 'undefined') return null;
-    if (cacheRive[nomeArquivo]) return cacheRive[nomeArquivo];
-
-    const off = document.createElement('canvas');
-    off.width = 512;
-    off.height = 512;
-
-    const registro = {
-      canvas: off,
-      pronto: false,
-      falhou: false,
-      instancia: null,
-      inputs: {},
-      ultimoT: 0
-    };
-    cacheRive[nomeArquivo] = registro;
-
-    try {
-      const r = new window.rive.Rive({
-        src: `../../assets/${nomeArquivo}`,
-        canvas: off,
-        autoplay: false,
-        stateMachines: 'State Machine 1',
-        onLoad: () => {
-          r.resizeDrawingSurfaceToCanvas();
-          const listaInputs = r.stateMachineInputs('State Machine 1') || [];
-          listaInputs.forEach(inp => { registro.inputs[inp.name] = inp; });
-          registro.pronto = true;
-          r.advance(0.001);
-          r.drawFrame();
-        },
-        onLoadError: () => {
-          registro.falhou = true;
-        }
-      });
-      registro.instancia = r;
-    } catch (e) {
-      registro.falhou = true;
-    }
-    return registro;
-  }
-
-  function atualizarEDesenharRive(reg, opts) {
-    const { x, y, esc, dir, sx, sy, acao, personagemFalando, borracha, t } = opts;
-    const r = reg.instancia;
-    const inp = reg.inputs;
-
-    // Sincroniza parametros da State Machine com o roteiro.json
-    if (inp.correndo) inp.correndo.value = (acao === 'correndo' || acao === 'andando');
-    if (inp.pulando)  inp.pulando.value  = acao.includes('pulando');
-    if (inp.falando)  inp.falando.value  = Boolean(personagemFalando);
-    if (inp.borracha && (borracha || acao === 'bofetada' || acao === 'queda')) {
-      if (typeof inp.borracha.fire === 'function') inp.borracha.fire();
-      else inp.borracha.value = true;
-    }
-
-    // Avanca o esqueleto de forma deterministica (funciona tanto no play quanto arrastando a barra)
-    let dt = t - reg.ultimoT;
-    if (dt < 0 || dt > 0.5) {
-      r.reset({ stateMachines: 'State Machine 1', autoplay: false });
-      dt = Math.min(t, 0.016);
-    }
-    if (dt > 0) {
-      r.advance(dt);
-      reg.ultimoT = t;
-    }
-    r.drawFrame();
-
-    ctx.save();
-    ctx.translate(x, y);
-    ctx.scale(esc * dir * sx, esc * sy);
-    ctx.drawImage(reg.canvas, -190, -220, 380, 410);
-    ctx.restore();
-  }
 
   const ELENCO_PADRAO = {
   "luffy":   { "nome": "Luffy",   "escalaBase": 1.00, "pele": "#f6c28b", "cabeca": "#f6c28b", "camisa": "#dc2626", "calca": "#2563eb", "cabelo": "#111827", "acessorio": "chapeu_palha", "estiloRoupa": "regata_botoes", "detalheRosto": "cicatriz_luffy", "cicatrizPeito": true },
@@ -127,7 +49,6 @@
     ctx.arc(0, 0, 28, 0, Math.PI * 2);
     ctx.arc(30, 8, 22, 0, Math.PI * 2);
     ctx.fill();
-    ctx.fillStyle = '#ffffff';
     ctx.beginPath(); ctx.roundRect(-42, 4, 86, 24, 12); ctx.fill();
     ctx.restore();
   }
@@ -140,14 +61,10 @@
     ctx.strokeStyle = '#1e293b';
 
     if (tipo === 'porto' || tipo === 'jogo_dia') {
-      // Ceu vibrante com gradiente + sol suave + nuvens
       const g = ctx.createLinearGradient(0, 0, 0, H * 0.65);
-      g.addColorStop(0, '#0ea5e9');
-      g.addColorStop(1, '#bae6fd');
-      ctx.fillStyle = g;
-      ctx.fillRect(0, 0, W, H);
+      g.addColorStop(0, '#0ea5e9'); g.addColorStop(1, '#bae6fd');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
 
-      // Sol com halo
       ctx.fillStyle = 'rgba(254, 240, 138, 0.35)';
       ctx.beginPath(); ctx.arc(W * 0.82, H * 0.14, 54, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = '#fef08a';
@@ -158,33 +75,23 @@
         desenharNuvemFofa(cx, H * (0.14 + (c % 2) * 0.08), 1.05);
       }
 
-      // Ilha distante no horizonte
       ctx.fillStyle = '#38bdf8';
-      ctx.beginPath();
-      ctx.moveTo(W * 0.05, H * 0.52);
-      ctx.quadraticCurveTo(W * 0.24, H * 0.38, W * 0.42, H * 0.52);
-      ctx.fill();
+      ctx.beginPath(); ctx.moveTo(W * 0.05, H * 0.52); ctx.quadraticCurveTo(W * 0.24, H * 0.38, W * 0.42, H * 0.52); ctx.fill();
 
-      // Mar azul com ondas animadas
       const mar = ctx.createLinearGradient(0, H * 0.50, 0, H * 0.72);
-      mar.addColorStop(0, '#0284c7');
-      mar.addColorStop(1, '#0369a1');
-      ctx.fillStyle = mar;
-      ctx.fillRect(0, H * 0.50, W, H * 0.22);
+      mar.addColorStop(0, '#0284c7'); mar.addColorStop(1, '#0369a1');
+      ctx.fillStyle = mar; ctx.fillRect(0, H * 0.50, W, H * 0.22);
 
-      ctx.strokeStyle = 'rgba(255,255,255,0.45)';
-      ctx.lineWidth = 2.5;
+      ctx.strokeStyle = 'rgba(255,255,255,0.45)'; ctx.lineWidth = 2.5;
       for (let w = 0; w < 6; w++) {
         const wx = ((w * 140 - scrollX * 0.6 + Math.sin(t * 2 + w) * 18) % (W + 120) + (W + 120)) % (W + 120) - 60;
         const wy = H * (0.54 + (w % 3) * 0.05);
         ctx.beginPath(); ctx.moveTo(wx, wy); ctx.lineTo(wx + 48, wy); ctx.stroke();
       }
 
-      // Mastro e bandeira pirata ao fundo a direita
       ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 3.2;
       ctx.fillStyle = '#78350f';
       ctx.fillRect(W * 0.84, H * 0.22, 14, H * 0.50); ctx.strokeRect(W * 0.84, H * 0.22, 14, H * 0.50);
-      // Vela branca enrolada + bandeira preta no topo
       ctx.fillStyle = '#f8fafc';
       ctx.beginPath(); ctx.roundRect(W * 0.74, H * 0.30, W * 0.22, 26, 10); ctx.fill(); ctx.stroke();
       ctx.fillStyle = '#0f172a';
@@ -192,39 +99,29 @@
       ctx.fillStyle = '#ffffff';
       ctx.beginPath(); ctx.arc(W * 0.85 + 23, H * 0.22 + 13, 6, 0, Math.PI * 2); ctx.fill();
 
-      // Pier de madeira detalhado (tabuas, estacas e corda)
-      ctx.fillStyle = '#b45309';
-      ctx.fillRect(0, H * 0.70, W, H * 0.30);
+      ctx.fillStyle = '#b45309'; ctx.fillRect(0, H * 0.70, W, H * 0.30);
       ctx.beginPath(); ctx.moveTo(0, H * 0.70); ctx.lineTo(W, H * 0.70); ctx.stroke();
 
-      // Tabuas do pier
       ctx.fillStyle = '#d97706';
       const stepT = 76;
       for (let tx = -(scrollX % stepT); tx < W; tx += stepT) {
-        ctx.fillRect(tx + 3, H * 0.70, stepT - 6, 26);
-        ctx.strokeRect(tx + 3, H * 0.70, stepT - 6, 26);
+        ctx.fillRect(tx + 3, H * 0.70, stepT - 6, 26); ctx.strokeRect(tx + 3, H * 0.70, stepT - 6, 26);
       }
 
-      // Estacas de amarracao + barril de madeira
       [W * 0.10, W * 0.90].forEach(px => {
         ctx.fillStyle = '#78350f';
         ctx.beginPath(); ctx.roundRect(px - 14, H * 0.62, 28, 56, 6); ctx.fill(); ctx.stroke();
       });
       ctx.fillStyle = '#92400e';
       ctx.beginPath(); ctx.roundRect(W * 0.08, H * 0.61, 46, 56, 10); ctx.fill(); ctx.stroke();
-      ctx.strokeStyle = '#334155'; ctx.lineWidth = 4;
-      ctx.beginPath(); ctx.moveTo(W * 0.08, H * 0.64); ctx.lineTo(W * 0.08 + 46, H * 0.64); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(W * 0.08, H * 0.69); ctx.lineTo(W * 0.08 + 46, H * 0.69); ctx.stroke();
 
     } else if (tipo === 'vila') {
-      // Praca de cidade anime colorida
       const g = ctx.createLinearGradient(0, 0, 0, H * 0.72);
       g.addColorStop(0, '#38bdf8'); g.addColorStop(1, '#e0f2fe');
       ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
       desenharNuvemFofa(W * 0.25, H * 0.14, 1.0);
       desenharNuvemFofa(W * 0.76, H * 0.19, 0.9);
 
-      // Casinhas coloridas ao fundo
       const casas = [
         { x: W * 0.04, w: W * 0.28, h: H * 0.30, parede: '#fef3c7', telhado: '#ef4444' },
         { x: W * 0.36, w: W * 0.30, h: H * 0.36, parede: '#e0e7ff', telhado: '#2563eb' },
@@ -234,36 +131,27 @@
         const yBase = H * 0.72;
         ctx.fillStyle = cs.parede;
         ctx.fillRect(cs.x, yBase - cs.h, cs.w, cs.h); ctx.strokeRect(cs.x, yBase - cs.h, cs.w, cs.h);
-        // Telhado triangular
         ctx.fillStyle = cs.telhado;
         ctx.beginPath();
-        ctx.moveTo(cs.x - 10, yBase - cs.h);
-        ctx.lineTo(cs.x + cs.w * 0.5, yBase - cs.h - 46);
-        ctx.lineTo(cs.x + cs.w + 10, yBase - cs.h);
+        ctx.moveTo(cs.x - 10, yBase - cs.h); ctx.lineTo(cs.x + cs.w * 0.5, yBase - cs.h - 46); ctx.lineTo(cs.x + cs.w + 10, yBase - cs.h);
         ctx.closePath(); ctx.fill(); ctx.stroke();
-        // Janela
         ctx.fillStyle = '#bae6fd';
         ctx.fillRect(cs.x + cs.w * 0.32, yBase - cs.h * 0.65, cs.w * 0.36, 36);
         ctx.strokeRect(cs.x + cs.w * 0.32, yBase - cs.h * 0.65, cs.w * 0.36, 36);
       });
 
-      // Calcada de pedra limpa
       ctx.fillStyle = '#cbd5e1'; ctx.fillRect(0, H * 0.72, W, H * 0.28);
       ctx.beginPath(); ctx.moveTo(0, H * 0.72); ctx.lineTo(W, H * 0.72); ctx.stroke();
       ctx.fillStyle = '#94a3b8'; ctx.fillRect(0, H * 0.72, W, 18); ctx.strokeRect(0, H * 0.72, W, 18);
 
     } else if (tipo === 'dojo') {
-      // Dojo japones tradicional
       ctx.fillStyle = '#fef3c7'; ctx.fillRect(0, 0, W, H);
-      // Pilares de madeira
       ctx.fillStyle = '#78350f';
       ctx.fillRect(W * 0.04, 0, 32, H * 0.72); ctx.strokeRect(W * 0.04, 0, 32, H * 0.72);
       ctx.fillRect(W * 0.90, 0, 32, H * 0.72); ctx.strokeRect(W * 0.90, 0, 32, H * 0.72);
-      // Portas shoji ao centro
       ctx.fillStyle = '#ffffff';
       ctx.fillRect(W * 0.22, H * 0.18, W * 0.56, H * 0.54); ctx.strokeRect(W * 0.22, H * 0.18, W * 0.56, H * 0.54);
       ctx.beginPath(); ctx.moveTo(W * 0.50, H * 0.18); ctx.lineTo(W * 0.50, H * 0.72); ctx.stroke();
-      // Piso tatame verde
       ctx.fillStyle = '#84cc16'; ctx.fillRect(0, H * 0.72, W, H * 0.28);
       ctx.beginPath(); ctx.moveTo(0, H * 0.72); ctx.lineTo(W, H * 0.72); ctx.stroke();
 
@@ -274,18 +162,15 @@
       const wListra = W / 8;
       for (let i = 0; i < 8; i += 2) ctx.fillRect(i * wListra, 0, wListra, H * 0.72);
 
-      // Prateleira com trofeu
       ctx.fillStyle = '#92400e';
       ctx.beginPath(); ctx.roundRect(W * 0.08, H * 0.25, W * 0.30, 14, 5); ctx.fill(); ctx.stroke();
       ctx.fillStyle = '#facc15';
       ctx.beginPath(); ctx.roundRect(W * 0.22, H * 0.19, 30, 36, 5); ctx.fill(); ctx.stroke();
 
-      // Janela com nuvem
       ctx.fillStyle = '#bae6fd';
       ctx.beginPath(); ctx.roundRect(W * 0.58, H * 0.14, W * 0.32, H * 0.22, 8); ctx.fill(); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(W * 0.74, H * 0.14); ctx.lineTo(W * 0.74, H * 0.36); ctx.stroke();
 
-      // Chao e tapete
       ctx.fillStyle = tipo === 'sala' ? '#a855f7' : '#cbd5e1';
       ctx.fillRect(0, H * 0.72, W, H * 0.28);
       ctx.beginPath(); ctx.moveTo(0, H * 0.72); ctx.lineTo(W, H * 0.72); ctx.stroke();
@@ -304,7 +189,6 @@
       ctx.fillRect(W * 0.58, H * 0.72, W * 0.42, 12);
 
     } else {
-      // Floresta noturna
       const g = ctx.createLinearGradient(0, 0, 0, H);
       g.addColorStop(0, '#090d16'); g.addColorStop(0.65, '#1e1b4b'); g.addColorStop(1, '#065f46');
       ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
@@ -320,16 +204,206 @@
     }
   }
 
+  // =========================================================================
+  // MOTOR DE ESQUELETO ARTICULADO 2D (HIERARQUIA DE OSSOS E JUNTAS)
+  // =========================================================================
+  function calcularPoseEsqueleto(acao, t, progB, alturaDoChao, borracha, expressao, ehChibi) {
+    const pose = {
+      quadrilY: 0,
+      colunaAng: 0,
+      pescocoAng: 0,
+      esticaPescoco: 0,
+      esticaBraco: 0,
+      ombroE: 0.10, cotoveloE: 0.12,
+      ombroD: -0.10, cotoveloD: 0.12,
+      coxaE: 0, joelhoE: 0,
+      coxaD: 0, joelhoD: 0,
+      sx: 1.0, sy: 1.0
+    };
+
+    const modoBorracha = borracha || acao === 'bofetada' || acao === 'queda';
+    if (modoBorracha) {
+      const ciclo = Math.sin(t * 15) * Math.exp(-((t % 1.8) * 1.9));
+      pose.esticaPescoco = ehChibi ? 0 : Math.abs(ciclo) * 92;
+      pose.pescocoAng = ciclo * 0.45;
+      pose.colunaAng = -ciclo * 0.18;
+      pose.ombroE = -0.8 + ciclo * 0.5;
+      pose.cotoveloE = 0.6;
+      pose.ombroD = 0.8 - ciclo * 0.5;
+      pose.cotoveloD = 0.6;
+      pose.sx = 1.0 - Math.abs(ciclo) * 0.12;
+      pose.sy = 1.0 + Math.abs(ciclo) * 0.16;
+      return pose;
+    }
+
+    if (acao === 'soco' || acao === 'atacando') {
+      const pulso = Math.sin(clamp((progB - 0.1) / 0.6, 0, 1) * Math.PI);
+      pose.colunaAng = 0.18 * pulso;
+      pose.pescocoAng = -0.10 * pulso;
+      pose.ombroD = -1.35 * pulso;
+      pose.cotoveloD = 0.05;
+      pose.esticaBraco = ehChibi ? 0 : pulso * 85; // Braco de borracha estica no soco!
+      pose.ombroE = 0.55 * pulso;
+      pose.cotoveloE = 0.85 * pulso;
+      pose.coxaD = -0.25 * pulso;
+      pose.joelhoD = 0.30 * pulso;
+      pose.coxaE = 0.25 * pulso;
+      return pose;
+    }
+
+    if (acao === 'correndo') {
+      const c = t * 14;
+      const s1 = Math.sin(c);
+      const s2 = Math.sin(c + Math.PI);
+      pose.quadrilY = -Math.abs(Math.cos(c)) * 11;
+      pose.colunaAng = 0.14;
+      pose.pescocoAng = -0.08 + Math.sin(c * 2) * 0.03;
+      // Pernas com joelho dobrando de verdade na passada
+      pose.coxaE = s1 * 0.62;
+      pose.joelhoE = Math.max(0, -s1) * 0.85 + 0.12;
+      pose.coxaD = s2 * 0.62;
+      pose.joelhoD = Math.max(0, -s2) * 0.85 + 0.12;
+      // Bracos com cotovelos dobrados bombeando
+      pose.ombroE = s2 * 0.68;
+      pose.cotoveloE = 0.65 + Math.max(0, s2) * 0.35;
+      pose.ombroD = s1 * 0.68;
+      pose.cotoveloD = 0.65 + Math.max(0, s1) * 0.35;
+      return pose;
+    }
+
+    if (acao === 'andando') {
+      const c = t * 9;
+      const s1 = Math.sin(c);
+      const s2 = Math.sin(c + Math.PI);
+      pose.quadrilY = -Math.abs(Math.cos(c)) * 5;
+      pose.colunaAng = 0.05;
+      pose.coxaE = s1 * 0.36;
+      pose.joelhoE = Math.max(0, -s1) * 0.45 + 0.05;
+      pose.coxaD = s2 * 0.36;
+      pose.joelhoD = Math.max(0, -s2) * 0.45 + 0.05;
+      pose.ombroE = s2 * 0.35;
+      pose.cotoveloE = 0.28;
+      pose.ombroD = s1 * 0.35;
+      pose.cotoveloD = 0.28;
+      return pose;
+    }
+
+    if (acao.includes('pulando')) {
+      const noAr = alturaDoChao > 8;
+      if (noAr) {
+        pose.colunaAng = 0.12;
+        pose.coxaE = -0.45; pose.joelhoE = 0.85;
+        pose.coxaD = 0.25;  pose.joelhoD = 0.55;
+        pose.ombroE = -0.95; pose.cotoveloE = 0.45;
+        pose.ombroD = -0.75; pose.cotoveloD = 0.45;
+      } else {
+        // Antecipacao / Aterrissagem com joelhos flexionados
+        pose.quadrilY = 12;
+        pose.coxaE = -0.25; pose.joelhoE = 0.50;
+        pose.coxaD = -0.25; pose.joelhoD = 0.50;
+      }
+      return pose;
+    }
+
+    // Pose Parado (Idle vivo com respiracao, balanco sutil e gestos de expressao)
+    const resp = Math.sin(t * 3.4);
+    pose.quadrilY = resp * 2.2;
+    pose.colunaAng = resp * 0.02;
+    pose.pescocoAng = -resp * 0.025 + Math.sin(t * 1.8) * 0.03;
+    pose.ombroE = 0.08 + resp * 0.04;
+    pose.cotoveloE = 0.15 + resp * 0.05;
+    pose.ombroD = -0.08 - resp * 0.04;
+    pose.cotoveloD = 0.15 + resp * 0.05;
+
+    if (expressao === 'bravo') {
+      pose.ombroE = 0.35; pose.cotoveloE = 0.85;
+      pose.ombroD = -0.35; pose.cotoveloD = 0.85;
+    } else if (expressao === 'choque' || expressao === 'estrelas') {
+      pose.ombroE = -0.55; pose.cotoveloE = 0.95;
+      pose.ombroD = 0.55; pose.cotoveloD = 0.95;
+    }
+    return pose;
+  }
+
+  function desenharBracoArticulado(opts) {
+    const { xOmbro, yOmbro, angOmbro, angCotovelo, corManga, corPele, ehRegata, ehChibi, estica = 0, corLuva = null } = opts;
+    const lenBraco = ehChibi ? 20 : 38;
+    const lenAnte = (ehChibi ? 18 : 36) + estica;
+    const wOsso = ehChibi ? 18 : 24;
+
+    ctx.save();
+    ctx.translate(xOmbro, yOmbro);
+    ctx.rotate(angOmbro);
+
+    // Osso 1: Braco superior (Ombro -> Cotovelo)
+    ctx.fillStyle = ehRegata ? corPele : corManga;
+    ctx.beginPath(); ctx.roundRect(-wOsso / 2, -6, wOsso, lenBraco + 10, wOsso / 2); ctx.fill(); ctx.stroke();
+
+    // Junta do Cotovelo -> Osso 2: Antebraco + Mao
+    ctx.translate(0, lenBraco);
+    ctx.rotate(-angCotovelo);
+    ctx.fillStyle = ehRegata ? corPele : corManga;
+    ctx.beginPath(); ctx.roundRect(-wOsso * 0.46, -4, wOsso * 0.92, lenAnte + 6, wOsso * 0.45); ctx.fill(); ctx.stroke();
+
+    // Mao / Punho na extremidade
+    ctx.fillStyle = corLuva || corPele;
+    ctx.beginPath(); ctx.arc(0, lenAnte + 4, ehChibi ? 9 : 13, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+    ctx.restore();
+  }
+
+  function desenharPernaArticulada(opts) {
+    const { xQuadril, yQuadril, angCoxa, angJoelho, corCalca, corPele, tipo, ehChibi } = opts;
+    const lenCoxa = ehChibi ? 14 : 35;
+    const lenCanela = ehChibi ? 14 : 34;
+    const wPerna = ehChibi ? 22 : 30;
+
+    ctx.save();
+    ctx.translate(xQuadril, yQuadril);
+    ctx.rotate(angCoxa);
+
+    // Osso 1: Coxa (Quadril -> Joelho)
+    ctx.fillStyle = corCalca;
+    ctx.beginPath(); ctx.roundRect(-wPerna / 2, -4, wPerna, lenCoxa + 8, 10); ctx.fill(); ctx.stroke();
+
+    // Junta do Joelho -> Osso 2: Canela + Sapato
+    ctx.translate(0, lenCoxa);
+    ctx.rotate(angJoelho);
+
+    if (ehChibi) {
+      ctx.fillStyle = corCalca;
+      ctx.beginPath(); ctx.roundRect(-wPerna * 0.45, -2, wPerna * 0.9, lenCanela + 4, 8); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#1e293b';
+      ctx.beginPath(); ctx.roundRect(-13, lenCanela - 2, 26, 11, 5); ctx.fill(); ctx.stroke();
+    } else if (tipo === 'luffy') {
+      // Barra branca da bermuda no joelho + canela de pele + sandalia
+      ctx.fillStyle = '#f8fafc';
+      ctx.fillRect(-wPerna * 0.48, -2, wPerna * 0.96, 8); ctx.strokeRect(-wPerna * 0.48, -2, wPerna * 0.96, 8);
+      ctx.fillStyle = corPele;
+      ctx.beginPath(); ctx.roundRect(-12, 6, 24, lenCanela - 4, 7); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#d97706';
+      ctx.beginPath(); ctx.roundRect(-16, lenCanela - 2, 36, 12, 6); ctx.fill(); ctx.stroke();
+    } else {
+      ctx.fillStyle = corCalca;
+      ctx.beginPath(); ctx.roundRect(-wPerna * 0.46, -2, wPerna * 0.92, lenCanela + 4, 9); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = tipo === 'deku' ? '#dc2626' : '#334155';
+      ctx.beginPath(); ctx.roundRect(-16, lenCanela - 2, 36, 13, 6); ctx.fill(); ctx.stroke();
+    }
+    ctx.restore();
+  }
+
   function desenharAtor(opts) {
     const {
       tipo = 'luffy', sprite = null, x, y, chaoY, escala = 1, dir = 1,
       acao = 'parado', personagemFalando = false, expressao = 'normal',
-      borracha = false, frame = 0, t = 0
+      borracha = false, progB = 0, frame = 0, t = 0
     } = opts;
 
     const ficha = (window.ELENCO && window.ELENCO[tipo]) || ELENCO_PADRAO.luffy;
     const esc = escala * (ficha.escalaBase || 1);
     const corPele = ficha.pele || ficha.cabeca || '#f6c28b';
+    const ehChibi = ficha.estiloCorpo === 'chibi';
+    const ehRegata = ficha.estiloRoupa === 'regata_botoes';
 
     // Sombra oval no chao
     const alturaDoChao = Math.max(0, chaoY - y);
@@ -337,102 +411,69 @@
     ctx.save();
     ctx.fillStyle = 'rgba(15, 23, 42, 0.24)';
     ctx.beginPath();
-    ctx.ellipse(x, chaoY + 186 * esc, 68 * esc * fatorSombra, 15 * esc * fatorSombra, 0, 0, Math.PI * 2);
+    ctx.ellipse(x, chaoY + 186 * esc, (ehChibi ? 54 : 68) * esc * fatorSombra, 15 * esc * fatorSombra, 0, 0, Math.PI * 2);
     ctx.fill();
     ctx.restore();
 
-    // Fisica de borracha (estica pescoco e volta vibrando)
-    let esticaPescoco = 0, inclinacaoBorracha = 0, sx = 1.0, sy = 1.0, bobY = 0;
-    const modoBorracha = borracha || acao === 'bofetada' || acao === 'queda';
-    if (modoBorracha) {
-      const ciclo = Math.sin(t * 14) * Math.exp(-((t % 1.8) * 2.0));
-      esticaPescoco = Math.abs(ciclo) * 90;
-      inclinacaoBorracha = ciclo * 0.42;
-      sx = 1.0 - Math.abs(ciclo) * 0.14;
-      sy = 1.0 + Math.abs(ciclo) * 0.20;
-    } else if (acao === 'correndo') {
-      bobY = -Math.abs(Math.sin(t * 15)) * 10;
-      inclinacaoBorracha = 0.09;
-    } else if (acao === 'andando') {
-      bobY = -Math.abs(Math.sin(t * 10)) * 5;
-      inclinacaoBorracha = 0.03;
-    }
+    const pose = calcularPoseEsqueleto(acao, t, progB, alturaDoChao, borracha, expressao, ehChibi);
 
     const imgSprite = carregarImagem(sprite || `${tipo}.png`);
     if (imgSprite) {
       ctx.save();
-      ctx.translate(x, y + bobY);
-      ctx.scale(esc * dir * sx, esc * sy);
+      ctx.translate(x, y + pose.quadrilY);
+      ctx.scale(esc * dir * pose.sx, esc * pose.sy);
       ctx.drawImage(imgSprite, -110, -160, 220, 320);
       ctx.restore();
       return;
     }
 
     ctx.save();
-    ctx.translate(x, y + bobY);
-    ctx.scale(esc * dir * sx, esc * sy);
+    ctx.translate(x, y + pose.quadrilY);
+    if (ehChibi) ctx.translate(0, 82);
+    ctx.scale(esc * dir * pose.sx, esc * pose.sy);
     ctx.strokeStyle = '#1e293b';
     ctx.lineWidth = 3.2;
     ctx.lineJoin = 'round';
     ctx.lineCap = 'round';
 
-    const velPasso = acao === 'correndo' ? 15 : (acao === 'andando' ? 10 : 0);
-    const ampPasso = acao === 'correndo' ? 0.58 : (acao === 'andando' ? 0.35 : 0);
-    const passo = (acao === 'pulando' && alturaDoChao > 8) ? 0.52 : Math.sin(t * velPasso) * ampPasso;
+    const yQuadril = ehChibi ? 72 : 118;
 
-    const ehChibi = ficha.estiloCorpo === 'chibi';
-    // Desloca o corpo pequeno para baixo para os pes tocarem exatamente a mesma linha do chao
-    if (ehChibi) ctx.translate(0, 82);
+    // 1. OSSEATURA INFERIOR: Perna Esquerda + Perna Direita
+    desenharPernaArticulada({ xQuadril: -18, yQuadril, angCoxa: pose.coxaE, angJoelho: pose.joelhoE, corCalca: ficha.calca, corPele, tipo, ehChibi });
+    desenharPernaArticulada({ xQuadril: 18,  yQuadril, angCoxa: pose.coxaD, angJoelho: pose.joelhoD, corCalca: ficha.calca, corPele, tipo, ehChibi });
 
-    // 1. PERNAS E CALCADOS
-    [-1, 1].forEach((lado, idx) => {
-      const ang = idx === 0 ? -passo : passo;
-      ctx.save();
-      if (ehChibi) {
-        ctx.translate(lado * 15, 72);
-        ctx.rotate(ang * 0.7);
-        ctx.fillStyle = ficha.calca;
-        ctx.beginPath(); ctx.roundRect(-12, 0, 24, 24, 8); ctx.fill(); ctx.stroke();
-        // Cascos escuros de rena
-        ctx.fillStyle = '#1e293b';
-        ctx.beginPath(); ctx.roundRect(-13, 20, 26, 12, 5); ctx.fill(); ctx.stroke();
-      } else {
-        ctx.translate(lado * 20, 118);
-        ctx.rotate(ang);
-        if (tipo === 'luffy') {
-          ctx.fillStyle = corPele;
-          ctx.beginPath(); ctx.roundRect(-13, 32, 26, 36, 8); ctx.fill(); ctx.stroke();
-          ctx.fillStyle = ficha.calca;
-          ctx.beginPath(); ctx.roundRect(-17, 0, 34, 42, 8); ctx.fill(); ctx.stroke();
-          ctx.fillStyle = '#f8fafc';
-          ctx.fillRect(-16, 36, 32, 6);
-          ctx.fillStyle = '#d97706';
-          ctx.beginPath(); ctx.roundRect(-18, 62, 38, 12, 6); ctx.fill(); ctx.stroke();
-        } else {
-          ctx.fillStyle = ficha.calca;
-          ctx.beginPath(); ctx.roundRect(-16, 0, 32, 66, 10); ctx.fill(); ctx.stroke();
-          ctx.fillStyle = tipo === 'deku' ? '#dc2626' : '#334155';
-          ctx.beginPath(); ctx.roundRect(-18, 60, 38, 13, 6); ctx.fill(); ctx.stroke();
-        }
-      }
-      ctx.restore();
+    // 2. COLUNA / TRONCO (Pivo na cintura)
+    ctx.save();
+    ctx.translate(0, yQuadril);
+    ctx.rotate(pose.colunaAng);
+    ctx.translate(0, -yQuadril);
+
+    // Braco traseiro (atras do tronco)
+    desenharBracoArticulado({
+      xOmbro: ehChibi ? -38 : -56,
+      yOmbro: ehChibi ? 32 : 38,
+      angOmbro: pose.ombroE,
+      angCotovelo: pose.cotoveloE,
+      corManga: ficha.camisa,
+      corPele,
+      ehRegata,
+      ehChibi,
+      corLuva: ficha.acessorio === 'careca_capa' ? '#dc2626' : null
     });
 
-    // 2. ESPADAS DO ZORO (Cabos na lateral da cintura)
+    // Espadas do Zoro na cintura
     if (ficha.estiloRoupa === 'zoro_haramaki') {
       ctx.save();
       ctx.translate(-44, 106);
       ctx.rotate(-0.35);
       [-8, 0, 8].forEach(dy => {
-        ctx.fillStyle = '#1e293b';
-        ctx.fillRect(-38, dy - 3, 56, 6);
-        ctx.fillStyle = '#facc15';
-        ctx.fillRect(14, dy - 5, 6, 10);
+        ctx.fillStyle = '#1e293b'; ctx.fillRect(-38, dy - 3, 56, 6);
+        ctx.fillStyle = '#facc15'; ctx.fillRect(14, dy - 5, 6, 10);
       });
       ctx.restore();
     }
 
-    // 3. CAPA DO SAITAMA
+    // Capa do Saitama
     if (ficha.acessorio === 'careca_capa') {
       ctx.fillStyle = '#f8fafc';
       ctx.beginPath();
@@ -440,85 +481,48 @@
       ctx.closePath(); ctx.fill(); ctx.stroke();
     }
 
-    // 4. BRACOS INTEIRICOS
-    const corBraco = ficha.estiloRoupa === 'regata_botoes' ? corPele : ficha.camisa;
-    [-1, 1].forEach((lado, idx) => {
-      const angBraco = idx === 0 ? passo * 0.80 : -passo * 0.80;
-      ctx.save();
-      ctx.translate(lado * (ehChibi ? 42 : 64), ehChibi ? 28 : 34);
-      ctx.rotate(angBraco + (modoBorracha ? lado * 0.55 : 0));
-      ctx.fillStyle = corBraco;
-      ctx.beginPath(); ctx.roundRect(ehChibi ? -11 : -14, 0, ehChibi ? 22 : 28, ehChibi ? 38 : 76, 12); ctx.fill(); ctx.stroke();
-      if (ficha.estiloRoupa !== 'regata_botoes') {
-        ctx.fillStyle = ficha.acessorio === 'careca_capa' ? '#dc2626' : corPele;
-        ctx.beginPath(); ctx.arc(0, 72, 13, 0, Math.PI); ctx.fill(); ctx.stroke();
-      }
-      ctx.restore();
-    });
-
-    // 5. TRONCO E DETALHES DE ROUPA POR PERSONAGEM
+    // Tronco
+    const wT = ehChibi ? 72 : 104;
+    const hT = ehChibi ? 54 : 100;
+    const yT = ehChibi ? 24 : 26;
     ctx.fillStyle = ficha.camisa;
-    ctx.beginPath(); ctx.roundRect(ehChibi ? -36 : -52, 24, ehChibi ? 72 : 104, ehChibi ? 54 : 100, 16); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.roundRect(-wT / 2, yT, wT, hT, 18); ctx.fill(); ctx.stroke();
 
-    if (ficha.estiloRoupa === 'regata_botoes') {
-      // Peito descoberto do Luffy
+    if (ehRegata) {
       ctx.fillStyle = corPele;
       ctx.beginPath(); ctx.roundRect(-18, 28, 36, 96, 6); ctx.fill();
       ctx.strokeStyle = 'rgba(30, 41, 59, 0.30)'; ctx.lineWidth = 2; ctx.stroke();
 
-      // CICATRIZ EM "X" NO PEITO DO LUFFY!
       if (ficha.cicatrizPeito) {
-        ctx.strokeStyle = '#991b1b';
-        ctx.lineWidth = 3.2;
-        ctx.beginPath();
-        ctx.moveTo(-10, 44); ctx.lineTo(10, 66);
-        ctx.moveTo(10, 44); ctx.lineTo(-10, 66);
-        ctx.stroke();
+        ctx.strokeStyle = '#991b1b'; ctx.lineWidth = 3.2;
+        ctx.beginPath(); ctx.moveTo(-10, 44); ctx.lineTo(10, 66); ctx.moveTo(10, 44); ctx.lineTo(-10, 66); ctx.stroke();
       }
-
-      // 3 bolinhas amarelas limpas (botoes da regata)
       ctx.fillStyle = '#facc15';
-      [78, 94, 110].forEach(by => {
-        ctx.beginPath(); ctx.arc(0, by, 4.8, 0, Math.PI * 2); ctx.fill();
-      });
+      [78, 94, 110].forEach(by => { ctx.beginPath(); ctx.arc(0, by, 4.8, 0, Math.PI * 2); ctx.fill(); });
       ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 3.2;
-
     } else if (ficha.estiloRoupa === 'zoro_haramaki') {
-      // Faixa verde clara (haramaki) na cintura do Zoro
-      ctx.fillStyle = '#4ade80';
-      ctx.fillRect(-52, 92, 104, 30); ctx.strokeRect(-52, 92, 104, 30);
+      ctx.fillStyle = '#4ade80'; ctx.fillRect(-52, 92, 104, 30); ctx.strokeRect(-52, 92, 104, 30);
     } else if (ficha.estiloRoupa === 'mochila_azul') {
-      // Alcas da mochila azul do Chopper + X
       ctx.strokeStyle = '#2563eb'; ctx.lineWidth = 7;
       ctx.beginPath(); ctx.moveTo(-20, 26); ctx.lineTo(-20, 76); ctx.moveTo(20, 26); ctx.lineTo(20, 76); ctx.stroke();
       ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 3.2;
     } else if (ficha.estiloRoupa === 'jaqueta_ninja') {
-      // Ziper branco + gola + faixa azul na cintura (Naruto)
       ctx.strokeStyle = '#f8fafc'; ctx.lineWidth = 4;
       ctx.beginPath(); ctx.moveTo(0, 28); ctx.lineTo(0, 124); ctx.stroke();
       ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 3.2;
-      ctx.fillStyle = '#1d4ed8';
-      ctx.fillRect(-52, 106, 104, 14); ctx.strokeRect(-52, 106, 104, 14);
+      ctx.fillStyle = '#1d4ed8'; ctx.fillRect(-52, 106, 104, 14); ctx.strokeRect(-52, 106, 104, 14);
     } else if (ficha.estiloRoupa === 'faixa_roxa') {
-      // Corda roxa na cintura (Sasuke)
-      ctx.fillStyle = '#7e22ce';
-      ctx.beginPath(); ctx.roundRect(-54, 100, 108, 18, 8); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#7e22ce'; ctx.beginPath(); ctx.roundRect(-54, 100, 108, 18, 8); ctx.fill(); ctx.stroke();
     } else if (ficha.estiloRoupa === 'kimono_azul') {
-      // Camiseta azul por baixo do kimono + faixa azul (Goku)
       ctx.fillStyle = '#1d4ed8';
       ctx.beginPath(); ctx.moveTo(-20, 26); ctx.lineTo(0, 52); ctx.lineTo(20, 26); ctx.closePath(); ctx.fill(); ctx.stroke();
       ctx.fillRect(-52, 104, 104, 16); ctx.strokeRect(-52, 104, 104, 16);
     } else if (ficha.estiloRoupa === 'armadura_saiyajin') {
-      // Peitoral branco e dourado (Vegeta)
-      ctx.fillStyle = '#f8fafc';
-      ctx.beginPath(); ctx.roundRect(-44, 30, 88, 64, 10); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = '#facc15';
-      ctx.fillRect(-44, 44, 88, 12); ctx.strokeRect(-44, 44, 88, 12);
+      ctx.fillStyle = '#f8fafc'; ctx.beginPath(); ctx.roundRect(-44, 30, 88, 64, 10); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#facc15'; ctx.fillRect(-44, 44, 88, 12); ctx.strokeRect(-44, 44, 88, 12);
     } else if (ficha.estiloRoupa === 'cinto_heroi') {
-      ctx.fillStyle = '#1e293b';
-      ctx.fillRect(-52, 106, 104, 14);
-      ctx.fillStyle = '#facc15';
-      ctx.beginPath(); ctx.arc(0, 113, 9, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#1e293b'; ctx.fillRect(-52, 106, 104, 14);
+      ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(0, 113, 9, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
     } else if (ficha.padraoRoupa === 'quadriculado') {
       ctx.save(); ctx.clip(); ctx.fillStyle = '#0f172a';
       for (let qx = -52; qx < 52; qx += 26) {
@@ -529,26 +533,24 @@
       ctx.restore();
     }
 
-    // 6. PESCOCO DE BORRACHA
-    if (esticaPescoco > 2) {
-      ctx.fillStyle = corPele;
-      ctx.beginPath(); ctx.roundRect(-16, 26 - esticaPescoco, 32, esticaPescoco + 10, 8); ctx.fill(); ctx.stroke();
-    }
-
-    // 7. CABECA LIMPA
+    // 3. OSSO DO PESCOCO + CABECA (Pivo no pescoco)
     ctx.save();
-    ctx.translate(0, -esticaPescoco);
-    ctx.rotate(inclinacaoBorracha);
+    ctx.translate(0, 24);
+    ctx.rotate(pose.pescocoAng);
+    if (pose.esticaPescoco > 2) {
+      ctx.fillStyle = corPele;
+      ctx.beginPath(); ctx.roundRect(-16, -pose.esticaPescoco, 32, pose.esticaPescoco + 10, 8); ctx.fill(); ctx.stroke();
+    }
+    ctx.translate(0, -24 - pose.esticaPescoco);
 
     ctx.fillStyle = corPele;
     ctx.beginPath(); ctx.roundRect(-68, -108, 136, 132, 26); ctx.fill(); ctx.stroke();
 
-    // Bochechas rosadas
     ctx.fillStyle = 'rgba(244, 63, 94, 0.22)';
     ctx.beginPath(); ctx.ellipse(-42, -22, 12, 7, 0, 0, Math.PI * 2); ctx.fill();
     ctx.beginPath(); ctx.ellipse(42, -22, 12, 7, 0, 0, Math.PI * 2); ctx.fill();
 
-    // 8. CABELOS E CHAPEU POR PERSONAGEM
+    // Cabelo / Chapeu
     ctx.fillStyle = ficha.cabelo;
     if (ficha.acessorio === 'chapeu_palha') {
       ctx.beginPath();
@@ -564,7 +566,6 @@
       ctx.fillStyle = '#fde047';
       ctx.beginPath(); ctx.roundRect(-92, -96, 184, 14, 7); ctx.fill(); ctx.stroke();
     } else if (ficha.acessorio === 'cartola_rena') {
-      // Galhadas de rena + cartola rosa com X branco
       ctx.strokeStyle = '#78350f'; ctx.lineWidth = 6;
       ctx.beginPath();
       ctx.moveTo(-44, -102); ctx.lineTo(-68, -142); ctx.moveTo(-58, -126); ctx.lineTo(-72, -124);
@@ -622,48 +623,37 @@
       ctx.beginPath(); ctx.roundRect(-70, -112, 140, 34, 16); ctx.fill(); ctx.stroke();
     }
 
-    // 9. OLHOS E DETALHES FACIAIS
+    // Olhos
     const piscando = (frame % 90) < 3;
     const ox1 = -26, ox2 = 26, oy = -40;
-
     if (ficha.detalheRosto === 'venda_preta') {
-      ctx.fillStyle = '#0f172a';
-      ctx.fillRect(-68, -58, 136, 32);
-    } else if (expressao === 'dor' || modoBorracha) {
+      ctx.fillStyle = '#0f172a'; ctx.fillRect(-68, -58, 136, 32);
+    } else if (expressao === 'dor' || pose.esticaPescoco > 5) {
       ctx.beginPath();
       ctx.moveTo(ox1 - 12, oy - 10); ctx.lineTo(ox1 + 8, oy); ctx.lineTo(ox1 - 12, oy + 10);
       ctx.moveTo(ox2 + 12, oy - 10); ctx.lineTo(ox2 - 8, oy); ctx.lineTo(ox2 + 12, oy + 10);
       ctx.stroke();
     } else if (expressao === 'estrelas') {
       [ox1, ox2].forEach(ox => {
-        ctx.fillStyle = '#ffffff';
-        ctx.beginPath(); ctx.arc(ox, oy, 18, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = '#facc15';
-        ctx.beginPath(); ctx.arc(ox, oy, 10, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(ox, oy, 18, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(ox, oy, 10, 0, Math.PI * 2); ctx.fill();
       });
     } else if (piscando) {
-      ctx.fillStyle = '#1e293b';
-      ctx.fillRect(ox1 - 12, oy - 2, 24, 4);
-      ctx.fillRect(ox2 - 12, oy - 2, 24, 4);
+      ctx.fillStyle = '#1e293b'; ctx.fillRect(ox1 - 12, oy - 2, 24, 4); ctx.fillRect(ox2 - 12, oy - 2, 24, 4);
     } else {
       const rOlho = expressao === 'choque' ? 19 : 16;
       [ox1, ox2].forEach(ox => {
-        ctx.fillStyle = '#ffffff';
-        ctx.beginPath(); ctx.arc(ox, oy, rOlho, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = '#1e293b';
-        ctx.beginPath(); ctx.arc(ox + 2, oy, rOlho * 0.50, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = '#ffffff';
-        ctx.beginPath(); ctx.arc(ox + 5, oy - 4, 3.5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(ox, oy, rOlho, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#1e293b'; ctx.beginPath(); ctx.arc(ox + 2, oy, rOlho * 0.50, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(ox + 5, oy - 4, 3.5, 0, Math.PI * 2); ctx.fill();
       });
     }
 
     if (expressao === 'chorando') {
       ctx.fillStyle = 'rgba(56, 189, 248, 0.78)';
-      ctx.fillRect(ox1 - 10, oy + 12, 20, 48);
-      ctx.fillRect(ox2 - 10, oy + 12, 20, 48);
+      ctx.fillRect(ox1 - 10, oy + 12, 20, 48); ctx.fillRect(ox2 - 10, oy + 12, 20, 48);
     }
 
-    // Detalhes faciais especificos
     if (ficha.detalheRosto === 'cicatriz_luffy') {
       ctx.strokeStyle = '#991b1b'; ctx.lineWidth = 2.5;
       ctx.beginPath(); ctx.moveTo(ox2 - 8, oy + 20); ctx.lineTo(ox2 + 10, oy + 22); ctx.stroke();
@@ -673,8 +663,7 @@
       ctx.beginPath(); ctx.moveTo(ox1 - 6, oy - 16); ctx.lineTo(ox1 + 6, oy + 16); ctx.stroke();
       ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 3.2;
     } else if (ficha.detalheRosto === 'nariz_azul') {
-      ctx.fillStyle = '#0284c7';
-      ctx.beginPath(); ctx.arc(0, -24, 9, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#0284c7'; ctx.beginPath(); ctx.arc(0, -24, 9, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
     } else if (ficha.detalheRosto === 'bigodes_raposa') {
       ctx.lineWidth = 2.2;
       for (let m = 0; m < 3; m++) {
@@ -684,11 +673,9 @@
       }
       ctx.lineWidth = 3.2;
     } else if (ficha.detalheRosto === 'bambu') {
-      ctx.fillStyle = '#16a34a';
-      ctx.beginPath(); ctx.roundRect(-34, -14, 68, 15, 6); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#16a34a'; ctx.beginPath(); ctx.roundRect(-34, -14, 68, 15, 6); ctx.fill(); ctx.stroke();
     }
 
-    // Sobrancelhas
     ctx.beginPath();
     if (expressao === 'bravo') {
       ctx.moveTo(ox1 - 14, oy - 26); ctx.lineTo(ox1 + 12, oy - 17);
@@ -699,16 +686,12 @@
     }
     ctx.stroke();
 
-    // Boca com lingua rosa
     if (ficha.detalheRosto !== 'bambu') {
-      if (personagemFalando || expressao === 'choque' || expressao === 'estrelas' || modoBorracha) {
-        ctx.fillStyle = '#450a0a';
-        ctx.beginPath(); ctx.roundRect(-20, -10, 40, 26, 12); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = '#fb7185';
-        ctx.beginPath(); ctx.ellipse(0, 9, 13, 6, 0, 0, Math.PI * 2); ctx.fill();
+      if (personagemFalando || expressao === 'choque' || expressao === 'estrelas' || pose.esticaPescoco > 5) {
+        ctx.fillStyle = '#450a0a'; ctx.beginPath(); ctx.roundRect(-20, -10, 40, 26, 12); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#fb7185'; ctx.beginPath(); ctx.ellipse(0, 9, 13, 6, 0, 0, Math.PI * 2); ctx.fill();
       } else if (expressao === 'bravo') {
-        ctx.fillStyle = '#ffffff';
-        ctx.beginPath(); ctx.roundRect(-22, -8, 44, 18, 7); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.roundRect(-22, -8, 44, 18, 7); ctx.fill(); ctx.stroke();
         ctx.beginPath(); ctx.moveTo(-22, 1); ctx.lineTo(22, 1); ctx.stroke();
       } else {
         ctx.beginPath(); ctx.arc(0, -6, 18, 0.12 * Math.PI, 0.88 * Math.PI); ctx.stroke();
@@ -717,13 +700,26 @@
 
     if (expressao === 'choque') {
       ctx.fillStyle = '#38bdf8';
-      ctx.beginPath();
-      ctx.moveTo(-52, -72); ctx.quadraticCurveTo(-62, -48, -52, -42); ctx.quadraticCurveTo(-42, -48, -52, -72);
-      ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(-52, -72); ctx.quadraticCurveTo(-62, -48, -52, -42); ctx.quadraticCurveTo(-42, -48, -52, -72); ctx.fill(); ctx.stroke();
     }
+    ctx.restore(); // Fim cabeca
 
-    ctx.restore();
-    ctx.restore();
+    // 4. BRACO DIANTEIRO (Sobre o tronco, com cotovelo e esticamento de borracha)
+    desenharBracoArticulado({
+      xOmbro: ehChibi ? 38 : 56,
+      yOmbro: ehChibi ? 32 : 38,
+      angOmbro: pose.ombroD,
+      angCotovelo: pose.cotoveloD,
+      corManga: ficha.camisa,
+      corPele,
+      ehRegata,
+      ehChibi,
+      estica: tipo === 'luffy' ? pose.esticaBraco : 0,
+      corLuva: ficha.acessorio === 'careca_capa' ? '#dc2626' : null
+    });
+
+    ctx.restore(); // Fim tronco
+    ctx.restore(); // Fim ator
   }
 
   function desenharNuvemBriga(W, H, cx, cy, t) {
@@ -741,21 +737,15 @@
       const ciclo = (t * it.vel + it.fase) % 1;
       const ix = (idx - 1) * 70 + Math.sin(ciclo * Math.PI) * (idx === 0 ? -40 : 40);
       const iy = -50 - Math.sin(ciclo * Math.PI) * (H * 0.26);
-      ctx.save();
-      ctx.translate(ix, iy);
-      ctx.rotate(t * it.rot);
-      ctx.fillStyle = it.cor;
-      ctx.beginPath(); ctx.roundRect(-it.w / 2, -it.h / 2, it.w, it.h, 5); ctx.fill(); ctx.stroke();
+      ctx.save(); ctx.translate(ix, iy); ctx.rotate(t * it.rot);
+      ctx.fillStyle = it.cor; ctx.beginPath(); ctx.roundRect(-it.w / 2, -it.h / 2, it.w, it.h, 5); ctx.fill(); ctx.stroke();
       ctx.restore();
     });
 
     const bolhas = [
-      { dx: -64, dy: 10, r: 54, fase: 0 },
-      { dx: 64,  dy: 14, r: 58, fase: 1.5 },
-      { dx: 0,   dy: -34, r: 62, fase: 3.0 },
-      { dx: -38, dy: -18, r: 48, fase: 4.2 },
-      { dx: 42,  dy: -16, r: 50, fase: 5.1 },
-      { dx: 0,   dy: 20,  r: 68, fase: 2.1 }
+      { dx: -64, dy: 10, r: 54, fase: 0 }, { dx: 64, dy: 14, r: 58, fase: 1.5 },
+      { dx: 0, dy: -34, r: 62, fase: 3.0 }, { dx: -38, dy: -18, r: 48, fase: 4.2 },
+      { dx: 42, dy: -16, r: 50, fase: 5.1 }, { dx: 0, dy: 20, r: 68, fase: 2.1 }
     ];
     const coords = bolhas.map(b => ({
       x: b.dx + Math.cos(t * 9 + b.fase) * 10,
@@ -771,12 +761,9 @@
   function desenharPOVMaos(W, H, t) {
     ctx.save();
     ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 3.5;
-    ctx.fillStyle = '#1e293b';
-    ctx.beginPath(); ctx.roundRect(W * 0.14, H * 0.30, W * 0.72, H * 0.34, 24); ctx.fill();
-    ctx.fillStyle = '#38bdf8';
-    ctx.fillRect(W * 0.18, H * 0.33, W * 0.64, H * 0.28);
-    ctx.fillStyle = '#22c55e';
-    ctx.beginPath(); ctx.roundRect(W * 0.56, H * 0.48, W * 0.20, H * 0.08, 10); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#1e293b'; ctx.beginPath(); ctx.roundRect(W * 0.14, H * 0.30, W * 0.72, H * 0.34, 24); ctx.fill();
+    ctx.fillStyle = '#38bdf8'; ctx.fillRect(W * 0.18, H * 0.33, W * 0.64, H * 0.28);
+    ctx.fillStyle = '#22c55e'; ctx.beginPath(); ctx.roundRect(W * 0.56, H * 0.48, W * 0.20, H * 0.08, 10); ctx.fill(); ctx.stroke();
     ctx.fillStyle = '#fff'; ctx.font = `900 ${Math.round(W * 0.032)}px system-ui, sans-serif`; ctx.textAlign = 'center';
     ctx.fillText('PULAR', W * 0.66, H * 0.53);
     const aperto = Math.sin(t * 16) * 8;
@@ -830,14 +817,12 @@
     const modoCam = meta.camera || 'plano_medio';
     let camZoom = 1.0, camX = W * 0.5, camY = H * 0.5;
     if (modoCam === 'close') {
-      camZoom = 1.72 + progB * 0.06;
-      camY = H * 0.42;
+      camZoom = 1.72 + progB * 0.06; camY = H * 0.42;
     } else if (modoCam === 'acao_depois_close') {
       if (progB < 0.65) { camZoom = 1.02; camY = H * 0.50; }
       else { camZoom = 1.72; camY = H * 0.42; }
     } else {
-      camZoom = 1.02 + progB * 0.04;
-      camY = H * 0.50;
+      camZoom = 1.02 + progB * 0.04; camY = H * 0.50;
     }
 
     const emClose = camZoom > 1.4;
@@ -858,15 +843,8 @@
       desenharNuvemBriga(W, H, W * 0.46, chaoY + 40, t);
       if (meta.luffy_entrando) {
         desenharAtor({
-          tipo: 'luffy',
-          x: W * 0.78,
-          y: chaoY,
-          chaoY,
-          dir: -1,
-          escala: s * 0.98,
-          acao: 'correndo',
-          expressao: 'choque',
-          frame, t
+          tipo: 'luffy', x: W * 0.78, y: chaoY, chaoY, dir: -1,
+          escala: s * 0.98, acao: 'correndo', expressao: 'choque', progB, frame, t
         });
       }
     } else if (meta.pov_maos && !emClose) {
@@ -875,34 +853,30 @@
       const chaoY = H * 0.54;
       let saltoY = 0;
       if (!emClose && acaoBruta.includes('pulando')) {
-        saltoY = Math.sin(clamp((progB - 0.15) / 0.55, 0, 1) * Math.PI) * (H * 0.20);
+        const janela = clamp((progB - 0.15) / 0.65, 0, 1);
+        saltoY = Math.sin(janela * Math.PI) * (H * 0.21);
       }
 
       if (meta.rival) {
         desenharAtor({
           tipo: meta.rival,
-          x: W * 0.26,
-          y: chaoY,
-          chaoY,
+          x: W * 0.26, y: chaoY, chaoY,
           escala: s * 0.96,
           acao: emClose ? 'parado' : (meta.acao_rival || 'parado'),
           personagemFalando: Boolean(meta.rival_fala && atual),
           expressao: meta.expressao_rival || 'bravo',
-          frame, t
+          progB, frame, t
         });
       }
 
       if (meta.aliado && !emClose) {
         desenharAtor({
           tipo: meta.aliado,
-          x: W * 0.80,
-          y: chaoY + 12,
-          chaoY,
-          dir: -1,
-          escala: s * 0.96,
+          x: W * 0.82, y: chaoY, chaoY,
+          dir: -1, escala: s * 0.96,
           acao: meta.acao_aliado || 'parado',
           expressao: meta.expressao_aliado || 'choque',
-          frame, t
+          progB, frame, t
         });
       }
 
@@ -910,14 +884,13 @@
         tipo: atorPrincipal,
         sprite: meta.sprite || null,
         x: meta.rival ? W * 0.56 : W * 0.50,
-        y: chaoY - saltoY,
-        chaoY,
+        y: chaoY - saltoY, chaoY,
         escala: s * 1.0,
         acao: emClose ? 'parado' : acaoBruta,
         borracha: Boolean(meta.borracha || acaoBruta === 'bofetada' || acaoBruta === 'queda'),
         personagemFalando: Boolean(meta.personagem_fala && atual),
         expressao: meta.expressao || 'normal',
-        frame, t
+        progB, frame, t
       });
     }
 
@@ -992,7 +965,7 @@
       slider.type = 'range'; slider.min = 0; slider.max = 1000; slider.value = 0;
       slider.style.cssText = 'width:130px;accent-color:#facc15;cursor:pointer;';
       const btnReload = document.createElement('button');
-      btnReload.textContent = 'Ã¢â€ Â»';
+      btnReload.textContent = '↻';
       btnReload.title = 'Recarregar roteiro';
       btnReload.style.cssText = 'background:#334155;color:#fff;padding:4px 9px;';
       btnReload.onclick = () => location.reload();
@@ -1009,18 +982,11 @@
       function alternarPlay() {
         tocando = !tocando;
         if (btn) btn.textContent = tocando ? 'Pausar' : 'Play';
-        if (tocando) {
-          audio.currentTime = f / 60;
-          audio.play().catch(() => {});
-        } else {
-          audio.pause();
-        }
+        if (tocando) { audio.currentTime = f / 60; audio.play().catch(() => {}); }
+        else { audio.pause(); }
       }
 
-      if (btn) {
-        btn.textContent = 'Pausar';
-        btn.onclick = alternarPlay;
-      }
+      if (btn) { btn.textContent = 'Pausar'; btn.onclick = alternarPlay; }
 
       slider.oninput = () => {
         const dur = getDur();
