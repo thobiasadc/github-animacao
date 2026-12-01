@@ -1,0 +1,144 @@
+{
+  "voz": "pt-BR-AntonioNeural",
+  "rate": "+16%",
+  "blocos": [
+    {
+      "fala": "E se sua mãe começasse a jogar Roblox?",
+      "destaques": ["MÃE", "JOGAR", "ROBLOX"],
+      "cenario": "sala",
+      "camera": "plano_medio",
+      "rival": "mae",
+      "prop": "celular",
+      "expressao": "normal",
+      "expressao_rival": "normal"
+    },
+    {
+      "fala": "Que joguinho é esse? Me dá aqui!",
+      "destaques": ["JOGUINHO", "DÁ"],
+      "cenario": "sala",
+      "camera": "close_rival",
+      "rival": "mae",
+      "rival_fala": true,
+      "expressao_rival": "bravo"
+    },
+    {
+      "fala": "Dia um: ela não sabe nem pular e cai na lava vinte vezes!",
+      "destaques": ["DIA", "LAVA", "VINTE"],
+      "cenario": "lava",
+      "camera": "plano_medio",
+      "ator": "mae",
+      "acao": "queda",
+      "borracha": true,
+      "placa": "DIA 1 • QUEDAS: 20",
+      "expressao": "dor"
+    },
+    {
+      "fala": "Cadê o botão de pular?",
+      "destaques": ["BOTÃO", "PULAR"],
+      "cenario": "jogo_dia",
+      "camera": "plano_medio",
+      "pov_maos": true
+    },
+    {
+      "fala": "Dia dois: ela termina o obby mais difícil falando com a sua tia no telefone!",
+      "destaques": ["DIA", "OBBY", "TELEFONE"],
+      "cenario": "jogo_dia",
+      "camera": "plano_medio",
+      "rival": "mae",
+      "acao_rival": "andando",
+      "prop_rival": "telefone",
+      "rival_fala": true,
+      "placa": "DIA 2 • OBBY",
+      "expressao": "estrelas",
+      "expressao_rival": "normal"
+    },
+    {
+      "fala": "Dia três: o chefão aparece e ela só olha para ele!",
+      "destaques": ["DIA", "CHEFÃO", "OLHA"],
+      "cenario": "lava",
+      "camera": "plano_medio",
+      "ator": "mae",
+      "rival": "zoro",
+      "escala_rival": 1.38,
+      "placa": "DIA 3 • CHEFÃO",
+      "expressao": "normal",
+      "expressao_rival": "bravo"
+    },
+    {
+      "fala": "Em casa a gente conversa.",
+      "destaques": ["CASA", "CONVERSA"],
+      "cenario": "lava",
+      "camera": "close",
+      "ator": "mae",
+      "personagem_fala": true,
+      "expressao": "bravo"
+    },
+    {
+      "fala": "Dia quatro: ela vira a jogadora mais famosa do servidor!",
+      "destaques": ["DIA", "FAMOSA", "SERVIDOR"],
+      "cenario": "vila",
+      "camera": "plano_medio",
+      "rival": "mae",
+      "coroa_rival": true,
+      "placa": "DIA 4 • TOP 1",
+      "expressao": "estrelas",
+      "expressao_rival": "estrelas"
+    },
+    {
+      "fala": "Dia cinco: são três da manhã e ela não larga o celular!",
+      "destaques": ["DIA", "TRÊS", "CELULAR"],
+      "cenario": "sala_noite",
+      "camera": "plano_medio",
+      "rival": "mae",
+      "prop_rival": "celular",
+      "luz_tela_rival": true,
+      "placa": "DIA 5 • 03:00 AM",
+      "expressao": "sono",
+      "expressao_rival": "estrelas"
+    },
+    {
+      "fala": "Mãe, hora de dormir!",
+      "destaques": ["MÃE", "DORMIR"],
+      "cenario": "sala_noite",
+      "camera": "close",
+      "personagem_fala": true,
+      "expressao": "sono"
+    },
+    {
+      "fala": "Só mais cinco minutinhos!",
+      "destaques": ["CINCO", "MINUTINHOS"],
+      "cenario": "sala_noite",
+      "camera": "close_rival",
+      "rival": "mae",
+      "luz_tela_rival": true,
+      "rival_fala": true,
+      "expressao_rival": "estrelas"
+    },
+    {
+      "fala": "E agora quem pede Robux é ela:",
+      "destaques": ["AGORA", "PEDE", "ROBUX"],
+      "cenario": "sala",
+      "camera": "plano_medio",
+      "rival": "mae",
+      "expressao": "choque",
+      "expressao_rival": "estrelas"
+    },
+    {
+      "fala": "Filho, me empresta mil Robux?",
+      "destaques": ["FILHO", "MIL", "ROBUX"],
+      "cenario": "sala",
+      "camera": "close_rival",
+      "rival": "mae",
+      "rival_fala": true,
+      "expressao_rival": "estrelas"
+    },
+    {
+      "fala": "Na volta a gente compra! Comenta MÃE para mandar Robux para ela!",
+      "destaques": ["VOLTA", "COMENTA", "MÃE"],
+      "cenario": "sala",
+      "camera": "close",
+      "personagem_fala": true,
+      "expressao": "normal"
+    }
+  ]
+}
