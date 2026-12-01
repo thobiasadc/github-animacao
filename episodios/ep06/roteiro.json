@@ -7,65 +7,45 @@
       "destaques": ["LUFFY", "VIDEOGAME", "MÃE"],
       "cenario": "sala",
       "camera": "close_depois_acao",
-      "ator": "luffy",
-      "acao": "parado",
+      "expressao": "estrelas"
+    },
+    {
+      "fala": "Ele aperta o botão de pular sem parar no celular tentando passar da fase impossível,",
+      "destaques": ["PULAR", "CELULAR", "IMPOSSÍVEL"],
+      "cenario": "jogo_dia",
+      "camera": "acao_depois_close",
+      "pov_maos": true,
+      "placa": "FASE 99",
       "expressao": "bravo"
     },
     {
-      "fala": "Ele estica os dedos no controle tentando acertar o salto impossível antes do tempo acabar,",
-      "destaques": ["CONTROLE", "IMPOSSÍVEL"],
-      "cenario": "jogo_dia",
-      "camera": "acao_depois_close",
-      "ator": "luffy",
-      "acao": "parado_depois_pulando",
-      "expressao": "bravo",
-      "hud": { "fase": 98, "vida": 0.35 }
-    },
-    {
-      "fala": "portanto o boneco dele dispara pela ponte de lava desviando do chefe final com um fio de vida,",
-      "destaques": ["DISPARA", "LAVA", "CHEFE"],
+      "fala": "mas na hora que o chefe aparece ele erra o salto e cai direto dentro da lava,",
+      "destaques": ["CHEFE", "SALTO", "LAVA"],
       "cenario": "lava",
       "camera": "acao_depois_close",
-      "ator": "luffy",
-      "rival": "rival",
-      "acao": "correndo",
-      "acao_rival": "correndo",
-      "expressao_rival": "bravo",
-      "expressao": "normal",
-      "hud": { "fase": 99, "vida": 0.12 }
+      "acao": "queda",
+      "borracha": true,
+      "placa": "QUEDA!",
+      "expressao": "dor"
     },
     {
-      "fala": "mas bem na hora do golpe final a porta abre e a mãe entra dando o maior carão nele,",
-      "destaques": ["PORTA", "MÃE", "CARÃO"],
+      "fala": "portanto a porta abre de repente e a mãe chega dando uma bofetada que estica o pescoço dele igual borracha,",
+      "destaques": ["PORTA", "BOFETADA", "BORRACHA"],
       "cenario": "sala",
-      "camera": "close_depois_acao",
-      "ator": "mae",
-      "rival": "luffy",
-      "acao": "parado",
-      "acao_rival": "parado",
-      "expressao": "bravo",
-      "expressao_rival": "choque"
-    },
-    {
-      "fala": "portanto ela desliga a televisão na tomada e manda o rei dos piratas direto para a pia da cozinha,",
-      "destaques": ["TOMADA", "PIRATAS", "COZINHA"],
-      "cenario": "cozinha",
       "camera": "acao_depois_close",
-      "ator": "mae",
-      "rival": "luffy",
-      "acao": "parado",
-      "acao_rival": "parado",
-      "expressao": "bravo",
-      "expressao_rival": "choque"
+      "rival": "mae",
+      "acao": "bofetada",
+      "borracha": true,
+      "placa": "TOMA!",
+      "expressao": "dor",
+      "expressao_rival": "bravo"
     },
     {
-      "fala": "e nem a borracha salvou ele dessa vez, comenta LUFFY para liberar a parte dois!",
-      "destaques": ["BORRACHA", "LUFFY", "DOIS"],
+      "fala": "e o futuro rei dos piratas acaba chorando na frente da pia da cozinha, comenta LUFFY pra parte dois!",
+      "destaques": ["PIRATAS", "COZINHA", "LUFFY"],
       "cenario": "cozinha",
       "camera": "close",
-      "ator": "luffy",
-      "acao": "parado",
-      "expressao": "choque"
+      "expressao": "chorando"
     }
   ]
 }
